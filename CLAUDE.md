@@ -29,7 +29,7 @@ Run `cargo check` and `cargo test` after each change before saying it is done.
 ```
 src/
 ├── lib.rs         # library: the data, with no dependency on eframe
-├── particles/     # types, constants, species table, antiparticles, filter, text formatting, tests
+├── particles/     # types, constants, species table, antiparticles, flavor, color, filter, text formatting, tests
 ├── main.rs        # entry point, opens the window
 └── ui/            # egui display: navigation, sections, tile, index, details, selection, text, style
 ```

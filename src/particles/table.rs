@@ -1,5 +1,6 @@
 //! The table of the 17 particle species. This is the only place where their values are written.
 
+use super::color::ColorRepresentation;
 use super::constants::*;
 use super::types::{
     AntiparticleName, ChargeConjugation, Mass, MassScheme, MassUnit, ParticleSpecies, ParticleType,
@@ -17,6 +18,8 @@ const QUARK: ParticleSpecies = ParticleSpecies {
     weak_isospin_t3_halves: Some(0),
     baryon_number_thirds: 1,
     lepton_number: 0,
+    flavor: None,
+    color: ColorRepresentation::Triplet,
     charge_conjugation: ChargeConjugation::SelfConjugate,
     mass: Mass::TheoreticalZero {
         experimental_limit_ev: None,
@@ -45,6 +48,7 @@ const CHARGED_LEPTON: ParticleSpecies = ParticleSpecies {
     weak_isospin_t3_halves: Some(-1),
     baryon_number_thirds: 0,
     lepton_number: 1,
+    color: ColorRepresentation::Singlet,
     ..QUARK
 };
 
@@ -59,6 +63,7 @@ const GAUGE_BOSON: ParticleSpecies = ParticleSpecies {
     particle_type: ParticleType::GaugeBoson,
     spin_halves: 2,
     baryon_number_thirds: 0,
+    color: ColorRepresentation::Singlet,
     ..QUARK
 };
 
@@ -66,6 +71,7 @@ const GAUGE_BOSON: ParticleSpecies = ParticleSpecies {
 pub static SPECIES: [ParticleSpecies; 17] = [
     ParticleSpecies {
         name: "Up quark",
+        flavor: Some(FLAVOR_UP),
         symbol: "u",
         charge_conjugation: distinct("Up antiquark", "u\u{304}"),
         generation: 1,
@@ -74,6 +80,7 @@ pub static SPECIES: [ParticleSpecies; 17] = [
     },
     ParticleSpecies {
         name: "Down quark",
+        flavor: Some(FLAVOR_DOWN),
         symbol: "d",
         charge_conjugation: distinct("Down antiquark", "d\u{304}"),
         generation: 1,
@@ -82,6 +89,7 @@ pub static SPECIES: [ParticleSpecies; 17] = [
     },
     ParticleSpecies {
         name: "Charm quark",
+        flavor: Some(FLAVOR_CHARM),
         symbol: "c",
         charge_conjugation: distinct("Charm antiquark", "c\u{304}"),
         generation: 2,
@@ -90,6 +98,7 @@ pub static SPECIES: [ParticleSpecies; 17] = [
     },
     ParticleSpecies {
         name: "Strange quark",
+        flavor: Some(FLAVOR_STRANGE),
         symbol: "s",
         charge_conjugation: distinct("Strange antiquark", "s\u{304}"),
         generation: 2,
@@ -99,6 +108,7 @@ pub static SPECIES: [ParticleSpecies; 17] = [
     },
     ParticleSpecies {
         name: "Top quark",
+        flavor: Some(FLAVOR_TOP),
         symbol: "t",
         charge_conjugation: distinct("Top antiquark", "t\u{304}"),
         generation: 3,
@@ -108,6 +118,7 @@ pub static SPECIES: [ParticleSpecies; 17] = [
     },
     ParticleSpecies {
         name: "Bottom quark",
+        flavor: Some(FLAVOR_BOTTOM),
         symbol: "b",
         charge_conjugation: distinct("Bottom antiquark", "b\u{304}"),
         generation: 3,
@@ -195,6 +206,7 @@ pub static SPECIES: [ParticleSpecies; 17] = [
     ParticleSpecies {
         name: "Gluon",
         symbol: "g",
+        color: ColorRepresentation::Octet,
         ..GAUGE_BOSON
     },
     ParticleSpecies {

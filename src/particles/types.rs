@@ -1,5 +1,8 @@
 //! Structure of a particle record. Terms are defined in NOMENCLATURE.md.
 
+use super::color::ColorRepresentation;
+use super::flavor::FlavorQuantumNumbers;
+
 /// Quantum statistics: Fermi-Dirac or Bose-Einstein.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Statistics {
@@ -119,6 +122,9 @@ pub struct ParticleSpecies {
     /// In thirds.
     pub baryon_number_thirds: i8,
     pub lepton_number: i8,
+    /// `None` for species that are not quarks.
+    pub flavor: Option<FlavorQuantumNumbers>,
+    pub color: ColorRepresentation,
     pub charge_conjugation: ChargeConjugation,
     pub mass: Mass,
     /// Reservation to display with the values.

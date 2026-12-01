@@ -55,6 +55,25 @@ Every displayed label and every field of the code is listed here.
 | All | Filter that keeps every tile. | User interface word | No source |
 | e, eV/c², MeV/c², GeV/c² | Elementary charge and mass units. | CODATA; PDG | Verified |
 
+## Flavor and color
+
+These terms are in the data and in DESIGN.md, and are not displayed yet. "Review 15" is the PDG 2026 review *Quark Model*, "review 8" is *Naming Scheme for Hadrons*.
+
+| Term | Definition | Source and wording | Status |
+|---|---|---|---|
+| Flavor quantum numbers | Additive quantum numbers of the quarks, with the sign of the electric charge of the quark; opposite for antiquarks. | Review 15: "The convention is that the quark flavor […] has the same sign as its charge" | Verified |
+| I₃ | Third component of isospin: +1/2 for u, −1/2 for d, 0 for the others. Distinct from the weak isospin T₃. | Review 8: "I₃"; review 15, Table 15.1: "I_z – isospin z-component" | Verified |
+| Strangeness | −1 for s, +1 for the strange antiquark, 0 for the other quarks. | Review 15, Table 15.1: "strangeness" | Verified |
+| Charm | +1 for c, −1 for the charm antiquark, 0 for the other quarks. | Review 15, Table 15.1: "charm" | Verified |
+| Bottomness | −1 for b, +1 for the bottom antiquark, 0 for the other quarks. | Review 15, Table 15.1: "bottomness" | Verified |
+| Topness | +1 for t, −1 for the top antiquark, 0 for the other quarks. | Review 15, Table 15.1: "topness" | Verified |
+| Color singlet | Representation without color charge; physical states are color singlets. | Review 15: "its physical states are color singlets" | Verified |
+| Color octet | Representation of the gluon. | PDG, gluon (summary tables): "SU(3) color octet" | Verified |
+| Color triplet, antitriplet | Representations of quarks and antiquarks. | Halzen & Martin | To be confirmed |
+| Dynkin labels (p, q) | Pair of integers that identifies an SU(3) representation; its dimension is (p+1)(q+1)(p+q+2)/2. | Usual in group theory, no textbook read | To be confirmed |
+
+**Symbols.** The PDG uses S, C, B and T for strangeness, charm, bottomness and topness. These letters also denote spin, C-parity, baryon number and tetraquarks (T), and T₃ is the weak isospin. The project writes the full names instead and invents no symbol. Unambiguous PDG symbols are kept: Q, I₃, J, P, and C-parity inside J^PC.
+
 ## Values on tiles
 
 Three unlabeled lines, always in this order: mass, electric charge (Q) in multiples of e, spin. They come from the same data as the details panel.
@@ -87,6 +106,12 @@ The full value, the uncertainty, the scheme, the confidence level and the CPT as
 | `weak_isospin_t3_halves` | T₃, in halves; no value if the species is not a T₃ eigenstate | Weak isospin T₃ |
 | `baryon_number_thirds` | Baryon number, in thirds | Baryon number |
 | `lepton_number` | Lepton number | Lepton number |
+| `FlavorQuantumNumbers`, `flavor` | Flavor quantum numbers of a quark | Flavor and color below |
+| `isospin_3_halves` | I₃, in halves | Flavor and color below |
+| `strangeness`, `charm`, `bottomness`, `topness` | Strangeness, charm, bottomness, topness | Flavor and color below |
+| `ColorRepresentation`, `color` (`Singlet`, `Triplet`, `Antitriplet`, `Octet`) | SU(3) color representation | Flavor and color below |
+| `dynkin_labels`, `dimension` | Dynkin labels and dimension of a representation | Flavor and color below |
+| `conjugate` | Antiparticle value: opposite flavor, conjugate representation | Antiparticles |
 | `mass`, `Mass`, `value_ev` | Mass, in eV/c² | Mass |
 | `Measured`, `uncertainty_ev` | Measured value and uncertainty | ± |
 | `UpperLimit`, `limit_ev` | Upper limit | PDG limits (S066) |

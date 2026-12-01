@@ -1,4 +1,4 @@
-//! Particle masses, in eV/c².
+//! Particle masses, in eV/c², and flavor quantum numbers of the quarks.
 //!
 //! Source, unless stated otherwise: Particle Data Group (PDG), Review of
 //! Particle Physics, 2026 edition, Int. J. Mod. Phys. A 41, 2630011 (2026),
@@ -7,6 +7,8 @@
 //! Quark uncertainties: those of the listing. The data blocks also give an
 //! interval at CL = 90%, about 1.645 times wider; the listing would therefore
 //! correspond to 1 standard deviation (deduction, not stated by the PDG).
+
+use super::flavor::FlavorQuantumNumbers;
 
 /// PDG 2026, listing Q123, block Q123UM: 2.16 ± 0.04 MeV (± 0.07 at CL = 90%).
 /// MS-bar scheme, μ = 2 GeV.
@@ -86,3 +88,30 @@ pub const MASS_Z_UNCERTAINTY_EV: f64 = 0.0020e9; // eV/c²
 /// PDG 2026, listing S126, block S126M: 125.13 ± 0.11 GeV (S = 1.5).
 pub const MASS_HIGGS_EV: f64 = 125.13e9; // eV/c²
 pub const MASS_HIGGS_UNCERTAINTY_EV: f64 = 0.11e9; // eV/c²
+
+// Flavor quantum numbers: PDG 2026, review 15 (Quark Model), Table 15.1.
+
+pub const FLAVOR_UP: FlavorQuantumNumbers = FlavorQuantumNumbers {
+    isospin_3_halves: 1,
+    ..FlavorQuantumNumbers::ZERO
+};
+pub const FLAVOR_DOWN: FlavorQuantumNumbers = FlavorQuantumNumbers {
+    isospin_3_halves: -1,
+    ..FlavorQuantumNumbers::ZERO
+};
+pub const FLAVOR_STRANGE: FlavorQuantumNumbers = FlavorQuantumNumbers {
+    strangeness: -1,
+    ..FlavorQuantumNumbers::ZERO
+};
+pub const FLAVOR_CHARM: FlavorQuantumNumbers = FlavorQuantumNumbers {
+    charm: 1,
+    ..FlavorQuantumNumbers::ZERO
+};
+pub const FLAVOR_BOTTOM: FlavorQuantumNumbers = FlavorQuantumNumbers {
+    bottomness: -1,
+    ..FlavorQuantumNumbers::ZERO
+};
+pub const FLAVOR_TOP: FlavorQuantumNumbers = FlavorQuantumNumbers {
+    topness: 1,
+    ..FlavorQuantumNumbers::ZERO
+};

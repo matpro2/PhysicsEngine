@@ -23,12 +23,15 @@ Quantized quantities are exact, so they are stored as integers:
 | Baryon number | thirds |
 | Lepton number | integer |
 | Generation | 1 to 3, 0 for bosons |
+| I₃ | halves, quarks only |
+| Strangeness, charm, bottomness, topness | integers, quarks only |
+| Color | representation: singlet, triplet, antitriplet, octet |
 
-The display converts them into an exact fraction (e.g. +2/3).
+The display converts them into an exact fraction (e.g. +2/3). Flavor quantum numbers and color are stored but not displayed yet.
 
 - **Weak isospin T₃**: value of the left-handed chirality component for fermions (the right-handed one has T₃ = 0). Higgs: no value, the physical H boson is not a T₃ eigenstate.
 - **Charge conjugation**: each species has a distinct antiparticle, is self-conjugate (photon, gluon, Z, Higgs) or is unknown (neutrinos: Dirac or Majorana).
-- **Antiparticle**: Q, B, L and T₃ change sign; mass and spin are identical. It cannot be created for a self-conjugate species. T₃ of an antifermion is that of its right-handed chirality component.
+- **Antiparticle**: electric charge, baryon number, lepton number, flavor quantum numbers and T₃ change sign; mass and spin are identical. It cannot be created for a self-conjugate species. T₃ of an antifermion is that of its right-handed chirality component.
 - **Mass**: stored in eV/c² with its uncertainty, and its scheme for quarks. Source: Particle Data Group, 2026 edition. Neutrinos: upper limits. Photon and gluon: 0 (theoretical), with the experimental limit for the photon.
 
 ## 4. Architecture
@@ -48,7 +51,108 @@ The display converts them into an exact fraction (e.g. +2/3).
 - Components: `tile.rs`, `index.rs`, `details.rs` and `selection.rs` know nothing about particles; `elementary_particles.rs` converts the data for them.
 - One accent color per type: quarks, leptons, gauge bosons, scalar boson.
 
-## 6. Decision log
+## 6. Hadrons
+
+Status: design and data foundations only. No hadron is generated or displayed yet.
+
+Sources cited as "review N" are reviews of the Particle Data Group (PDG), 2026 edition: 8 *Naming Scheme for Hadrons*, 15 *Quark Model*, 60 *Quark Masses*, 61 *Top Quark*.
+
+Notation: a symbol is used only when it is unambiguous. Baryon number, strangeness, charm, bottomness and topness are written in full, because the letters B, S, C and T also denote bottomness or baryon number, spin, C-parity, and weak isospin or tetraquarks. In J^PC, P is parity and C is C-parity, as in the PDG.
+
+### 6.1 Generation and filtering
+
+- **Generation** computes every candidate for the parameters N (maximum number of constituents, from 2 to N), L_max (orbital) and n_max (radial). Its result is kept in memory and never modified.
+- **Filtering** only chooses which generated candidates are displayed. It computes nothing again.
+- **Candidate**: flavor content + J^P (and C-parity when it is defined) + orbital and radial label, with a **multiplicity** counting the internal spin and color couplings that lead to the same labels. Counting the couplings separately would give states that no rule can name.
+- A candidate is a possibility of the model, not a claim that the hadron exists. Observed hadrons come from the PDG data (6.5).
+
+### 6.2 Computed from the constituents
+
+| Quantity | Rule | Source |
+|---|---|---|
+| Color neutrality | The product of the color representations must contain a singlet. For quarks only, this requires (number of quarks − number of antiquarks) divisible by 3. | Review 15: physical states are color singlets |
+| Electric charge (Q), baryon number, strangeness, charm, bottomness, topness, I₃ | Sum over the constituents, with opposite signs for antiquarks | Review 15, Table 15.1 |
+| Check | Q = I₃ + (baryon number + strangeness + charm + bottomness + topness) / 2 | Review 15, Eq. 15.1 (I₃ is printed I_z there and I₃ in review 8) |
+| Mesons qq̄ | P = (−1)^(ℓ+1); C = (−1)^(ℓ+s), only for a quark and its own antiquark; G = (−1)^(I+ℓ+s); \|ℓ−s\| ≤ J ≤ ℓ+s, s = 0 or 1 | Review 15, section 15.3 |
+| Forbidden for qq̄ | J^PC = 0⁻⁻, 0⁺⁻, 1⁻⁺, 2⁺⁻, 3⁻⁺… (allowed for tetraquarks, hybrids and glueballs) | Review 15, section 15.3; review 8, section 8.1 |
+| Light baryons qqq | Flavor 3 ⊗ 3 ⊗ 3 = 10 ⊕ 8 ⊕ 8 ⊕ 1; spin-flavor 6 ⊗ 6 ⊗ 6 = 56 ⊕ 70 ⊕ 70 ⊕ 20; states in SU(6) ⊗ O(3). Fermi statistics removes combinations (e.g. the flavor singlet Λ in the ground state). | Review 15, Eq. 15.27 to 15.29 |
+| Multiquarks | Allowed J^P from the coupling of all spins and orbital angular momenta, P = (−1)^(number of antiquarks + orbital sum) | Intrinsic parities: review 15, section 15.2. The formula itself is **to be confirmed** |
+
+Fermi statistics for multiquarks needs the full color-spin-flavor-orbital symmetry. Until it is implemented, a multiquark list is an upper bound and must be labeled as such.
+
+### 6.3 Not computed, read from a database
+
+Masses, widths and lifetimes, decay modes, observation status, usual names. No mass is ever estimated or invented: a candidate without a matching PDG entry has no mass.
+
+### 6.4 Special cases
+
+- **Top quark**: excluded. "Since the top quark is so heavy that it decays too rapidly to form bound states, no name is assigned to structures like tt̄" (review 8). An excess at the tt̄ threshold is measured (CMS above 5σ, ATLAS 7.7σ), "consistent with the production of a pseudo-bound color-singlet state", but a clear observation of the peak "cannot yet be claimed" (review 61, section 61.2.5.5). It is documented here and not generated.
+- **Several hadrons for one combination**: spin states (π and ρ), orbital and radial excitations are separate candidates. uds gives both Λ (I = 0) and Σ⁰ (I = 1).
+- **Flavor mixing of neutral mesons**: uū, dd̄ and ss̄ are not physical states. I = 1 (π⁰, ρ⁰) is the combination of uū and dd̄ (review 15, Table 15.2). The two I = 0 states (η and η′, ω and φ, f and f′) are mixtures whose angle is a measured value (review 15, Table 15.5), so it is read and not computed. Generation gives one I = 1 and two I = 0 candidates per nonet.
+- **Other mixings**: K₁A with K₁B, and the flavor-singlet Λ with the flavor-octet Λ, when spin and parity agree (review 15).
+- **Glueballs**: J^PC and masses come from lattice QCD, not from the quark model. Quoted by review 15 for 0⁺⁺, 2⁺⁺ and 0⁻⁺: 1653 ± 26, 2376 ± 32 and 2561 ± 40 MeV. They mix with neighboring isoscalar mesons. No glueball is established; f₀(1500) and f₀(1710) have been proposed as candidates (review 15), and the X(2370), with J^PC = 0⁻⁺, is "consistent with the predictions of the lightest pseudoscalar glueball" (BESIII, arXiv:2312.05324).
+- **Hybrids**: lattice QCD finds the lightest one to be an exotic 1⁻⁺ around 2 GeV (review 15), in a multiplet (0, 1, 2)⁻⁺, 1⁻⁻ (arXiv:1106.5515). Hybrid baryons: arXiv:1201.2349. Candidates to be compared with the data include the π₁(1600) and η₁(1855) (review 15).
+- **Internal structure**: the PDG names do "not designate the internal structure of a state" (review 8). A compact tetraquark and a molecule with the same quantum numbers are one candidate.
+
+### 6.5 PDG data
+
+- **Source**: official SQLite file `pdg-2026.0.sqlite` (pdg.lbl.gov/api). The REST API is not used: it is meant for incidental access, below 2 requests per second.
+- **License**: CC BY 4.0. **Attribution in the application**, to be displayed as soon as PDG data is imported: the citation "F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026)", the license name and link, and a statement that the data was converted.
+- **Conversion**: once per edition, with the official `sqlite3.exe`, outside the project and only for this purpose (agreed). The result is text files (TSV) in `data/`, with the edition, the date and the citation. The application reads them with no dependency and no network access.
+- **Update**: yearly edition, with possible errata versions. The conversion must be repeatable and its differences reviewed.
+- **To be checked at that step** (not found in the documentation read): column names of the quantum numbers, presence of the status ("needs confirmation", stars of baryons), coverage of exotic hadrons. The PDG states that the data should not be used in publications "without careful checking of every single data item".
+- **Fallback without any tool**: `mass_width_2026.txt` has masses and widths, but no J^PC, no decay mode and no status.
+
+### 6.6 Names (review 8)
+
+| Hadron | Rule |
+|---|---|
+| Unflavored mesons, I = 1 | J^PC 0⁻⁺, 2⁻⁺… π; 1⁺⁻, 3⁺⁻… b; 1⁻⁻, 2⁻⁻… ρ; 0⁺⁺, 1⁺⁺… a |
+| Unflavored mesons, I = 0 (light quarks or gluons) | η, η′; h, h′; ω, φ; f, f′, in the same order of columns |
+| cc̄, I = 0 | η_c; h_c; ψ (J/ψ excepted); χ_c |
+| bb̄, I = 0 | η_b; h_b; Υ; χ_b |
+| Mesons with strangeness, charm or bottomness | Symbol of the heavier quark: K, D, B. Subscript for the lighter quark unless it is u or d. Superscript * for natural spin-parity 0⁺, 1⁻, 2⁺… Subscript J except for pseudoscalars and vectors |
+| Baryons qqq | By number of u and d quarks: three: N (I = 1/2), Δ (I = 3/2); two: Λ (I = 0), Σ (I = 1); one: Ξ (I = 1/2); none: Ω (I = 0). Subscripts for c and b quarks. Followed by J^P |
+| Tetraquarks, pentaquarks | T with subscript quarks and J, P with subscript quarks and J^P. Listed content: b, c, s quarks and antiquarks, heaviest first, quarks before antiquarks |
+| Antiparticles | Overline on the base symbol of baryons |
+
+- The mass in parentheses is added by the PDG. Without a known mass, only the base symbol is given.
+- Established exceptions are kept: J/ψ, p, n, Υ(1S).
+- Glueballs and unflavored hybrid mesons take the unflavored meson symbol of their quantum numbers. No rule was found for hadrons with more than 5 quarks: they are shown by their quark content, without a name.
+
+### 6.7 Number of candidates
+
+Flavor combinations of u, d, s, c, b with color neutrality, antiparticles included (exact: sum of C(q+4, 4) × C(q̄+4, 4), where q and q̄ are the numbers of quarks and antiquarks):
+
+| N | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|
+| Combinations | 25 | 70 | 225 | 700 | 1 645 | 3 780 | 8 200 | 16 130 |
+| Cumulative | 25 | 95 | 320 | 1 020 | 2 665 | 6 445 | 14 645 | 30 775 |
+
+States, upper bounds before Fermi statistics:
+
+| Type | L_max = 0 | L_max = 1 | L_max = 2 | Rule |
+|---|---|---|---|---|
+| Mesons, n_max = 2 | 100 | 300 | 500 | 25 × n_max × (2 + 4 L_max) |
+| Baryons, n_max = 1 | 210 | 1 190 | 3 570 | 70 combinations; sum of the two internal orbital angular momenta ≤ L_max |
+| Baryons, n_max = 2 | 630 | 3 570 | 10 710 | three times n_max = 1: at most one radial excitation |
+| Tetraquarks, n_max = 1 | about 700 | about 1 700 | | J^P merged, C-parity counted for self-conjugate contents |
+| Pentaquarks, n_max = 1 | 2 100 | 4 900 | | J^P merged |
+| N = 6, n_max = 1 | about 6 600 | | | J^P merged |
+
+**Default limits**: N = 5, L_max = 2, n_max = 2, with L ≤ 1 and n = 1 for tetraquarks and pentaquarks: at most about 18 000 candidates. Safety cap: 200 000 candidates, reported to the user rather than silently cut. These estimates will be replaced by the counts of the generator.
+
+### 6.8 Roadmap
+
+1. **Foundations** (this step): flavor quantum numbers, color representations, this design.
+2. **Quark mass uncertainties** (next step): replace the pdgLive values by those of the PDG summary tables, shown with "CL = 90%": u 2.16 ± 0.07, d 4.70 ± 0.07, s 92.9 ± 0.7 MeV; c 1.2729 ± 0.0045, b 4.186 ± 0.006 GeV. The current values are 1 standard deviation and do not say so; review 60 gives the factor 1.645 between the two.
+3. **Combination generator**: color neutrality and flavor contents up to N. Test: the counts of 6.7.
+4. **Excited states**: J^P(C), multiplicities, Fermi statistics of baryons, names of 6.6. Test: known multiplets (nonets, 56, 70, 20) and no forbidden J^PC for qq̄.
+5. **PDG import and matching**: conversion with `sqlite3.exe`, attribution, matching of observed hadrons with candidates. Test: every imported hadron is matched or listed as unmatched.
+6. **Gluons**: glueballs and hybrids from lattice QCD data. Test: every state has a source.
+7. **User interface and filters**: section, tiles, details. Test: a filter never changes the generated list.
+
+## 7. Decision log
 
 - **eframe / egui**: native 2D user interface, the only dependency.
 - **OpenGL rendering (`glow`)**: the Intel Vulkan driver of the development PC crashes at startup.

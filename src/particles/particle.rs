@@ -1,5 +1,7 @@
 //! Particles and antiparticles built from the species table.
 
+use super::color::ColorRepresentation;
+use super::flavor::FlavorQuantumNumbers;
 use super::table::SPECIES;
 use super::types::{ChargeConjugation, ParticleSpecies};
 use std::fmt;
@@ -111,6 +113,22 @@ impl Particle {
 
     pub fn lepton_number(&self) -> i8 {
         self.conjugate(self.species.lepton_number)
+    }
+
+    pub fn flavor(&self) -> Option<FlavorQuantumNumbers> {
+        if self.is_anti {
+            self.species.flavor.map(FlavorQuantumNumbers::conjugate)
+        } else {
+            self.species.flavor
+        }
+    }
+
+    pub fn color(&self) -> ColorRepresentation {
+        if self.is_anti {
+            self.species.color.conjugate()
+        } else {
+            self.species.color
+        }
     }
 
     pub fn spin_halves(&self) -> u8 {
