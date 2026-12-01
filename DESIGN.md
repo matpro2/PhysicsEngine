@@ -36,7 +36,7 @@ The display converts them into an exact fraction (e.g. +2/3). Flavor quantum num
 
 ## 4. Architecture
 
-- `src/lib.rs` and `src/particles/`: the data, with no dependency on the user interface.
+- `src/lib.rs`, `src/particles/` and `src/hadrons/`: the data and the generation of combinations, with no dependency on the user interface. `hadrons/` reads `particles/`, never the other way around.
 - `src/ui/`: the display. It reads the data, never the other way around.
 - `src/main.rs`: opens the window.
 
@@ -53,7 +53,7 @@ The display converts them into an exact fraction (e.g. +2/3). Flavor quantum num
 
 ## 6. Hadrons
 
-Status: design and data foundations only. No hadron is generated or displayed yet.
+Status: the flavor combinations are generated (`src/hadrons/`). No state, name or mass yet, and nothing is displayed.
 
 Sources cited as "review N" are reviews of the Particle Data Group (PDG), 2026 edition: 8 *Naming Scheme for Hadrons*, 15 *Quark Model*, 60 *Quark Masses*, 61 *Top Quark*.
 
@@ -77,6 +77,10 @@ Notation: a symbol is used only when it is unambiguous. Baryon number, strangene
 | Forbidden for qq̄ | J^PC = 0⁻⁻, 0⁺⁻, 1⁻⁺, 2⁺⁻, 3⁻⁺… (allowed for tetraquarks, hybrids and glueballs) | Review 15, section 15.3; review 8, section 8.1 |
 | Light baryons qqq | Flavor 3 ⊗ 3 ⊗ 3 = 10 ⊕ 8 ⊕ 8 ⊕ 1; spin-flavor 6 ⊗ 6 ⊗ 6 = 56 ⊕ 70 ⊕ 70 ⊕ 20; states in SU(6) ⊗ O(3). Fermi statistics removes combinations (e.g. the flavor singlet Λ in the ground state). | Review 15, Eq. 15.27 to 15.29 |
 | Multiquarks | Allowed J^P from the coupling of all spins and orbital angular momenta, P = (−1)^(number of antiquarks + orbital sum) | Intrinsic parities: review 15, section 15.2. The formula itself is **to be confirmed** |
+
+**Category**, by generated content: meson (one quark, one antiquark), baryon (three quarks or three antiquarks), tetraquark (two and two), pentaquark (four quarks and one antiquark, or the opposite). The sign of the baryon number tells the antiparticle. From 6 constituents, no PDG term was found: no category.
+
+**Reservation, to be handled at step 4 (6.8)**: the PDG chooses T or P from the *minimal* quark content, "the smallest combination of quarks required" for the quantum numbers (review 8, 8.1 and 8.5). The generated content is not always minimal: uu with ū and the antiquark of d is a tetraquark here, although its quantum numbers are those of u with the antiquark of d. The category is not a claim that a state is exotic.
 
 Fermi statistics for multiquarks needs the full color-spin-flavor-orbital symmetry. Until it is implemented, a multiquark list is an upper bound and must be labeled as such.
 
@@ -142,12 +146,14 @@ States, upper bounds before Fermi statistics:
 
 **Default limits**: N = 5, L_max = 2, n_max = 2, with L ≤ 1 and n = 1 for tetraquarks and pentaquarks: at most about 18 000 candidates. Safety cap: 200 000 candidates, reported to the user rather than silently cut. These estimates will be replaced by the counts of the generator.
 
+The cap is already applied to the combinations, which are counted before being generated: each one gives at least one candidate. N = 11 (117 711 combinations) is accepted, N = 12 (215 501) is refused with an error.
+
 ### 6.8 Roadmap
 
 1. **Foundations** (done): flavor quantum numbers, color representations, this design.
 2. **Quark mass uncertainties** (done): values of the PDG summary table QUARKS, shown with "CL = 90%" for u, d, s, c and b.
-3. **Combination generator**: color neutrality and flavor contents up to N. Test: the counts of 6.7.
-4. **Excited states**: J^P(C), multiplicities, Fermi statistics of baryons, names of 6.6. Test: known multiplets (nonets, 56, 70, 20) and no forbidden J^PC for qq̄.
+3. **Combination generator** (done): color neutrality and flavor contents up to N. Tested against the counts of 6.7. uū, dd̄ and ss̄ are separate contents; their mixing (6.4) belongs to step 4.
+4. **Excited states**: J^P(C), multiplicities, Fermi statistics of baryons, minimal quark content (reservation of 6.2), names of 6.6. Test: known multiplets (nonets, 56, 70, 20) and no forbidden J^PC for qq̄.
 5. **PDG import and matching**: conversion with `sqlite3.exe`, attribution, matching of observed hadrons with candidates. Test: every imported hadron is matched or listed as unmatched.
 6. **Gluons**: glueballs and hybrids from lattice QCD data. Test: every state has a source.
 7. **User interface and filters**: section, tiles, details. Test: a filter never changes the generated list.

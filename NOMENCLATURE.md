@@ -75,6 +75,21 @@ These terms are in the data and in DESIGN.md, and are not displayed yet. "Review
 
 **Symbols.** The PDG uses S, C, B and T for strangeness, charm, bottomness and topness. These letters also denote spin, C-parity, baryon number and tetraquarks (T), and T₃ is the weak isospin. The project writes the full names instead and invents no symbol. Unambiguous PDG symbols are kept: Q, I₃, J, P, and C-parity inside J^PC.
 
+## Combinations of quarks
+
+Not displayed yet. Rules and reservations: DESIGN.md, section 6.2.
+
+| Term | Definition | Source and wording | Status |
+|---|---|---|---|
+| Constituent | Quark or antiquark of a combination. | Review 15, 15.2: "constituent quarks and antiquarks" | Verified |
+| Quark content | Quarks and antiquarks of a combination. The PDG term "minimal quark content" is narrower and is not used here. | Review 8, 8.1: "minimal quark content"; 8.5, rule 5: "quark content label" | Verified |
+| Meson | One quark and one antiquark. | Review 15, 15.3: "Mesons have baryon number B = 0. In the quark model, they are qq̄ bound states". The PDG also calls a tetraquark a meson (review 8, 8.5) | Verified |
+| Baryon | Three quarks, or three antiquarks (negative baryon number). | Review 15, 15.5: "Baryons are fermions with baryon number B = 1"; "Baryons: qqq states". The PDG also calls a pentaquark a baryon, and writes "antibaryons" (review 8, 8.5) | Verified |
+| Tetraquark | Two quarks and two antiquarks. | Review 8, 8.5, rule 1, for the minimal quark content | Verified (term) |
+| Pentaquark | Four quarks and one antiquark, or the opposite. | Review 8, 8.5, rule 1, for the minimal quark content. No separate term was found for the antiparticle | Verified (term) |
+| Category from 6 constituents | None. | "hexaquark" and "dibaryon" were not found in reviews 8 and 15 | No source |
+| Gell-Mann-Nishijima formula | Q = I₃ + (baryon number + strangeness + charm + bottomness + topness) / 2. | Review 15, 15.2, Eq. 15.1: "generalized Gell-Mann-Nishijima formula" | Verified |
+
 ## Values on tiles
 
 Three unlabeled lines, always in this order: mass, electric charge (Q) in multiples of e, spin. They come from the same data as the details panel.
@@ -110,11 +125,17 @@ The full value, the uncertainty, the scheme, the confidence level and the CPT as
 | `weak_isospin_t3_halves` | T₃, in halves; no value if the species is not a T₃ eigenstate | Weak isospin T₃ |
 | `baryon_number_thirds` | Baryon number, in thirds | Baryon number |
 | `lepton_number` | Lepton number | Lepton number |
-| `FlavorQuantumNumbers`, `flavor` | Flavor quantum numbers of a quark | Flavor and color below |
-| `isospin_3_halves` | I₃, in halves | Flavor and color below |
-| `strangeness`, `charm`, `bottomness`, `topness` | Strangeness, charm, bottomness, topness | Flavor and color below |
-| `ColorRepresentation`, `color` (`Singlet`, `Fundamental`, `ConjugateFundamental`, `Octet`) | SU(3) color representation | Flavor and color below |
-| `multiplet_labels`, `dimension`, `label` | Multiplet labels, number of states and symbol of a representation | Flavor and color below |
+| `FlavorQuantumNumbers`, `flavor` | Flavor quantum numbers of a quark | Flavor and color above |
+| `isospin_3_halves` | I₃, in halves | Flavor and color above |
+| `strangeness`, `charm`, `bottomness`, `topness` | Strangeness, charm, bottomness, topness | Flavor and color above |
+| `ColorRepresentation`, `color` (`Singlet`, `Fundamental`, `ConjugateFundamental`, `Octet`) | SU(3) color representation | Flavor and color above |
+| `multiplet_labels`, `dimension`, `label` | Multiplet labels, number of states and symbol of a representation | Flavor and color above |
+| `plus` | Sum of the flavor quantum numbers of the constituents | Flavor quantum numbers |
+| `HadronCategory` (`Meson`, `Baryon`, `Tetraquark`, `Pentaquark`), `category` | Meson, baryon, tetraquark, pentaquark. The word "category" itself has **no source** | Combinations of quarks |
+| `quark_content`, `constituent_count`, `max_constituents` (N) | Quark content, number of constituents and its maximum | Combinations of quarks |
+| `satisfies_gell_mann_nishijima` | Gell-Mann-Nishijima formula | Combinations of quarks |
+| `contains_color_singlet` | Color singlet | Flavor and color above |
+| `electric_charge`, `baryon_number` (of a combination) | Electric charge and baryon number, as whole numbers | Labels above |
 | `conjugate` | Antiparticle value: opposite flavor, conjugate representation | Antiparticles |
 | `mass`, `Mass`, `value_ev` | Mass, in eV/c² | Mass |
 | `Measured`, `uncertainty_ev` | Measured value and uncertainty | ± |
@@ -128,7 +149,7 @@ The full value, the uncertainty, the scheme, the confidence level and the CPT as
 | `TheoreticalZero`, `experimental_limit_ev` | Theoretical zero mass, experimental limit | 0 (theoretical) |
 | `MassScheme`, `scheme` (`MsBar2Gev`, `MsBarCharm`, `MsBarBottom`, `DirectMeasurement`) | Mass scheme. `DirectMeasurement` is a measurement method, not a scheme in the strict sense. | Schemes above |
 
-Technical fields, with **no scientific source** because they do not describe physics: `name`, `symbol`, `symbol_subscript`, `unit` and `MassUnit`, `decimals`, `pdg_label`, `note`, `Particle` (one state of a species), `AntiparticleName`, `ParticleFilter`, `ParticleError`; in the display: `TileContent`, `DetailsContent`, `DetailRow`, `Selection`, `accent`, `rows`, `lines`, `corner_lines`.
+Technical fields, with **no scientific source** because they do not describe physics: `name`, `symbol`, `symbol_subscript`, `unit` and `MassUnit`, `decimals`, `pdg_label`, `note`, `Particle` (one state of a species), `AntiparticleName`, `ParticleFilter`, `ParticleError`, `FlavorCombination`, `GeneratedCombinations`, `GenerationError`, `generate`, `hadron_quarks`; in the display: `TileContent`, `DetailsContent`, `DetailRow`, `Selection`, `accent`, `rows`, `lines`, `corner_lines`.
 
 ## Reservations about values
 

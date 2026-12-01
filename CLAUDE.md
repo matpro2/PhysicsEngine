@@ -30,11 +30,12 @@ Run `cargo check` and `cargo test` after each change before saying it is done.
 src/
 ├── lib.rs         # library: the data, with no dependency on eframe
 ├── particles/     # types, constants, species table, antiparticles, flavor, color, filter, text formatting, tests
+├── hadrons/       # combinations of quarks: color neutrality, category, generator, tests
 ├── main.rs        # entry point, opens the window
 └── ui/            # egui display: navigation, sections, tile, index, details, selection, text, style
 ```
 
-`ui/` reads `particles/`, never the other way around. Colors, sizes and spacing are in `src/ui/style.rs`.
+`ui/` and `hadrons/` read `particles/`, never the other way around. Colors, sizes and spacing are in `src/ui/style.rs`.
 
 Keep modules small and focused. A file over about 300 lines should probably be split.
 

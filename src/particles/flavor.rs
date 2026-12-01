@@ -32,4 +32,15 @@ impl FlavorQuantumNumbers {
             topness: -self.topness,
         }
     }
+
+    /// Sum, for the constituents of a hadron.
+    pub fn plus(self, other: Self) -> Self {
+        Self {
+            isospin_3_halves: self.isospin_3_halves + other.isospin_3_halves,
+            strangeness: self.strangeness + other.strangeness,
+            charm: self.charm + other.charm,
+            bottomness: self.bottomness + other.bottomness,
+            topness: self.topness + other.topness,
+        }
+    }
 }
