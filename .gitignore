@@ -3,16 +3,17 @@
 **/*.rs.bk
 Cargo.lock.bak
 
-# Environnement local
+# Local environment
 .env
 .env.local
 
-# Éditeurs et système
+# Editors and system
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea/
 .DS_Store
 Thumbs.db
 
-# Claude Code : réglages personnels (pas le CLAUDE.md, qui doit être versionné)
+# Claude Code: personal settings (not CLAUDE.md, which must be versioned)
 .claude/settings.local.json

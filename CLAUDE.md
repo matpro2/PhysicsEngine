@@ -1,65 +1,65 @@
-# CLAUDE.md : instructions pour Claude Code
+# CLAUDE.md: instructions for Claude Code
 
-Ce fichier est lu automatiquement à chaque session. Il décrit le projet, les règles de travail et les commandes utiles. Garde-le court et à jour.
+This file is read automatically at the start of each session. It describes the project, the working rules and the useful commands. Keep it short and up to date.
 
-## Le projet
+## The project
 
-Simulateur 3D « bac à sable » : on crée des particules fondamentales (quarks, électrons…), elles s'assemblent en nucléons, atomes puis molécules. Objectif de départ : afficher environ 1000 particules qui bougent en 3D, dans une appli de bureau native.
+Native desktop application that displays the 17 fundamental particles and their raw parameters, as cards, in a 2D window.
 
-Le design complet, les règles physiques et la feuille de route sont dans `DESIGN.md`. Lis-le avant de commencer une tâche.
+The goal, the data and the architecture are described in `DESIGN.md`. Read it before starting a task.
 
 ## Stack
 
-- Langage : **Rust** (édition 2021 ou plus récente)
-- Moteur 3D : **Bevy** (ECS, rendu GPU)
-- Interface : **bevy_egui** (panneau de contrôle, plus tard)
-- Plateforme cible : Windows en priorité, le code doit rester portable
+- Language: **Rust** (2024 edition)
+- User interface: **eframe / egui**, OpenGL rendering (`glow`), the only allowed dependency
+- Target platform: Windows first, the code must stay portable
 
-## Commandes
+## Commands
 
-- Lancer : `cargo run`
-- Version optimisée (le rendu avec beaucoup de particules en a besoin) : `cargo run --release`
-- Vérifier sans compiler en entier : `cargo check`
-- Tests : `cargo test`
-- Formatage : `cargo fmt`
-- Lint : `cargo clippy -- -D warnings`
+- Run: `cargo run`
+- Check without a full build: `cargo check`
+- Tests: `cargo test`
+- Formatting: `cargo fmt`
+- Lint: `cargo clippy -- -D warnings`
 
-Lance `cargo check` et `cargo test` après chaque modification avant de dire que c'est fini.
+Run `cargo check` and `cargo test` after each change before saying it is done.
 
-## Structure du code
+## Code structure
 
 ```
 src/
-├── main.rs        # point d'entrée, configuration de l'app Bevy
-├── particles/     # types de particules et leurs données (masse, charge, spin, couleur)
-├── physics/       # forces, collisions, intégration du mouvement
-├── rules/         # règles d'assemblage (quarks → nucléons → atomes → molécules)
-├── spawner.rs     # création de particules (aléatoire, paramétrable)
-├── render/        # rendu, caméra, instancing
-└── ui/            # interface egui
+├── lib.rs         # library: the data, with no dependency on eframe
+├── particles/     # types, constants, particle table, text formatting, tests
+├── main.rs        # entry point, opens the window
+└── ui/            # egui display: grid, card, style
 ```
 
-Garde des modules petits et ciblés. Un fichier qui dépasse environ 300 lignes doit probablement être découpé.
+`ui/` reads `particles/`, never the other way around. Colors, sizes and spacing are in `src/ui/style.rs`.
 
-## Règles de travail
+Keep modules small and focused. A file over about 300 lines should probably be split.
 
-1. **Une étape à la fois.** Suis l'ordre de la feuille de route dans `DESIGN.md`. Ne saute pas d'étape et n'ajoute pas de fonctionnalité non demandée.
-2. **Données séparées du comportement.** Les propriétés des particules (charge, masse…) vivent dans des tables de données, pas codées en dur dans la logique.
-3. **Commente le « pourquoi », pas le « quoi ».** Le code doit être lisible pour un débutant en Rust : évite les astuces obscures.
-4. **Les constantes physiques** sont dans un module dédié, avec leur unité en commentaire (ex. `MASS_ELECTRON_MEV: f32 = 0.511; // MeV/c²`).
-5. **Pas de dépendance ajoutée sans le demander.** Demande d'abord si une bibliothèque est nécessaire.
-6. **Explique les choix importants** en une ou deux phrases dans le message de fin de tâche, surtout quand ils touchent à l'architecture.
-7. **Ne commit pas et ne pousse pas** sans que je te le demande.
+## Working rules
 
-## Définition de « fini »
+1. **One task at a time.** Do not add features that were not requested and do not plan what comes next.
+2. **Data separate from display.** Particle properties (charge, mass…) live in data tables, not hard-coded in the logic.
+3. **Comment the "why", not the "what".** The code must be readable by a Rust beginner: avoid obscure tricks.
+4. **Physical constants** are in a dedicated module, with their unit in a comment (e.g. `MASS_UP_EV: f64 = 2.16e6; // eV/c²`).
+5. **No dependency added without asking.** Ask first if a library is needed.
+6. **Explain important choices** in one or two sentences in the end-of-task message, especially when they affect the architecture.
+7. **Do not commit or push** unless I ask you to.
+8. No arbitrary label or name: every term must be scientific and sourced in NOMENCLATURE.md.
+9. All code, comments, UI text, documentation and commit messages are in English.
+10. Chat replies to the user are in French.
 
-Une tâche est finie quand :
-- `cargo check` et `cargo test` passent sans erreur ;
-- le comportement attendu est décrit dans le message de fin (ce que je devrais voir à l'écran) ;
-- rien d'autre n'a été modifié en dehors de la tâche.
+## Definition of "done"
 
-## Ce que je veux comme réponses
+A task is done when:
+- `cargo check` and `cargo test` pass without errors;
+- the expected behavior is described in the final message (what I should see on screen);
+- nothing else was changed outside the task.
 
-- En **français**.
-- Concises : ce qui a été fait, ce que je dois vérifier, et la prochaine étape.
-- Si une décision n'est pas claire dans `DESIGN.md`, pose la question avant de coder plutôt que d'inventer.
+## What I want in replies
+
+- In **French** (rule 10).
+- Concise: what was done and what I need to check.
+- If a decision is not clear in `DESIGN.md`, ask before coding rather than making something up.
