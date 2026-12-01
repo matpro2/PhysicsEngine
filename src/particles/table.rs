@@ -1,10 +1,12 @@
-//! The table of the 17 particles. This is the only place where their values are written.
+//! The table of the 17 particle species. This is the only place where their values are written.
 
 use super::constants::*;
-use super::types::{Mass, MassScheme, MassUnit, Particle, ParticleType};
+use super::types::{
+    AntiparticleName, ChargeConjugation, Mass, MassScheme, MassUnit, ParticleSpecies, ParticleType,
+};
 
 // Shared values, completed particle by particle below.
-const QUARK: Particle = Particle {
+const QUARK: ParticleSpecies = ParticleSpecies {
     name: "",
     symbol: "",
     symbol_subscript: None,
@@ -12,43 +14,48 @@ const QUARK: Particle = Particle {
     generation: 0,
     electric_charge_thirds: 0,
     spin_halves: 1,
-    weak_isospin_t3_halves: 0,
+    weak_isospin_t3_halves: Some(0),
     baryon_number_thirds: 1,
     lepton_number: 0,
+    charge_conjugation: ChargeConjugation::SelfConjugate,
     mass: Mass::TheoreticalZero {
         experimental_limit_ev: None,
     },
+    note: None,
 };
 
-const UP_TYPE_QUARK: Particle = Particle {
+const HIGGS_T3_NOTE: &str = "The physical H boson is not a T₃ eigenstate: it is formed from the \
+    neutral component of the doublet and its conjugate.";
+
+const UP_TYPE_QUARK: ParticleSpecies = ParticleSpecies {
     electric_charge_thirds: 2,
-    weak_isospin_t3_halves: 1,
+    weak_isospin_t3_halves: Some(1),
     ..QUARK
 };
 
-const DOWN_TYPE_QUARK: Particle = Particle {
+const DOWN_TYPE_QUARK: ParticleSpecies = ParticleSpecies {
     electric_charge_thirds: -1,
-    weak_isospin_t3_halves: -1,
+    weak_isospin_t3_halves: Some(-1),
     ..QUARK
 };
 
-const CHARGED_LEPTON: Particle = Particle {
+const CHARGED_LEPTON: ParticleSpecies = ParticleSpecies {
     particle_type: ParticleType::Lepton,
     electric_charge_thirds: -3,
-    weak_isospin_t3_halves: -1,
+    weak_isospin_t3_halves: Some(-1),
     baryon_number_thirds: 0,
     lepton_number: 1,
     ..QUARK
 };
 
-const NEUTRINO: Particle = Particle {
+const NEUTRINO: ParticleSpecies = ParticleSpecies {
     symbol: "ν",
     electric_charge_thirds: 0,
-    weak_isospin_t3_halves: 1,
+    weak_isospin_t3_halves: Some(1),
     ..CHARGED_LEPTON
 };
 
-const GAUGE_BOSON: Particle = Particle {
+const GAUGE_BOSON: ParticleSpecies = ParticleSpecies {
     particle_type: ParticleType::GaugeBoson,
     spin_halves: 2,
     baryon_number_thirds: 0,
@@ -56,62 +63,70 @@ const GAUGE_BOSON: Particle = Particle {
 };
 
 /// Display order: quarks, leptons, then bosons.
-pub static PARTICLES: [Particle; 17] = [
-    Particle {
+pub static SPECIES: [ParticleSpecies; 17] = [
+    ParticleSpecies {
         name: "Up quark",
         symbol: "u",
+        charge_conjugation: distinct("Up antiquark", "u\u{304}"),
         generation: 1,
         mass: mev(MASS_UP_EV, MASS_UP_UNCERTAINTY_EV, 2).with_scheme(MassScheme::MsBar2Gev),
         ..UP_TYPE_QUARK
     },
-    Particle {
+    ParticleSpecies {
         name: "Down quark",
         symbol: "d",
+        charge_conjugation: distinct("Down antiquark", "d\u{304}"),
         generation: 1,
         mass: mev(MASS_DOWN_EV, MASS_DOWN_UNCERTAINTY_EV, 2).with_scheme(MassScheme::MsBar2Gev),
         ..DOWN_TYPE_QUARK
     },
-    Particle {
+    ParticleSpecies {
         name: "Charm quark",
         symbol: "c",
+        charge_conjugation: distinct("Charm antiquark", "c\u{304}"),
         generation: 2,
         mass: gev(MASS_CHARM_EV, MASS_CHARM_UNCERTAINTY_EV, 4).with_scheme(MassScheme::MsBarCharm),
         ..UP_TYPE_QUARK
     },
-    Particle {
+    ParticleSpecies {
         name: "Strange quark",
         symbol: "s",
+        charge_conjugation: distinct("Strange antiquark", "s\u{304}"),
         generation: 2,
         mass: mev(MASS_STRANGE_EV, MASS_STRANGE_UNCERTAINTY_EV, 1)
             .with_scheme(MassScheme::MsBar2Gev),
         ..DOWN_TYPE_QUARK
     },
-    Particle {
+    ParticleSpecies {
         name: "Top quark",
         symbol: "t",
+        charge_conjugation: distinct("Top antiquark", "t\u{304}"),
         generation: 3,
         mass: gev(MASS_TOP_EV, MASS_TOP_UNCERTAINTY_EV, 2)
             .with_scheme(MassScheme::DirectMeasurement),
         ..UP_TYPE_QUARK
     },
-    Particle {
+    ParticleSpecies {
         name: "Bottom quark",
         symbol: "b",
+        charge_conjugation: distinct("Bottom antiquark", "b\u{304}"),
         generation: 3,
         mass: gev(MASS_BOTTOM_EV, MASS_BOTTOM_UNCERTAINTY_EV, 4)
             .with_scheme(MassScheme::MsBarBottom),
         ..DOWN_TYPE_QUARK
     },
-    Particle {
+    ParticleSpecies {
         name: "Electron",
         symbol: "e",
+        charge_conjugation: distinct("Positron", "e⁺"),
         generation: 1,
         mass: mev(MASS_ELECTRON_EV, MASS_ELECTRON_UNCERTAINTY_EV, 11),
         ..CHARGED_LEPTON
     },
-    Particle {
+    ParticleSpecies {
         name: "Electron neutrino",
         symbol_subscript: Some("e"),
+        charge_conjugation: unknown("Electron antineutrino"),
         generation: 1,
         mass: Mass::UpperLimit {
             pdg_label: "ν̄ MASS (electron based)",
@@ -119,20 +134,22 @@ pub static PARTICLES: [Particle; 17] = [
             confidence_level_percent: 90,
             unit: MassUnit::Ev,
             decimals: 2,
-            cpt_assumed: true,
+            measured_on_antiparticle: true,
         },
         ..NEUTRINO
     },
-    Particle {
+    ParticleSpecies {
         name: "Muon",
         symbol: "μ",
+        charge_conjugation: distinct("Antimuon", "μ⁺"),
         generation: 2,
         mass: mev(MASS_MUON_EV, MASS_MUON_UNCERTAINTY_EV, 7),
         ..CHARGED_LEPTON
     },
-    Particle {
+    ParticleSpecies {
         name: "Muon neutrino",
         symbol_subscript: Some("μ"),
+        charge_conjugation: unknown("Muon antineutrino"),
         generation: 2,
         mass: Mass::UpperLimit {
             pdg_label: "ν MASS (muon based)",
@@ -140,20 +157,22 @@ pub static PARTICLES: [Particle; 17] = [
             confidence_level_percent: 90,
             unit: MassUnit::Mev,
             decimals: 2,
-            cpt_assumed: false,
+            measured_on_antiparticle: false,
         },
         ..NEUTRINO
     },
-    Particle {
+    ParticleSpecies {
         name: "Tau",
         symbol: "τ",
+        charge_conjugation: distinct("Antitau", "τ⁺"),
         generation: 3,
         mass: mev(MASS_TAU_EV, MASS_TAU_UNCERTAINTY_EV, 2),
         ..CHARGED_LEPTON
     },
-    Particle {
+    ParticleSpecies {
         name: "Tau neutrino",
         symbol_subscript: Some("τ"),
+        charge_conjugation: unknown("Tau antineutrino"),
         generation: 3,
         mass: Mass::UpperLimit {
             pdg_label: "ν MASS (tau based)",
@@ -161,11 +180,11 @@ pub static PARTICLES: [Particle; 17] = [
             confidence_level_percent: 95,
             unit: MassUnit::Mev,
             decimals: 1,
-            cpt_assumed: false,
+            measured_on_antiparticle: false,
         },
         ..NEUTRINO
     },
-    Particle {
+    ParticleSpecies {
         name: "Photon",
         symbol: "γ",
         mass: Mass::TheoreticalZero {
@@ -173,12 +192,12 @@ pub static PARTICLES: [Particle; 17] = [
         },
         ..GAUGE_BOSON
     },
-    Particle {
+    ParticleSpecies {
         name: "Gluon",
         symbol: "g",
         ..GAUGE_BOSON
     },
-    Particle {
+    ParticleSpecies {
         name: "Z boson",
         symbol: "Z",
         mass: gev(MASS_Z_EV, MASS_Z_UNCERTAINTY_EV, 4),
@@ -186,26 +205,37 @@ pub static PARTICLES: [Particle; 17] = [
     },
     // The PDG heading is "W": exception documented in NOMENCLATURE.md, because
     // Q = +1 and T₃ = +1 are the values of the W⁺ (the W⁻ is its antiparticle).
-    Particle {
+    ParticleSpecies {
         name: "W⁺ boson",
         symbol: "W⁺",
+        charge_conjugation: distinct("W⁻ boson", "W⁻"),
         electric_charge_thirds: 3,
-        weak_isospin_t3_halves: 2,
+        weak_isospin_t3_halves: Some(2),
         mass: gev(MASS_W_EV, MASS_W_UNCERTAINTY_EV, 4),
         ..GAUGE_BOSON
     },
-    // T₃ = −1/2: value of the neutral component of the Higgs doublet. After
-    // symmetry breaking, the H boson is not a T₃ eigenstate.
-    Particle {
+    ParticleSpecies {
         name: "Higgs boson",
         symbol: "H",
+        note: Some(HIGGS_T3_NOTE),
         particle_type: ParticleType::ScalarBoson,
         spin_halves: 0,
-        weak_isospin_t3_halves: -1,
+        weak_isospin_t3_halves: None,
         mass: gev(MASS_HIGGS_EV, MASS_HIGGS_UNCERTAINTY_EV, 2),
         ..GAUGE_BOSON
     },
 ];
+
+const fn distinct(name: &'static str, symbol: &'static str) -> ChargeConjugation {
+    ChargeConjugation::DistinctAntiparticle(AntiparticleName { name, symbol })
+}
+
+const fn unknown(name: &'static str) -> ChargeConjugation {
+    ChargeConjugation::Unknown(AntiparticleName {
+        name,
+        symbol: "ν\u{304}",
+    })
+}
 
 const fn mev(value_ev: f64, uncertainty_ev: f64, decimals: usize) -> Mass {
     measured(value_ev, uncertainty_ev, MassUnit::Mev, decimals)

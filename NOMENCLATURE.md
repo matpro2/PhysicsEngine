@@ -43,12 +43,22 @@ Every displayed label and every field of the code is listed here.
 | Lepton number | +1 per lepton, −1 per antilepton; the flavor follows from the generation. | Griffiths | To be confirmed |
 | Weak isospin T₃ | Third component of weak isospin. | Halzen & Martin | To be confirmed |
 | (left-handed chirality) | T₃ of the left-handed component of a fermion; the right-handed component has T₃ = 0. Absent for bosons. | Halzen & Martin | To be confirmed |
+| (right-handed chirality) | T₃ of an antifermion: the antiparticle of a left-handed fermion is right-handed. | Halzen & Martin | To be confirmed |
+| Charge conjugation | Operation that turns a particle into its antiparticle. The row states whether the two differ. | Griffiths; PDG (S004, S035, S043): "charge conjugates" | Verified ("charge conjugates"), to be confirmed (row label) |
+| distinct antiparticle | The antiparticle differs from the particle. | None found; PDG (S044) only has "particle/antiparticle states" | No source |
+| self-conjugate | The particle is its own antiparticle. | Griffiths; not found in the PDG listings read | To be confirmed |
+| unknown (Dirac or Majorana) | It is not known whether the neutrino differs from its antiparticle (Dirac) or not (Majorana). | PDG (S066MNT): "Dirac or Majorana neutrinos"; "unknown": not found in the listings read | Verified (Dirac, Majorana), to be confirmed (unknown) |
+| Elementary particles | Particles with no known internal structure; title of the section. | Griffiths (book title) | To be confirmed |
+| Particles, Antiparticles | Filters. Self-conjugate species belong to both. | PDG (S044): "particle/antiparticle states" | Verified |
+| All | Filter that keeps every card. | User interface word | No source |
 | e, eV/c², MeV/c², GeV/c² | Elementary charge and mass units. | CODATA; PDG | Verified |
 
 ## Names and symbols
 
 - Symbols: PDG listing headings for e, μ, τ, γ, g, Z, H (**verified**). u, d, c, s, t, b, νe, νμ, ντ: usual notation, listing headings not recorded (**to be confirmed**).
 - **Exception: W⁺.** The PDG listing heading (S043) is "W". The card uses "W⁺ boson" and "W⁺", because the displayed values (Q = +1, T₃ = +1) are those of the W⁺. The W⁻ is its antiparticle.
+- Antiparticle symbols: ū, d̄, s̄, c̄, b̄ (S044), e⁺ (S003), μ⁺ (S004), τ⁺ (S035), W⁻ (S043) and ν̄ (S066) are printed by the PDG (**verified**). t̄ and the flavor subscripts of ν̄μ and ν̄τ were not found in the listings read (**to be confirmed**).
+- Antiparticle names: Up antiquark, Down antiquark, Charm antiquark, Strange antiquark, Top antiquark, Bottom antiquark, Positron, Antimuon, Antitau, Electron antineutrino, Muon antineutrino, Tau antineutrino, W⁻ boson. None of these words was found in the PDG listings read; standard English literature (Griffiths) (**to be confirmed**).
 - Names: "Photon" and "Gluon" are PDG headings, "γ (photon)" (S000) and "g (gluon)" (G021) (**verified**). Up quark, Down quark, Charm quark, Strange quark, Top quark, Bottom quark, Electron, Muon, Tau, Electron neutrino, Muon neutrino, Tau neutrino, Z boson, W⁺ boson, Higgs boson: standard English literature (Griffiths) (**to be confirmed**).
 
 ## Code fields
@@ -60,20 +70,29 @@ Every displayed label and every field of the code is listed here.
 | `generation` | Generation (0 = not applicable, storage convention) | Generation |
 | `electric_charge_thirds` | Electric charge, in thirds of e | Electric charge (Q) |
 | `spin_halves` | Spin, in halves | Spin |
-| `weak_isospin_t3_halves` | T₃, in halves | Weak isospin T₃ |
+| `weak_isospin_t3_halves` | T₃, in halves; no value if the species is not a T₃ eigenstate | Weak isospin T₃ |
 | `baryon_number_thirds` | Baryon number, in thirds | Baryon number |
 | `lepton_number` | Lepton number | Lepton number |
 | `mass`, `Mass`, `value_ev` | Mass, in eV/c² | Mass |
 | `Measured`, `uncertainty_ev` | Measured value and uncertainty | ± |
 | `UpperLimit`, `limit_ev` | Upper limit | PDG limits (S066) |
 | `confidence_level_percent` | Confidence level | CL |
-| `cpt_assumed` | CPT symmetry assumed | assumption: CPT symmetry |
+| `measured_on_antiparticle` | State on which the limit was measured; CPT symmetry is assumed for the other one | assumption: CPT symmetry |
+| `ChargeConjugation`, `charge_conjugation` (`DistinctAntiparticle`, `SelfConjugate`, `Unknown`) | Charge conjugation | Charge conjugation and its three values |
+| `is_anti` | Antiparticle | Antiparticles |
+| `SelfConjugateSpecies` (error) | Self-conjugate | self-conjugate |
+| `ParticleSpecies` (former `Particle`), `SPECIES` | Particle species | No source for the exact type name |
 | `TheoreticalZero`, `experimental_limit_ev` | Theoretical zero mass, experimental limit | 0 (theoretical) |
 | `MassScheme`, `scheme` (`MsBar2Gev`, `MsBarCharm`, `MsBarBottom`, `DirectMeasurement`) | Mass scheme. `DirectMeasurement` is a measurement method, not a scheme in the strict sense. | Schemes above |
 
-Technical fields, with **no scientific source** because they do not describe physics: `name`, `symbol`, `symbol_subscript`, `unit` and `MassUnit`, `decimals`, `pdg_label`, `PARTICLES`, `Particle`.
+Technical fields, with **no scientific source** because they do not describe physics: `name`, `symbol`, `symbol_subscript`, `unit` and `MassUnit`, `decimals`, `pdg_label`, `note`, `Particle` (one state of a species), `AntiparticleName`, `ParticleFilter`, `ParticleError`.
 
 ## Reservations about values
 
-- **Higgs T₃ (−1/2)**: value of the neutral component of the doublet; the physical H boson is not a T₃ eigenstate. **To be confirmed.**
+- **Higgs T₃ (—)**: no value is given. The physical H boson is not a T₃ eigenstate: it is formed from the neutral component of the doublet and its conjugate. Halzen & Martin, **to be confirmed**.
 - **Quark uncertainties**: those of the listings; their interpretation as 1 standard deviation is a deduction.
+- **Antiparticle masses**: taken equal to the particle masses (CPT symmetry). PDG tests: (m_e+ − m_e−)/m_average < 8×10⁻⁹, CL = 90% (S003DM); (m_τ+ − m_τ−)/m_average < 2.8×10⁻⁴, CL = 90% (S035MDF); m_W+ − m_W− = −0.029 ± 0.028 GeV (S043MD). No mass test was found for the muon; the quark listings were not checked.
+- **Neutrino limits**: the PDG does not state whether the muon-based and tau-based limits apply to ν, ν̄ or both; the cards follow the printed label "ν MASS". Footnotes restrict limits to Dirac neutrinos (S066MNM: "For Dirac neutrinos only."; S066MNT: "limit for a Dirac neutrino").
+- **Lepton number of neutrinos**: if neutrinos are Majorana particles, lepton number is not conserved and ±1 is a convention.
+- **Gluon**: self-conjugate as a species, not for an individual color state.
+- **Charge conjugation of chiral fermions**: charge conjugation alone does not change chirality; the operation relating a left-handed fermion to its right-handed antifermion is CP. The row uses the usual particle-antiparticle meaning.

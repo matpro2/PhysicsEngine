@@ -1,16 +1,23 @@
 use super::format::signed_fraction;
-use super::{Mass, MassScheme, PARTICLES, Particle, ParticleType, Statistics};
+use super::{
+    Mass, MassScheme, Particle, ParticleSpecies, ParticleType, SPECIES, Statistics, create_particle,
+};
 use std::collections::HashSet;
 
-fn find(name: &str) -> &'static Particle {
-    PARTICLES
+fn find(name: &str) -> &'static ParticleSpecies {
+    SPECIES
         .iter()
         .find(|particle| particle.name == name)
         .unwrap_or_else(|| panic!("missing particle: {name}"))
 }
 
-fn of_type(particle_type: ParticleType) -> Vec<&'static Particle> {
-    PARTICLES
+/// The particle (not the antiparticle) of a species.
+fn particle(name: &str) -> Particle {
+    create_particle(find(name), false).expect("a particle can always be created")
+}
+
+fn of_type(particle_type: ParticleType) -> Vec<&'static ParticleSpecies> {
+    SPECIES
         .iter()
         .filter(|p| p.particle_type == particle_type)
         .collect()
@@ -27,7 +34,7 @@ fn particle_type_sizes() {
 #[test]
 fn statistics_match_spin() {
     // Spin-statistics theorem: fermions have half-integer spin.
-    for p in &PARTICLES {
+    for p in &SPECIES {
         let is_fermion = p.particle_type.statistics() == Statistics::Fermion;
         assert_eq!(is_fermion, p.spin_halves % 2 == 1, "{}", p.name);
     }
@@ -35,7 +42,7 @@ fn statistics_match_spin() {
 
 #[test]
 fn symbols_are_the_expected_ones_and_unique() {
-    let symbols: Vec<String> = PARTICLES
+    let symbols: Vec<String> = SPECIES
         .iter()
         .map(|p| format!("{}{}", p.symbol, p.symbol_subscript.unwrap_or("")))
         .collect();
@@ -48,9 +55,9 @@ fn symbols_are_the_expected_ones_and_unique() {
 
 #[test]
 fn names_are_unique_and_filled() {
-    let names: HashSet<_> = PARTICLES.iter().map(|p| p.name).collect();
+    let names: HashSet<_> = SPECIES.iter().map(|p| p.name).collect();
     assert_eq!(names.len(), 17);
-    assert!(PARTICLES.iter().all(|p| !p.name.is_empty()));
+    assert!(SPECIES.iter().all(|p| !p.name.is_empty()));
 }
 
 #[test]
@@ -73,7 +80,7 @@ fn proton_and_neutron_charges_from_quarks() {
 
 #[test]
 fn quantum_numbers_match_particle_type() {
-    for p in &PARTICLES {
+    for p in &SPECIES {
         let (spin, baryon, lepton) = match p.particle_type {
             ParticleType::Quark => (1, 1, 0),
             ParticleType::Lepton => (1, 0, 1),
@@ -100,35 +107,32 @@ fn each_generation_is_two_weak_doublets() {
                 .filter(|p| p.generation == generation)
                 .collect();
             assert_eq!(members.len(), 2);
-            let t3_sum: i8 = members.iter().map(|p| p.weak_isospin_t3_halves).sum();
-            assert_eq!(t3_sum, 0);
+            let t3_sum: Option<i8> = members.iter().map(|p| p.weak_isospin_t3_halves).sum();
+            assert_eq!(t3_sum, Some(0));
         }
     }
 }
 
 #[test]
-fn chirality_is_only_shown_for_fermions() {
-    for p in &PARTICLES {
-        let is_fermion = p.particle_type.statistics() == Statistics::Fermion;
-        assert_eq!(is_fermion, p.chirality_label() == "(left-handed chirality)");
-        assert_eq!(!is_fermion, p.chirality_label().is_empty());
-    }
-}
-
-#[test]
 fn classification_labels() {
-    assert_eq!(find("Up quark").classification_label(), "Fermion · Quark");
-    assert_eq!(find("Tau").classification_label(), "Fermion · Lepton");
-    assert_eq!(find("Photon").classification_label(), "Boson · Gauge boson");
     assert_eq!(
-        find("Higgs boson").classification_label(),
+        particle("Up quark").classification_label(),
+        "Fermion · Quark"
+    );
+    assert_eq!(particle("Tau").classification_label(), "Fermion · Lepton");
+    assert_eq!(
+        particle("Photon").classification_label(),
+        "Boson · Gauge boson"
+    );
+    assert_eq!(
+        particle("Higgs boson").classification_label(),
         "Boson · Scalar boson"
     );
 }
 
 #[test]
 fn masses_are_consistent() {
-    for p in &PARTICLES {
+    for p in &SPECIES {
         match p.mass {
             Mass::Measured {
                 value_ev,
@@ -152,7 +156,7 @@ fn masses_are_consistent() {
             }
         }
     }
-    let limits = PARTICLES
+    let limits = SPECIES
         .iter()
         .filter(|p| matches!(p.mass, Mass::UpperLimit { .. }));
     assert_eq!(limits.count(), 3);
@@ -178,11 +182,11 @@ fn fractions_are_readable() {
     assert_eq!(signed_fraction(-1, 3), "−1/3");
     assert_eq!(signed_fraction(-3, 3), "−1");
     assert_eq!(signed_fraction(0, 3), "0");
-    assert_eq!(find("Up quark").electric_charge_label(), "+2/3 e");
-    assert_eq!(find("Electron").spin_label(), "1/2");
-    assert_eq!(find("Photon").spin_label(), "1");
-    assert_eq!(find("W⁺ boson").weak_isospin_t3_label(), "+1");
-    assert_eq!(find("Higgs boson").weak_isospin_t3_label(), "−1/2");
+    assert_eq!(particle("Up quark").electric_charge_label(), "+2/3 e");
+    assert_eq!(particle("Electron").spin_label(), "1/2");
+    assert_eq!(particle("Photon").spin_label(), "1");
+    assert_eq!(particle("W⁺ boson").weak_isospin_t3_label(), "+1");
+    assert_eq!(particle("Down quark").weak_isospin_t3_label(), "−1/2");
 }
 
 #[test]
@@ -237,9 +241,13 @@ fn mass_lines_match_published_digits() {
         ("W⁺ boson", "80.3625 GeV/c²", "± 0.0077 GeV/c²", ""),
         ("Higgs boson", "125.13 GeV/c²", "± 0.11 GeV/c²", ""),
     ];
-    assert_eq!(expected.len(), PARTICLES.len());
+    assert_eq!(expected.len(), SPECIES.len());
     for (name, first, second, third) in expected {
-        assert_eq!(find(name).mass.lines(), [first, second, third], "{name}");
+        assert_eq!(
+            particle(name).mass_lines(),
+            [first, second, third],
+            "{name}"
+        );
     }
 }
 
@@ -252,4 +260,19 @@ fn neutrino_mass_labels_are_the_pdg_ones() {
     assert_eq!(find("Muon neutrino").mass.label(), "ν MASS (muon based)");
     assert_eq!(find("Tau neutrino").mass.label(), "ν MASS (tau based)");
     assert_eq!(find("Electron").mass.label(), "Mass");
+}
+
+#[test]
+fn only_the_higgs_boson_has_no_t3_value() {
+    for species in &SPECIES {
+        let is_higgs = species.name == "Higgs boson";
+        assert_eq!(
+            is_higgs,
+            species.weak_isospin_t3_halves.is_none(),
+            "{}",
+            species.name
+        );
+        assert_eq!(is_higgs, species.note.is_some(), "{}", species.name);
+    }
+    assert_eq!(particle("Higgs boson").weak_isospin_t3_label(), "—");
 }

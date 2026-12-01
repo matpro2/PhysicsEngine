@@ -14,7 +14,7 @@ fn main() -> eframe::Result {
         options,
         Box::new(|cc| {
             ui::apply_theme(&cc.egui_ctx);
-            Ok(Box::new(ui::ParticleApp))
+            Ok(Box::new(ui::ParticleApp::new()))
         }),
     )
 }

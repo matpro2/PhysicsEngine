@@ -1,6 +1,7 @@
 //! Conversion of raw values into readable text.
 
-use super::types::{Mass, MassScheme, MassUnit, Particle, ParticleType, Statistics};
+use super::particle::Particle;
+use super::types::{ChargeConjugation, Mass, MassScheme, MassUnit, ParticleType, Statistics};
 
 impl Statistics {
     pub fn label(self) -> &'static str {
@@ -51,6 +52,16 @@ impl MassUnit {
     }
 }
 
+impl ChargeConjugation {
+    pub fn label(self) -> &'static str {
+        match self {
+            ChargeConjugation::DistinctAntiparticle(_) => "distinct antiparticle",
+            ChargeConjugation::SelfConjugate => "self-conjugate",
+            ChargeConjugation::Unknown(_) => "unknown (Dirac or Majorana)",
+        }
+    }
+}
+
 impl Mass {
     pub fn label(&self) -> &'static str {
         match *self {
@@ -58,11 +69,13 @@ impl Mass {
             _ => "Mass",
         }
     }
+}
 
+impl Particle {
     /// Three lines, empty when unused, so that all cards keep the same
     /// layout.
-    pub fn lines(&self) -> [String; 3] {
-        match *self {
+    pub fn mass_lines(&self) -> [String; 3] {
+        match self.species().mass {
             Mass::Measured {
                 value_ev,
                 uncertainty_ev,
@@ -79,19 +92,21 @@ impl Mass {
                 confidence_level_percent,
                 unit,
                 decimals,
-                cpt_assumed,
+                measured_on_antiparticle,
                 ..
             } => {
                 let limit = format_mass(limit_ev, unit, decimals);
-                let (antineutrino, hypothesis) = if cpt_assumed {
-                    ("ν̄e ", "assumption: CPT symmetry")
+                // The limit was measured on the other state: say which one.
+                let (measured_state, hypothesis) = if measured_on_antiparticle != self.is_anti() {
+                    let state = self.symbol_of(measured_on_antiparticle);
+                    (format!("{state} "), "assumption: CPT symmetry")
                 } else {
-                    ("", "")
+                    (String::new(), "")
                 };
                 [
                     // The PDG label takes the whole first line.
                     String::new(),
-                    format!("{antineutrino}< {limit}, CL = {confidence_level_percent}%"),
+                    format!("{measured_state}< {limit}, CL = {confidence_level_percent}%"),
                     hypothesis.to_string(),
                 ]
             }
@@ -109,49 +124,51 @@ impl Mass {
             }
         }
     }
-}
 
-impl Particle {
     pub fn classification_label(&self) -> String {
         format!(
             "{} · {}",
-            self.particle_type.statistics().label(),
-            self.particle_type.label()
+            self.species().particle_type.statistics().label(),
+            self.species().particle_type.label()
         )
     }
 
     pub fn electric_charge_label(&self) -> String {
-        format!("{} e", signed_fraction(self.electric_charge_thirds, 3))
+        format!("{} e", signed_fraction(self.electric_charge_thirds(), 3))
     }
 
     pub fn spin_label(&self) -> String {
         // Spin has no sign: "1/2", not "+1/2".
-        fraction(self.spin_halves, 2)
+        fraction(self.spin_halves(), 2)
     }
 
     pub fn weak_isospin_t3_label(&self) -> String {
-        signed_fraction(self.weak_isospin_t3_halves, 2)
+        match self.weak_isospin_t3_halves() {
+            Some(value) => signed_fraction(value, 2),
+            None => "—".to_string(),
+        }
     }
 
     /// Detail below the T₃ label. Empty for bosons: chirality only applies
-    /// to fermions.
+    /// to fermions. The antiparticle of a left-handed fermion is right-handed.
     pub fn chirality_label(&self) -> &'static str {
-        match self.particle_type.statistics() {
+        match self.species().particle_type.statistics() {
+            Statistics::Fermion if self.is_anti() => "(right-handed chirality)",
             Statistics::Fermion => "(left-handed chirality)",
             Statistics::Boson => "",
         }
     }
 
     pub fn baryon_number_label(&self) -> String {
-        signed_fraction(self.baryon_number_thirds, 3)
+        signed_fraction(self.baryon_number_thirds(), 3)
     }
 
     pub fn lepton_number_label(&self) -> String {
-        signed_fraction(self.lepton_number, 1)
+        signed_fraction(self.lepton_number(), 1)
     }
 
     pub fn generation_label(&self) -> String {
-        match self.generation {
+        match self.species().generation {
             0 => "—".to_string(),
             generation => generation.to_string(),
         }

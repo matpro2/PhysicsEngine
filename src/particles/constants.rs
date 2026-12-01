@@ -57,10 +57,12 @@ pub const MASS_TAU_UNCERTAINTY_EV: f64 = 0.09e6; // eV/c²
 /// on the antineutrino; the direct limit on the neutrino is < 27 eV (S066MNE).
 pub const MASS_LIMIT_ELECTRON_NEUTRINO_EV: f64 = 0.45; // eV/c²
 
-/// PDG 2026, listing S066, block S066MNM: < 0.19 MeV, CL = 90%.
+/// PDG 2026, listing S066, block S066MNM: < 0.19 MeV, CL = 90%. A footnote
+/// restricts a listed limit to Dirac neutrinos.
 pub const MASS_LIMIT_MUON_NEUTRINO_EV: f64 = 0.19e6; // eV/c²
 
-/// PDG 2026, listing S066, block S066MNT: < 18.2 MeV, CL = 95%.
+/// PDG 2026, listing S066, block S066MNT: < 18.2 MeV, CL = 95%. A footnote
+/// states a limit for a Dirac neutrino.
 pub const MASS_LIMIT_TAU_NEUTRINO_EV: f64 = 18.2e6; // eV/c²
 
 /// PDG 2026, listing S000, block S000M: < 1×10⁻¹⁸ eV. The listing gives no

@@ -69,18 +69,37 @@ pub enum Mass {
         confidence_level_percent: u8,
         unit: MassUnit,
         decimals: usize,
-        /// True if the measurement is on the antineutrino: applying it to the
-        /// neutrino assumes CPT symmetry (equal masses).
-        cpt_assumed: bool,
+        /// True if the measurement is on the antiparticle. Applying the limit to
+        /// the other state assumes CPT symmetry (equal masses).
+        measured_on_antiparticle: bool,
     },
     /// Zero mass according to theory, with the experimental limit if any.
     TheoreticalZero { experimental_limit_ev: Option<f64> },
 }
 
+/// Name and symbol of an antiparticle.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct AntiparticleName {
+    pub name: &'static str,
+    pub symbol: &'static str,
+}
+
+/// How a species behaves under charge conjugation. The antiparticle name is
+/// stored here so that a self-conjugate species cannot have one.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ChargeConjugation {
+    DistinctAntiparticle(AntiparticleName),
+    SelfConjugate,
+    /// Neutrinos: whether they are Dirac particles (distinct antiparticle) or
+    /// Majorana particles (self-conjugate) is not known. Experiments still
+    /// distinguish neutrinos from antineutrinos, hence the name.
+    Unknown(AntiparticleName),
+}
+
 /// Quantized quantities are integers (thirds or halves): a floating-point number
 /// cannot represent 1/3 exactly.
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Particle {
+pub struct ParticleSpecies {
     pub name: &'static str,
     pub symbol: &'static str,
     /// Neutrino flavor (ν with e, μ or τ). Separate field, because Unicode has
@@ -95,9 +114,13 @@ pub struct Particle {
     pub spin_halves: u8,
     /// T₃, in halves. For fermions, value of the left-handed chirality
     /// component: the right-handed component has T₃ = 0.
-    pub weak_isospin_t3_halves: i8,
+    /// `None` if the species is not a T₃ eigenstate.
+    pub weak_isospin_t3_halves: Option<i8>,
     /// In thirds.
     pub baryon_number_thirds: i8,
     pub lepton_number: i8,
+    pub charge_conjugation: ChargeConjugation,
     pub mass: Mass,
+    /// Reservation to display with the values.
+    pub note: Option<&'static str>,
 }

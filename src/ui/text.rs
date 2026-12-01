@@ -24,10 +24,11 @@ pub fn draw(
     // Positions (in characters) of the letters that need a bar.
     let mut barred = Vec::new();
     let mut count = 0;
+    let mut previous = ' ';
 
     for character in text.chars() {
         if character == OVERBAR {
-            barred.push(count - 1);
+            barred.push((count - 1, previous));
             continue;
         }
         let (drawn, drawn_size) = match plain_character(character) {
@@ -40,26 +41,35 @@ pub fn draw(
         }
         job.append(&drawn.to_string(), 0.0, format);
         count += 1;
+        previous = character;
     }
 
     let galley = painter.layout_job(job);
     let rect = anchor.anchor_size(position, galley.size());
 
-    for index in barred {
+    for (index, letter) in barred {
         let left = galley.pos_from_cursor(CCursor::new(index)).left();
         let right = galley.pos_from_cursor(CCursor::new(index + 1)).left();
-        let y = rect.top() + size * style::OVERBAR_OFFSET_RATIO;
+        let y = rect.top() + size * overbar_offset_ratio(letter);
+        let width = (size * style::OVERBAR_WIDTH_RATIO).max(style::OVERBAR_MIN_WIDTH);
         painter.line_segment(
             [
                 Pos2::new(rect.left() + left, y),
                 Pos2::new(rect.left() + right, y),
             ],
-            Stroke::new(style::OVERBAR_WIDTH, color),
+            Stroke::new(width, color),
         );
     }
 
     painter.galley(rect.min, galley, color);
     rect
+}
+
+fn overbar_offset_ratio(letter: char) -> f32 {
+    match letter {
+        'b' | 'd' | 't' => style::OVERBAR_OFFSET_TALL_RATIO,
+        _ => style::OVERBAR_OFFSET_RATIO,
+    }
 }
 
 /// Plain equivalent of a superscript. "²" is absent: the font has it.
