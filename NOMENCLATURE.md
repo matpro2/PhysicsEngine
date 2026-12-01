@@ -3,54 +3,54 @@
 Every displayed label and every field of the code is listed here.
 
 **Sources**
-- **PDG**: Particle Data Group, *Review of Particle Physics*, 2026 edition, Int. J. Mod. Phys. A 41, 2630011 (2026). Listings read on pdglive.lbl.gov, identifier in parentheses.
+- **PDG**: Particle Data Group, *Review of Particle Physics*, 2026 edition, Int. J. Mod. Phys. A 41, 2630011 (2026). Listings read on pdglive.lbl.gov, identifier in parentheses. "Review N" is the review of that number (PDF files of pdg.lbl.gov/2026/reviews): 1 Physical Constants, 8 Naming Scheme for Hadrons, 9 Quantum Chromodynamics, 10 Electroweak Model, 11 Higgs Boson, 13 CP Violation, 14 Neutrino Masses, 15 Quark Model, 45 Monte Carlo Numbering, 48 SU(n) Multiplets, 60 Quark Masses, 61 Top Quark, 92 Grand Unified Theories. *Tests of Conservation Laws* has no number.
 - **CODATA**: CODATA 2022, physics.nist.gov.
 - **Griffiths**: D. Griffiths, *Introduction to Elementary Particles*.
 - **Halzen & Martin**: F. Halzen, A. D. Martin, *Quarks and Leptons*.
 
 **Status**
 - **Verified**: read in the stated source. Text in quotation marks is the source wording.
-- **To be confirmed**: usual term, cited from memory; the textbook has not been re-read, the page is still to be added.
+- **To be confirmed**: not found in the PDG 2026 documents, or found with a different wording. The alternative source is cited from memory and has not been re-read.
 - **No source**: reported, to be decided.
 
 ## Displayed labels
 
 | Label | Definition | Source and wording | Status |
 |---|---|---|---|
-| Fermion | Particle with half-integer spin (Fermi-Dirac statistics). | Griffiths | To be confirmed |
-| Boson | Particle with integer spin (Bose-Einstein statistics). | Griffiths | To be confirmed |
-| Quark | Elementary fermion carrying color charge. | PDG (Q123, Q004, Q005, Q007); definition: Griffiths | To be confirmed (definition) |
-| Lepton | Elementary fermion without color charge. | Griffiths | To be confirmed |
-| Gauge boson | Spin-1 boson that carries an interaction (γ, g, Z, W). | Halzen & Martin | To be confirmed |
-| Scalar boson | Spin-0 boson (H). | Halzen & Martin | To be confirmed |
-| Generation | Rank (1 to 3) of a group of two quarks and two leptons; not applicable to bosons. | Griffiths | To be confirmed |
-| Electric charge (Q) | Electric charge, in multiples of e. | Griffiths; e: CODATA | To be confirmed |
-| Spin | Intrinsic angular momentum, in units of ħ. | Griffiths | To be confirmed |
+| Fermion | Particle with half-integer spin (Fermi-Dirac statistics). | Review 11, 11.1: "all fermions (quarks and leptons)"; review 15, 15.2: "fermions with spin 1/2". The definition by half-integer spin was not found; alternative: Griffiths | Verified (term), to be confirmed (definition) |
+| Boson | Particle with integer spin (Bose-Einstein statistics). | Review 15, 15.1: "bosons"; review 11, 11.1: "Higgs boson". The definition by integer spin was not found; alternative: Griffiths | Verified (term), to be confirmed (definition) |
+| Quark | Elementary fermion carrying color charge. | Review 15, 15.2: "strongly interacting fermions with spin 1/2"; review 9, 9.1: "quarks come in three 'colors.'" | Verified |
+| Lepton | Elementary fermion without color charge. | Review 11, 11.1: "quarks and leptons"; review 14, 14.1, for neutrinos: "fermions that do not have strong nor electromagnetic interactions". General definition not found; alternative: Griffiths | Verified (term), to be confirmed (definition) |
+| Gauge boson | Spin-1 boson that carries an interaction (γ, g, Z, W). | Review 10, 10.1: "gauge bosons"; review 14, 14.1: "forces mediated by spin-1 particles"; summary table "GAUGE AND HIGGS BOSONS" | Verified |
+| Scalar particle | Spin-0 elementary particle (H). Replaces "Scalar boson". | Review 11, 11.1: "fundamental scalar particle"; section 11.3.9: "spin-0" | Verified |
+| Generation | Rank (1 to 3) of a group of two quarks and two leptons; not applicable to bosons. | Review 15, 15.2: "three generations of quarks"; review *Tests of Conservation Laws*, section 1: "three generations of fermions". The PDG also writes "family" (review 10, 10.1: "three sequential fermion families") | Verified |
+| Electric charge (Q) | Electric charge, in multiples of e. | Review 15, Table 15.1: "Q – electric charge", "in units of the elementary charge e" (15.2) | Verified |
+| Spin | Intrinsic angular momentum, in units of ħ. | Review 15, 15.2: "spin 1/2". The definition in units of ħ was not found; alternative: Griffiths | Verified (term), to be confirmed (definition) |
 | Mass | Mass of the particle, in eV/c² and multiples. | PDG (listings given in `constants.rs`) | Verified |
-| ± (value) | Uncertainty published with the value. | PDG, same listings | Verified |
-| ≈ (value) | Rounded mass on a tile, see the rounding rule below. | Usual mathematical sign | To be confirmed |
+| ± (value) | Uncertainty published with the value. | PDG, same listings; quarks u, d, s, c, b: summary table QUARKS, "CL = 90%" | Verified |
+| ≈ (value) | Rounded mass on a tile, see the rounding rule below. | Review 10, 10.1: "v = […] ≈ 246 GeV" | Verified |
 | < (value) | Upper limit on a mass. | PDG (S066, S000): "<" | Verified |
 | MS-bar, μ = 2 GeV | Modified minimal subtraction scheme, at the renormalization scale 2 GeV. | PDG (Q123SM): "renormalization scale of μ = 2 GeV" | Verified |
-| m̄c(m̄c), MS-bar | Running charm mass at the scale of its own mass. | PDG (Q004M): "'running' mass"; barred notation: usual | Verified (scheme), to be confirmed (notation) |
-| m̄b(m̄b), MS-bar | Running bottom mass at the scale of its own mass. | PDG (Q005M); barred notation: usual | Verified (scheme), to be confirmed (notation) |
+| m̄c(m̄c), MS-bar | Running charm mass at the scale of its own mass. | Listing c quark (Q004M): "'running' mass m_c (µ = m_c) in the MS scheme"; review 60, 60.6.1 and 60.6.2: "m_c(m_c)". Text extraction shows no overline, neither on m nor on MS | Verified (scheme), to be confirmed (overline) |
+| m̄b(m̄b), MS-bar | Running bottom mass at the scale of its own mass. | Listing b quark (Q005M): "'running mass' m_b(µ = m_b) in the MS scheme"; review 60, 60.6.1 and 60.6.2: "m_b(m_b)". Text extraction shows no overline, neither on m nor on MS | Verified (scheme), to be confirmed (overline) |
 | direct measurements | Top mass obtained from direct measurements. | PDG (Q007, Q007TP) | Verified |
 | ν̄ MASS (electron based) | Limit obtained on the electron antineutrino. | PDG (S066MAE): "ν̄ MASS (electron based)" | Verified |
 | ν MASS (muon based) | Limit on the muon neutrino. | PDG (S066MNM): "ν MASS (muon based)" | Verified |
 | ν MASS (tau based) | Limit on the tau neutrino. | PDG (S066MNT): "ν MASS (tau based)" | Verified |
 | CL | Confidence level. | PDG (S066): "CL" | Verified |
-| assumption: CPT symmetry | A particle and its antiparticle have the same mass; allows the ν̄e limit to be applied to νe. | Griffiths | To be confirmed |
-| 0 (theoretical) | Zero mass according to theory. | PDG, gluon (G021): "Mass m = 0.", "Theoretical value." For the photon, the listing read (S000) only gives the limit. | Verified (gluon), to be confirmed (photon) |
-| experimental limit | Measured upper bound on the photon mass; no CL in the listing. | PDG (S000M) | Verified (value), to be confirmed (wording) |
-| Baryon number | +1/3 per quark, −1/3 per antiquark. | Griffiths | To be confirmed |
-| Lepton number | +1 per lepton, −1 per antilepton; the flavor follows from the generation. | Griffiths | To be confirmed |
-| Weak isospin T₃ | Third component of weak isospin. | Halzen & Martin | To be confirmed |
-| (left-handed chirality) | T₃ of the left-handed component of a fermion; the right-handed component has T₃ = 0. Absent for bosons. | Halzen & Martin | To be confirmed |
-| (right-handed chirality) | T₃ of an antifermion: the antiparticle of a left-handed fermion is right-handed. | Halzen & Martin | To be confirmed |
-| Charge conjugation | Operation that turns a particle into its antiparticle. The row states whether the two differ. | Griffiths; PDG (S004, S035, S043): "charge conjugates" | Verified ("charge conjugates"), to be confirmed (row label) |
-| distinct antiparticle | The antiparticle differs from the particle. | None found; PDG (S044) only has "particle/antiparticle states" | No source |
-| self-conjugate | The particle is its own antiparticle. | Griffiths; not found in the PDG listings read | To be confirmed |
-| unknown (Dirac or Majorana) | It is not known whether the neutrino differs from its antiparticle (Dirac) or not (Majorana). | PDG (S066MNT): "Dirac or Majorana neutrinos"; "unknown": not found in the listings read | Verified (Dirac, Majorana), to be confirmed (unknown) |
-| Elementary particles | Particles with no known internal structure; title of the section. | Griffiths (book title) | To be confirmed |
+| assumption: CPT symmetry | A particle and its antiparticle have the same mass; allows the ν̄e limit to be applied to νe. | Review *Tests of Conservation Laws*, section 3: "CPT symmetry implies the equality of the masses and widths of a particle and its antiparticle"; listing S066MNE: the masses "can be different for a Dirac neutrino in the absence of CPT invariance" | Verified |
+| 0 (theoretical) | Zero mass according to theory. | Gluon (G021): "Mass m = 0. Theoretical value." Photon, review 11, 11.2.1: "the photon, remains massless" | Verified |
+| experimental limit | Measured upper bound on the photon mass; no CL in the listing. | Value: S000M. Wording, review *Tests of Conservation Laws*, introduction: "experimental limits" | Verified |
+| Baryon number | +1/3 per quark, −1/3 per antiquark. | Review 15, 15.2: "Quarks have the additive baryon number 1/3, antiquarks –1/3" | Verified |
+| Lepton number | +1 per lepton, −1 per antilepton; the flavor follows from the generation. | Review *Tests of Conservation Laws*, section 6: "total lepton number L = L_e + L_µ + L_τ". The values +1 and −1 were not found; alternative: Griffiths | Verified (term), to be confirmed (values) |
+| Weak isospin T₃ | Third component of weak isospin. | Review 10, 10.1, Eq. 10.7: "T_i^3 […] is the third component of the weak isospin of fermion i", with +1/2, −1/2 and "zero for right-handed fields" | Verified |
+| (left-handed) | T₃ of the left-handed component of a fermion; the right-handed component has T₃ = 0. Absent for bosons. Replaces "(left-handed chirality)". | Values: review 10, 10.1, Eq. 10.7. Wording: "left-handed u_i" (10.1), "left-handed component of the fermion" (review 14, 14.1) | Verified |
+| (right-handed) | T₃ of an antifermion: the antiparticle of a left-handed fermion is right-handed. Replaces "(right-handed chirality)". | Review 13, introduction: "a left-handed electron […] is transformed under CP into a right-handed positron" | Verified |
+| Charge conjugation | Operation that turns a particle into its antiparticle. The row states whether the two differ. | Review 13, introduction: "Under C, particles and antiparticles are interchanged, by conjugating all internal quantum numbers"; *Tests of Conservation Laws*, section 1: "Charge conjugation (C)" | Verified |
+| distinct antiparticle | The antiparticle differs from the particle. | Different wording and context, review 45 (Monte Carlo numbering), about hypothetical particles: "where there is a distinct new antiparticle" | No source |
+| self-conjugate | The particle is its own antiparticle. | Review *Tests of Conservation Laws*, section 1: "neutral (self-conjugate) particles"; review 13: "their own antiparticles" | Verified |
+| unknown (Dirac or Majorana) | It is not known whether the neutrino differs from its antiparticle (Dirac) or not (Majorana). | Review 14, 14.9: oscillations "give us no information on whether they are Dirac or Majorana particles". The word "unknown" was not found | Verified (statement), to be confirmed (wording) |
+| Elementary particles | Particles with no known internal structure; title of the section. | Review 11, 11.1: "the known elementary particles" | Verified |
 | Particles, Antiparticles | Filters. Self-conjugate species belong to both. | PDG (S044): "particle/antiparticle states" | Verified |
 | All | Filter that keeps every tile. | User interface word | No source |
 | e, eV/c², MeV/c², GeV/c² | Elementary charge and mass units. | CODATA; PDG | Verified |
@@ -69,8 +69,9 @@ These terms are in the data and in DESIGN.md, and are not displayed yet. "Review
 | Topness | +1 for t, −1 for the top antiquark, 0 for the other quarks. | Review 15, Table 15.1: "topness" | Verified |
 | Color singlet | Representation without color charge; physical states are color singlets. | Review 15: "its physical states are color singlets" | Verified |
 | Color octet | Representation of the gluon. | PDG, gluon (summary tables): "SU(3) color octet" | Verified |
-| Color triplet, antitriplet | Representations of quarks and antiquarks. | Halzen & Martin | To be confirmed |
-| Dynkin labels (p, q) | Pair of integers that identifies an SU(3) representation; its dimension is (p+1)(q+1)(p+q+2)/2. | Usual in group theory, no textbook read | To be confirmed |
+| Fundamental representation (3), its conjugate (3̄) | Color representations of quarks and antiquarks. Replaces "color triplet, antitriplet". | Review 9, 9.1: quarks are "in the fundamental representation of the SU(3) color group"; review 48, 48.1, for flavor SU(n): the quark and antiquark multiplets "are conjugate to one another". The exact phrase "conjugate of the fundamental representation" was not found | Verified (terms) |
+| Multiplet labels (α, β) | Pair of nonnegative integers that identifies an SU(3) multiplet; the number of particles is (α+1)(β+1)(α+β+2)/2; conjugation swaps the labels. Replaces "Dynkin labels (p, q)". | Review 48, 48.1: "Multiplet labels"; Eq. 48.2 | Verified |
+| 1, 3, 3̄, 8 | Symbols of the color representations, by number of states. | Review 15, Eq. 15.23 (3 ⊗ 3 = 6 ⊕ 3̄), 15.27 (10 ⊕ 8 ⊕ 8 ⊕ 1), for flavor SU(3) | Verified (notation) |
 
 **Symbols.** The PDG uses S, C, B and T for strangeness, charm, bottomness and topness. These letters also denote spin, C-parity, baryon number and tetraquarks (T), and T₃ is the weak isospin. The project writes the full names instead and invents no symbol. Unambiguous PDG symbols are kept: Q, I₃, J, P, and C-parity inside J^PC.
 
@@ -88,18 +89,21 @@ The full value, the uncertainty, the scheme, the confidence level and the CPT as
 
 ## Names and symbols
 
-- Symbols: PDG listing headings for e, μ, τ, γ, g, Z, H (**verified**). u, d, c, s, t, b, νe, νμ, ντ: usual notation, listing headings not recorded (**to be confirmed**).
+- Symbols: listing headings for e, μ, τ, γ, g, Z, H; summary table QUARKS for u, d, s, c, b, t; review 14 and review 45 for νe, νμ, ντ (**verified**).
 - **Exception: W⁺.** The PDG listing heading (S043) is "W". The display uses "W⁺ boson" and "W⁺", because the displayed values (Q = +1, T₃ = +1) are those of the W⁺. The W⁻ is its antiparticle.
-- Antiparticle symbols: ū, d̄, s̄, c̄, b̄ (S044), e⁺ (S003), μ⁺ (S004), τ⁺ (S035), W⁻ (S043) and ν̄ (S066) are printed by the PDG (**verified**). t̄ and the flavor subscripts of ν̄μ and ν̄τ were not found in the listings read (**to be confirmed**).
-- Antiparticle names: Up antiquark, Down antiquark, Charm antiquark, Strange antiquark, Top antiquark, Bottom antiquark, Positron, Antimuon, Antitau, Electron antineutrino, Muon antineutrino, Tau antineutrino, W⁻ boson. None of these words was found in the PDG listings read; standard English literature (Griffiths) (**to be confirmed**).
-- Names: "Photon" and "Gluon" are PDG headings, "γ (photon)" (S000) and "g (gluon)" (G021) (**verified**). Up quark, Down quark, Charm quark, Strange quark, Top quark, Bottom quark, Electron, Muon, Tau, Electron neutrino, Muon neutrino, Tau neutrino, Z boson, W⁺ boson, Higgs boson: standard English literature (Griffiths) (**to be confirmed**).
+- Antiparticle symbols: ū, d̄, s̄, c̄, b̄ (S044), e⁺ (S003), μ⁺ (S004), τ⁺ (S035), W⁻ (S043) and ν̄ (S066) are printed by the PDG (**verified**). t̄: review 61, 61.1. ν̄e and ν̄μ: review 14, 14.6.2.1. ν̄τ: review 14, 14.6.4.2 and 14.7 (**verified**).
+- Antiparticle names:
+  - Positron: review 13, introduction; antineutrino: review 14, 14.2, with "electron neutrino and antineutrino" in 14.8; top antiquark: review 61, 61.2.3.2, "top-antiquark" (the usual form there is "antitop quark"; "Top antiquark" is kept by decision); W⁻: listing S043 (**verified**).
+  - Different wording: "up-type antiquark" (review 13). Up, Down, Charm, Strange and Bottom antiquark as such were not found; "antiquark" is **verified** (review 9, 9.1). "Muon antineutrino" and "Tau antineutrino" in full were not found (**to be confirmed**; Griffiths).
+  - Antimuon, Antitau: not found; "positive muons" occurs in the PDG (review 34), and "antilepton" in *Tests of Conservation Laws*, section 3 (**to be confirmed**; Griffiths).
+- Names: "Photon" and "Gluon" are PDG headings, "γ (photon)" (S000) and "g (gluon)" (G021) (**verified**). Up quark and Down quark: review 60, Figure 60.2; Strange quark: review 60, 60.5.1; Charm quark: review 60, 60.6.2; Bottom quark: review 15, 15.5.1; Top quark: review 61; Electron: review 1, "electron mass"; Muon: *Tests of Conservation Laws*, section 5; Tau: same section, "tau leptons"; Electron neutrino: review 14, 14.5.1; Muon neutrino and Tau neutrino: review 14, 14.6.2.2; Z boson: review 10, 10.1; Higgs boson: review 11 (**verified**). "W boson" is verified (review 10); "W⁺ boson" is the exception above.
 
 ## Code fields
 
 | Field or type | Scientific term | Reference |
 |---|---|---|
 | `Statistics` (`Fermion`, `Boson`) | Quantum statistics | Fermion, Boson |
-| `ParticleType` (`Quark`, `Lepton`, `GaugeBoson`, `ScalarBoson`), `particle_type` | Quark, lepton, gauge boson, scalar boson. The word "type" itself has **no source**; it is not displayed. | Labels above |
+| `ParticleType` (`Quark`, `Lepton`, `GaugeBoson`, `ScalarParticle`), `particle_type` | Quark, lepton, gauge boson, scalar particle. The word "type" itself has **no source**; it is not displayed. | Labels above |
 | `generation` | Generation (0 = not applicable, storage convention) | Generation |
 | `electric_charge_thirds` | Electric charge, in thirds of e | Electric charge (Q) |
 | `spin_halves` | Spin, in halves | Spin |
@@ -109,13 +113,13 @@ The full value, the uncertainty, the scheme, the confidence level and the CPT as
 | `FlavorQuantumNumbers`, `flavor` | Flavor quantum numbers of a quark | Flavor and color below |
 | `isospin_3_halves` | I₃, in halves | Flavor and color below |
 | `strangeness`, `charm`, `bottomness`, `topness` | Strangeness, charm, bottomness, topness | Flavor and color below |
-| `ColorRepresentation`, `color` (`Singlet`, `Triplet`, `Antitriplet`, `Octet`) | SU(3) color representation | Flavor and color below |
-| `dynkin_labels`, `dimension` | Dynkin labels and dimension of a representation | Flavor and color below |
+| `ColorRepresentation`, `color` (`Singlet`, `Fundamental`, `ConjugateFundamental`, `Octet`) | SU(3) color representation | Flavor and color below |
+| `multiplet_labels`, `dimension`, `label` | Multiplet labels, number of states and symbol of a representation | Flavor and color below |
 | `conjugate` | Antiparticle value: opposite flavor, conjugate representation | Antiparticles |
 | `mass`, `Mass`, `value_ev` | Mass, in eV/c² | Mass |
 | `Measured`, `uncertainty_ev` | Measured value and uncertainty | ± |
 | `UpperLimit`, `limit_ev` | Upper limit | PDG limits (S066) |
-| `confidence_level_percent` | Confidence level | CL |
+| `confidence_level_percent` | Confidence level of a limit or of an uncertainty; no value if the source does not state it | CL |
 | `measured_on_antiparticle` | State on which the limit was measured; CPT symmetry is assumed for the other one | assumption: CPT symmetry |
 | `ChargeConjugation`, `charge_conjugation` (`DistinctAntiparticle`, `SelfConjugate`, `Unknown`) | Charge conjugation | Charge conjugation and its three values |
 | `is_anti` | Antiparticle | Antiparticles |
@@ -128,10 +132,10 @@ Technical fields, with **no scientific source** because they do not describe phy
 
 ## Reservations about values
 
-- **Higgs T₃ (—)**: no value is given. The physical H boson is not a T₃ eigenstate: it is formed from the neutral component of the doublet and its conjugate. Halzen & Martin, **to be confirmed**.
-- **Quark uncertainties**: those of the listings; their interpretation as 1 standard deviation is a deduction.
+- **Higgs T₃ (—)**: no value is given. Review 11, 11.2.1, Eq. 11.3 to 11.5: the neutral part of the doublet is φ⁰ + ia⁰ and the physical Higgs field is the "real component (H)" (quotation **verified**). "Formed from the neutral component of the doublet and its conjugate" and "not a T₃ eigenstate" are deduced from it and are not written there (**to be confirmed**).
+- **Quark uncertainties**: summary table QUARKS, "CL = 90%", for u, d, s, c and b. The top uncertainty has no confidence level there. Review 60, 60.4: the one-standard-deviation errors are multiplied by 1.645 for a 90% confidence interval (**verified**).
 - **Antiparticle masses**: taken equal to the particle masses (CPT symmetry). PDG tests: (m_e+ − m_e−)/m_average < 8×10⁻⁹, CL = 90% (S003DM); (m_τ+ − m_τ−)/m_average < 2.8×10⁻⁴, CL = 90% (S035MDF); m_W+ − m_W− = −0.029 ± 0.028 GeV (S043MD). No mass test was found for the muon; the quark listings were not checked.
-- **Neutrino limits**: the PDG does not state whether the muon-based and tau-based limits apply to ν, ν̄ or both; the display follows the printed label "ν MASS". Footnotes restrict limits to Dirac neutrinos (S066MNM: "For Dirac neutrinos only."; S066MNT: "limit for a Dirac neutrino").
-- **Lepton number of neutrinos**: if neutrinos are Majorana particles, lepton number is not conserved and ±1 is a convention.
-- **Gluon**: self-conjugate as a species, not for an individual color state.
-- **Charge conjugation of chiral fermions**: charge conjugation alone does not change chirality; the operation relating a left-handed fermion to its right-handed antifermion is CP. The row uses the usual particle-antiparticle meaning.
+- **Neutrino limits**: the PDG states that each limit is on the square root of an effective m², a sum over mass eigenstates (S066MAE, S066MNM, S066MNT: "m² (eff)"; review *Neutrino Properties*). The muon-based value comes from π⁺ decay at rest, which produces a neutrino. The tau-based one uses τ decays. The PDG adds that "the possible distinction between ν and ν̄ properties is usually ignored elsewhere in these Listings" (S066MNE). The footnotes about Dirac neutrinos are attached to limits that the PDG does not use; an earlier version of this file applied them to the displayed limits by mistake.
+- **Lepton number of neutrinos**: a Majorana mass term "breaks lepton number by two units" (review 14, 14.2), so ±1 is then a convention (**verified**).
+- **Gluon**: self-conjugate as a species, not for an individual color state. Not found in the PDG (**to be confirmed**).
+- **Charge conjugation of chiral fermions**: charge conjugation alone does not change chirality; the operation relating a left-handed fermion to its right-handed antifermion is CP (review 13, introduction, **verified**). The row uses the usual particle-antiparticle meaning.

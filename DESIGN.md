@@ -25,13 +25,13 @@ Quantized quantities are exact, so they are stored as integers:
 | Generation | 1 to 3, 0 for bosons |
 | I₃ | halves, quarks only |
 | Strangeness, charm, bottomness, topness | integers, quarks only |
-| Color | representation: singlet, triplet, antitriplet, octet |
+| Color | representation: 1 (singlet), 3 (fundamental), 3̄ (its conjugate), 8 (octet) |
 
 The display converts them into an exact fraction (e.g. +2/3). Flavor quantum numbers and color are stored but not displayed yet.
 
-- **Weak isospin T₃**: value of the left-handed chirality component for fermions (the right-handed one has T₃ = 0). Higgs: no value, the physical H boson is not a T₃ eigenstate.
+- **Weak isospin T₃**: value of the left-handed component for fermions (the right-handed one has T₃ = 0). Higgs: no value, the physical H boson is not a T₃ eigenstate.
 - **Charge conjugation**: each species has a distinct antiparticle, is self-conjugate (photon, gluon, Z, Higgs) or is unknown (neutrinos: Dirac or Majorana).
-- **Antiparticle**: electric charge, baryon number, lepton number, flavor quantum numbers and T₃ change sign; mass and spin are identical. It cannot be created for a self-conjugate species. T₃ of an antifermion is that of its right-handed chirality component.
+- **Antiparticle**: electric charge, baryon number, lepton number, flavor quantum numbers and T₃ change sign; mass and spin are identical. It cannot be created for a self-conjugate species. T₃ of an antifermion is that of its right-handed component.
 - **Mass**: stored in eV/c² with its uncertainty, and its scheme for quarks. Source: Particle Data Group, 2026 edition. Neutrinos: upper limits. Photon and gluon: 0 (theoretical), with the experimental limit for the photon.
 
 ## 4. Architecture
@@ -49,7 +49,7 @@ The display converts them into an exact fraction (e.g. +2/3). Flavor quantum num
 - Index: square tiles of fixed size with the symbol, the name and, in the top left corner, three unlabeled lines: rounded mass, electric charge, spin (rounding rule in `NOMENCLATURE.md`); the number of columns follows the width. The layout is generic and does not reproduce the Standard Model table.
 - Details: right panel with symbol, name, statistics and type (e.g. "Fermion · Quark"), generation, electric charge, spin, mass, charge conjugation, baryon and lepton numbers, weak isospin T₃, and a note if any. Closed by clicking the same tile, with the × button, or when a filter hides the selected tile. Terms and sources: `NOMENCLATURE.md`.
 - Components: `tile.rs`, `index.rs`, `details.rs` and `selection.rs` know nothing about particles; `elementary_particles.rs` converts the data for them.
-- One accent color per type: quarks, leptons, gauge bosons, scalar boson.
+- One accent color per type: quarks, leptons, gauge bosons, scalar particle.
 
 ## 6. Hadrons
 
@@ -144,8 +144,8 @@ States, upper bounds before Fermi statistics:
 
 ### 6.8 Roadmap
 
-1. **Foundations** (this step): flavor quantum numbers, color representations, this design.
-2. **Quark mass uncertainties** (next step): replace the pdgLive values by those of the PDG summary tables, shown with "CL = 90%": u 2.16 ± 0.07, d 4.70 ± 0.07, s 92.9 ± 0.7 MeV; c 1.2729 ± 0.0045, b 4.186 ± 0.006 GeV. The current values are 1 standard deviation and do not say so; review 60 gives the factor 1.645 between the two.
+1. **Foundations** (done): flavor quantum numbers, color representations, this design.
+2. **Quark mass uncertainties** (done): values of the PDG summary table QUARKS, shown with "CL = 90%" for u, d, s, c and b.
 3. **Combination generator**: color neutrality and flavor contents up to N. Test: the counts of 6.7.
 4. **Excited states**: J^P(C), multiplicities, Fermi statistics of baryons, names of 6.6. Test: known multiplets (nonets, 56, 70, 20) and no forbidden J^PC for qq̄.
 5. **PDG import and matching**: conversion with `sqlite3.exe`, attribution, matching of observed hadrons with candidates. Test: every imported hadron is matched or listed as unmatched.

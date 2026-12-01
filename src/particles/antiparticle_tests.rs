@@ -205,8 +205,8 @@ fn chirality_depends_on_the_state() {
         let statistics = particle.species().particle_type.statistics();
         let expected = match (statistics, particle.is_anti()) {
             (Statistics::Boson, _) => "",
-            (Statistics::Fermion, false) => "(left-handed chirality)",
-            (Statistics::Fermion, true) => "(right-handed chirality)",
+            (Statistics::Fermion, false) => "(left-handed)",
+            (Statistics::Fermion, true) => "(right-handed)",
         };
         assert_eq!(particle.chirality_label(), expected, "{}", particle.name());
     }

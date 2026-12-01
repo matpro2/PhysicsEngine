@@ -15,7 +15,7 @@ pub enum ParticleType {
     Quark,
     Lepton,
     GaugeBoson,
-    ScalarBoson,
+    ScalarParticle,
 }
 
 impl ParticleType {
@@ -23,7 +23,7 @@ impl ParticleType {
     pub fn statistics(self) -> Statistics {
         match self {
             ParticleType::Quark | ParticleType::Lepton => Statistics::Fermion,
-            ParticleType::GaugeBoson | ParticleType::ScalarBoson => Statistics::Boson,
+            ParticleType::GaugeBoson | ParticleType::ScalarParticle => Statistics::Boson,
         }
     }
 }
@@ -54,6 +54,8 @@ pub enum Mass {
     Measured {
         value_ev: f64,
         uncertainty_ev: f64,
+        /// `None` if the source does not state it.
+        confidence_level_percent: Option<u8>,
         unit: MassUnit,
         /// Published decimals, in `unit`. An `f64` does not keep trailing
         /// zeros (172.60), although they are part of the measurement.
@@ -115,7 +117,7 @@ pub struct ParticleSpecies {
     pub electric_charge_thirds: i8,
     /// In halves.
     pub spin_halves: u8,
-    /// T₃, in halves. For fermions, value of the left-handed chirality
+    /// T₃, in halves. For fermions, value of the left-handed
     /// component: the right-handed component has T₃ = 0.
     /// `None` if the species is not a T₃ eigenstate.
     pub weak_isospin_t3_halves: Option<i8>,

@@ -61,6 +61,6 @@ pub fn accent(particle_type: ParticleType) -> Color32 {
         ParticleType::Quark => Color32::from_rgb(176, 132, 255),
         ParticleType::Lepton => Color32::from_rgb(88, 214, 141),
         ParticleType::GaugeBoson => Color32::from_rgb(255, 138, 101),
-        ParticleType::ScalarBoson => Color32::from_rgb(255, 213, 79),
+        ParticleType::ScalarParticle => Color32::from_rgb(255, 213, 79),
     }
 }

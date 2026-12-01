@@ -29,7 +29,7 @@ fn particle_type_sizes() {
     assert_eq!(of_type(ParticleType::Quark).len(), 6);
     assert_eq!(of_type(ParticleType::Lepton).len(), 6);
     assert_eq!(of_type(ParticleType::GaugeBoson).len(), 4);
-    assert_eq!(of_type(ParticleType::ScalarBoson).len(), 1);
+    assert_eq!(of_type(ParticleType::ScalarParticle).len(), 1);
 }
 
 #[test]
@@ -86,7 +86,7 @@ fn quantum_numbers_match_particle_type() {
             ParticleType::Quark => (1, 1, 0),
             ParticleType::Lepton => (1, 0, 1),
             ParticleType::GaugeBoson => (2, 0, 0),
-            ParticleType::ScalarBoson => (0, 0, 0),
+            ParticleType::ScalarParticle => (0, 0, 0),
         };
         assert_eq!(p.spin_halves, spin, "{}", p.name);
         assert_eq!(p.baryon_number_thirds, baryon, "{}", p.name);
@@ -127,7 +127,7 @@ fn classification_labels() {
     );
     assert_eq!(
         particle("Higgs boson").classification_label(),
-        "Boson · Scalar boson"
+        "Boson · Scalar particle"
     );
 }
 
@@ -194,15 +194,25 @@ fn fractions_are_readable() {
 fn mass_lines_match_published_digits() {
     let ms_bar = "MS-bar, μ = 2 GeV";
     let expected = [
-        ("Up quark", "2.16 MeV/c²", "± 0.04 MeV/c²", ms_bar),
-        ("Down quark", "4.70 MeV/c²", "± 0.04 MeV/c²", ms_bar),
+        ("Up quark", "2.16 MeV/c²", "± 0.07 MeV/c², CL = 90%", ms_bar),
+        (
+            "Down quark",
+            "4.70 MeV/c²",
+            "± 0.07 MeV/c², CL = 90%",
+            ms_bar,
+        ),
         (
             "Charm quark",
             "1.2729 GeV/c²",
-            "± 0.0027 GeV/c²",
+            "± 0.0045 GeV/c², CL = 90%",
             "m̄c(m̄c), MS-bar",
         ),
-        ("Strange quark", "92.9 MeV/c²", "± 0.4 MeV/c²", ms_bar),
+        (
+            "Strange quark",
+            "92.9 MeV/c²",
+            "± 0.7 MeV/c², CL = 90%",
+            ms_bar,
+        ),
         (
             "Top quark",
             "172.60 GeV/c²",
@@ -211,8 +221,8 @@ fn mass_lines_match_published_digits() {
         ),
         (
             "Bottom quark",
-            "4.1859 GeV/c²",
-            "± 0.0034 GeV/c²",
+            "4.186 GeV/c²",
+            "± 0.006 GeV/c², CL = 90%",
             "m̄b(m̄b), MS-bar",
         ),
         (
@@ -310,6 +320,7 @@ fn rounding_that_gains_a_digit_keeps_four_significant_digits() {
     let mass = Mass::Measured {
         value_ev: 9.99996e6,
         uncertainty_ev: 1.0,
+        confidence_level_percent: None,
         unit: MassUnit::Mev,
         decimals: 5,
         scheme: None,

@@ -1,5 +1,5 @@
 use super::{
-    ColorRepresentation, FlavorQuantumNumbers, Particle, ParticleType, SPECIES, all_particles,
+    ColorRepresentation, FlavorQuantumNumbers, Mass, Particle, ParticleType, SPECIES, all_particles,
 };
 
 fn named(name: &str) -> Particle {
@@ -139,8 +139,8 @@ fn color_of_every_particle() {
     for particle in all_particles() {
         let is_quark = particle.species().particle_type == ParticleType::Quark;
         let expected = match (is_quark, particle.is_anti()) {
-            (true, false) => ColorRepresentation::Triplet,
-            (true, true) => ColorRepresentation::Antitriplet,
+            (true, false) => ColorRepresentation::Fundamental,
+            (true, true) => ColorRepresentation::ConjugateFundamental,
             _ if particle.name() == "Gluon" => ColorRepresentation::Octet,
             _ => ColorRepresentation::Singlet,
         };
@@ -151,16 +151,53 @@ fn color_of_every_particle() {
 #[test]
 fn color_representations() {
     let expected = [
-        (ColorRepresentation::Singlet, 1, (0, 0)),
-        (ColorRepresentation::Triplet, 3, (1, 0)),
-        (ColorRepresentation::Antitriplet, 3, (0, 1)),
-        (ColorRepresentation::Octet, 8, (1, 1)),
+        (ColorRepresentation::Singlet, 1, (0, 0), "1"),
+        (ColorRepresentation::Fundamental, 3, (1, 0), "3"),
+        (
+            ColorRepresentation::ConjugateFundamental,
+            3,
+            (0, 1),
+            "3\u{304}",
+        ),
+        (ColorRepresentation::Octet, 8, (1, 1), "8"),
     ];
-    for (color, dimension, labels) in expected {
+    for (color, dimension, labels, symbol) in expected {
         assert_eq!(color.dimension(), dimension);
-        assert_eq!(color.dynkin_labels(), labels);
+        assert_eq!(color.label(), symbol);
+        assert_eq!(color.multiplet_labels(), labels);
         // Conjugation swaps the labels and is its own inverse.
-        assert_eq!(color.conjugate().dynkin_labels(), (labels.1, labels.0));
+        assert_eq!(color.conjugate().multiplet_labels(), (labels.1, labels.0));
         assert_eq!(color.conjugate().conjugate(), color);
     }
+}
+
+#[test]
+fn only_the_five_lighter_quarks_state_a_confidence_level() {
+    for species in &SPECIES {
+        let level = match species.mass {
+            Mass::Measured {
+                confidence_level_percent,
+                ..
+            } => confidence_level_percent,
+            _ => continue,
+        };
+        // The PDG gives the top mass without a confidence level.
+        let is_quark = species.particle_type == ParticleType::Quark;
+        let expected = (is_quark && species.symbol != "t").then_some(90);
+        assert_eq!(level, expected, "{}", species.name);
+    }
+}
+
+#[test]
+fn rounded_bottom_mass_is_the_published_value() {
+    let bottom = named("Bottom quark");
+    assert_eq!(bottom.species().mass.rounded_label(), "≈4.186 GeV/c²");
+    assert_eq!(
+        bottom.mass_lines(),
+        [
+            "4.186 GeV/c²",
+            "± 0.006 GeV/c², CL = 90%",
+            "m\u{304}b(m\u{304}b), MS-bar"
+        ]
+    );
 }

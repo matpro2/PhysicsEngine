@@ -18,7 +18,7 @@ impl ParticleType {
             ParticleType::Quark => "Quark",
             ParticleType::Lepton => "Lepton",
             ParticleType::GaugeBoson => "Gauge boson",
-            ParticleType::ScalarBoson => "Scalar boson",
+            ParticleType::ScalarParticle => "Scalar particle",
         }
     }
 }
@@ -97,14 +97,20 @@ impl Particle {
             Mass::Measured {
                 value_ev,
                 uncertainty_ev,
+                confidence_level_percent,
                 unit,
                 decimals,
                 scheme,
-            } => [
-                format_mass(value_ev, unit, decimals),
-                format!("± {}", format_mass(uncertainty_ev, unit, decimals)),
-                scheme.map_or("", MassScheme::label).to_string(),
-            ],
+            } => {
+                let uncertainty = format_mass(uncertainty_ev, unit, decimals);
+                let confidence_level = confidence_level_percent
+                    .map_or(String::new(), |percent| format!(", CL = {percent}%"));
+                [
+                    format_mass(value_ev, unit, decimals),
+                    format!("± {uncertainty}{confidence_level}"),
+                    scheme.map_or("", MassScheme::label).to_string(),
+                ]
+            }
             Mass::UpperLimit {
                 limit_ev,
                 confidence_level_percent,
@@ -176,8 +182,8 @@ impl Particle {
     /// to fermions. The antiparticle of a left-handed fermion is right-handed.
     pub fn chirality_label(&self) -> &'static str {
         match self.species().particle_type.statistics() {
-            Statistics::Fermion if self.is_anti() => "(right-handed chirality)",
-            Statistics::Fermion => "(left-handed chirality)",
+            Statistics::Fermion if self.is_anti() => "(right-handed)",
+            Statistics::Fermion => "(left-handed)",
             Statistics::Boson => "",
         }
     }

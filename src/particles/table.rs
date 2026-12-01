@@ -2,6 +2,7 @@
 
 use super::color::ColorRepresentation;
 use super::constants::*;
+use super::mass::{gev, mev};
 use super::types::{
     AntiparticleName, ChargeConjugation, Mass, MassScheme, MassUnit, ParticleSpecies, ParticleType,
 };
@@ -19,7 +20,7 @@ const QUARK: ParticleSpecies = ParticleSpecies {
     baryon_number_thirds: 1,
     lepton_number: 0,
     flavor: None,
-    color: ColorRepresentation::Triplet,
+    color: ColorRepresentation::Fundamental,
     charge_conjugation: ChargeConjugation::SelfConjugate,
     mass: Mass::TheoreticalZero {
         experimental_limit_ev: None,
@@ -75,7 +76,9 @@ pub static SPECIES: [ParticleSpecies; 17] = [
         symbol: "u",
         charge_conjugation: distinct("Up antiquark", "u\u{304}"),
         generation: 1,
-        mass: mev(MASS_UP_EV, MASS_UP_UNCERTAINTY_EV, 2).with_scheme(MassScheme::MsBar2Gev),
+        mass: mev(MASS_UP_EV, MASS_UP_UNCERTAINTY_EV, 2)
+            .with_confidence_level(90)
+            .with_scheme(MassScheme::MsBar2Gev),
         ..UP_TYPE_QUARK
     },
     ParticleSpecies {
@@ -84,7 +87,9 @@ pub static SPECIES: [ParticleSpecies; 17] = [
         symbol: "d",
         charge_conjugation: distinct("Down antiquark", "d\u{304}"),
         generation: 1,
-        mass: mev(MASS_DOWN_EV, MASS_DOWN_UNCERTAINTY_EV, 2).with_scheme(MassScheme::MsBar2Gev),
+        mass: mev(MASS_DOWN_EV, MASS_DOWN_UNCERTAINTY_EV, 2)
+            .with_confidence_level(90)
+            .with_scheme(MassScheme::MsBar2Gev),
         ..DOWN_TYPE_QUARK
     },
     ParticleSpecies {
@@ -93,7 +98,9 @@ pub static SPECIES: [ParticleSpecies; 17] = [
         symbol: "c",
         charge_conjugation: distinct("Charm antiquark", "c\u{304}"),
         generation: 2,
-        mass: gev(MASS_CHARM_EV, MASS_CHARM_UNCERTAINTY_EV, 4).with_scheme(MassScheme::MsBarCharm),
+        mass: gev(MASS_CHARM_EV, MASS_CHARM_UNCERTAINTY_EV, 4)
+            .with_confidence_level(90)
+            .with_scheme(MassScheme::MsBarCharm),
         ..UP_TYPE_QUARK
     },
     ParticleSpecies {
@@ -103,6 +110,7 @@ pub static SPECIES: [ParticleSpecies; 17] = [
         charge_conjugation: distinct("Strange antiquark", "s\u{304}"),
         generation: 2,
         mass: mev(MASS_STRANGE_EV, MASS_STRANGE_UNCERTAINTY_EV, 1)
+            .with_confidence_level(90)
             .with_scheme(MassScheme::MsBar2Gev),
         ..DOWN_TYPE_QUARK
     },
@@ -122,7 +130,8 @@ pub static SPECIES: [ParticleSpecies; 17] = [
         symbol: "b",
         charge_conjugation: distinct("Bottom antiquark", "b\u{304}"),
         generation: 3,
-        mass: gev(MASS_BOTTOM_EV, MASS_BOTTOM_UNCERTAINTY_EV, 4)
+        mass: gev(MASS_BOTTOM_EV, MASS_BOTTOM_UNCERTAINTY_EV, 3)
+            .with_confidence_level(90)
             .with_scheme(MassScheme::MsBarBottom),
         ..DOWN_TYPE_QUARK
     },
@@ -230,7 +239,7 @@ pub static SPECIES: [ParticleSpecies; 17] = [
         name: "Higgs boson",
         symbol: "H",
         note: Some(HIGGS_T3_NOTE),
-        particle_type: ParticleType::ScalarBoson,
+        particle_type: ParticleType::ScalarParticle,
         spin_halves: 0,
         weak_isospin_t3_halves: None,
         mass: gev(MASS_HIGGS_EV, MASS_HIGGS_UNCERTAINTY_EV, 2),
@@ -247,44 +256,4 @@ const fn unknown(name: &'static str) -> ChargeConjugation {
         name,
         symbol: "ν\u{304}",
     })
-}
-
-const fn mev(value_ev: f64, uncertainty_ev: f64, decimals: usize) -> Mass {
-    measured(value_ev, uncertainty_ev, MassUnit::Mev, decimals)
-}
-
-const fn gev(value_ev: f64, uncertainty_ev: f64, decimals: usize) -> Mass {
-    measured(value_ev, uncertainty_ev, MassUnit::Gev, decimals)
-}
-
-const fn measured(value_ev: f64, uncertainty_ev: f64, unit: MassUnit, decimals: usize) -> Mass {
-    Mass::Measured {
-        value_ev,
-        uncertainty_ev,
-        unit,
-        decimals,
-        scheme: None,
-    }
-}
-
-impl Mass {
-    /// No effect on a mass that is not measured, since it has no scheme.
-    const fn with_scheme(self, new_scheme: MassScheme) -> Mass {
-        match self {
-            Mass::Measured {
-                value_ev,
-                uncertainty_ev,
-                unit,
-                decimals,
-                ..
-            } => Mass::Measured {
-                value_ev,
-                uncertainty_ev,
-                unit,
-                decimals,
-                scheme: Some(new_scheme),
-            },
-            other => other,
-        }
-    }
 }

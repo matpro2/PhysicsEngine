@@ -4,37 +4,36 @@
 //! Particle Physics, 2026 edition, Int. J. Mod. Phys. A 41, 2630011 (2026),
 //! read on <https://pdglive.lbl.gov> (listing identifier given each time).
 //!
-//! Quark uncertainties: those of the listing. The data blocks also give an
-//! interval at CL = 90%, about 1.645 times wider; the listing would therefore
-//! correspond to 1 standard deviation (deduction, not stated by the PDG).
-
+//! u, d, s, c and b quarks: summary table "QUARKS" of the same edition
+//! (<https://pdg.lbl.gov/2026/tables/rpp2026-sum-quarks.pdf>), where the
+//! uncertainties are given at CL = 90%. The review 60 (Quark Masses), section
+//! 60.4, states that one-standard-deviation errors are multiplied by 1.645.
 use super::flavor::FlavorQuantumNumbers;
 
-/// PDG 2026, listing Q123, block Q123UM: 2.16 ± 0.04 MeV (± 0.07 at CL = 90%).
+/// PDG 2026, summary table QUARKS; block Q123UM: 2.16 ± 0.07 MeV, CL = 90%.
 /// MS-bar scheme, μ = 2 GeV.
 pub const MASS_UP_EV: f64 = 2.16e6; // eV/c²
-pub const MASS_UP_UNCERTAINTY_EV: f64 = 0.04e6; // eV/c²
+pub const MASS_UP_UNCERTAINTY_EV: f64 = 0.07e6; // eV/c², CL = 90%
 
-/// PDG 2026, listing Q123, block Q123DM: 4.70 ± 0.04 MeV (± 0.07 at CL = 90%).
+/// PDG 2026, summary table QUARKS; block Q123DM: 4.70 ± 0.07 MeV, CL = 90%.
 /// MS-bar scheme, μ = 2 GeV.
 pub const MASS_DOWN_EV: f64 = 4.70e6; // eV/c²
-pub const MASS_DOWN_UNCERTAINTY_EV: f64 = 0.04e6; // eV/c²
+pub const MASS_DOWN_UNCERTAINTY_EV: f64 = 0.07e6; // eV/c², CL = 90%
 
-/// PDG 2026, listing Q123, block Q123SM: 92.9 ± 0.4 MeV (± 0.7 at CL = 90%).
+/// PDG 2026, summary table QUARKS; block Q123SM: 92.9 ± 0.7 MeV, CL = 90%.
 /// MS-bar scheme, μ = 2 GeV.
 pub const MASS_STRANGE_EV: f64 = 92.9e6; // eV/c²
-pub const MASS_STRANGE_UNCERTAINTY_EV: f64 = 0.4e6; // eV/c²
+pub const MASS_STRANGE_UNCERTAINTY_EV: f64 = 0.7e6; // eV/c², CL = 90%
 
-/// PDG 2026, listing Q004, block Q004M: 1.2729 ± 0.0027 GeV (± 0.0045 at
-/// CL = 90%). MS-bar scheme, running mass m̄c(m̄c).
+/// PDG 2026, summary table QUARKS; block Q004M: 1.2729 ± 0.0045 GeV,
+/// CL = 90%. MS-bar scheme, running mass m̄c(m̄c).
 pub const MASS_CHARM_EV: f64 = 1.2729e9; // eV/c²
-pub const MASS_CHARM_UNCERTAINTY_EV: f64 = 0.0027e9; // eV/c²
+pub const MASS_CHARM_UNCERTAINTY_EV: f64 = 0.0045e9; // eV/c², CL = 90%
 
-/// PDG 2026, listing Q005: 4.1859 ± 0.0034 GeV (block Q005M: 4.186 ± 0.006 at
-/// CL = 90%). MS-bar scheme, running mass m̄b(m̄b).
-pub const MASS_BOTTOM_EV: f64 = 4.1859e9; // eV/c²
-pub const MASS_BOTTOM_UNCERTAINTY_EV: f64 = 0.0034e9; // eV/c²
-
+/// PDG 2026, summary table QUARKS; block Q005M: 4.186 ± 0.006 GeV, CL = 90%.
+/// MS-bar scheme, running mass m̄b(m̄b).
+pub const MASS_BOTTOM_EV: f64 = 4.186e9; // eV/c²
+pub const MASS_BOTTOM_UNCERTAINTY_EV: f64 = 0.006e9; // eV/c², CL = 90%
 /// PDG 2026, listing Q007, block Q007TP: 172.60 ± 0.27 GeV (S = 1.5). Direct
 /// measurements: Monte Carlo generator mass, usually interpreted as the pole
 /// mass, with a theoretical uncertainty that is hard to quantify.
@@ -59,12 +58,12 @@ pub const MASS_TAU_UNCERTAINTY_EV: f64 = 0.09e6; // eV/c²
 /// on the antineutrino; the direct limit on the neutrino is < 27 eV (S066MNE).
 pub const MASS_LIMIT_ELECTRON_NEUTRINO_EV: f64 = 0.45; // eV/c²
 
-/// PDG 2026, listing S066, block S066MNM: < 0.19 MeV, CL = 90%. A footnote
-/// restricts a listed limit to Dirac neutrinos.
+/// PDG 2026, listing S066, block S066MNM: < 0.19 MeV, CL = 90%. The limit
+/// is on the square root of the effective m², a sum over mass eigenstates.
 pub const MASS_LIMIT_MUON_NEUTRINO_EV: f64 = 0.19e6; // eV/c²
 
-/// PDG 2026, listing S066, block S066MNT: < 18.2 MeV, CL = 95%. A footnote
-/// states a limit for a Dirac neutrino.
+/// PDG 2026, listing S066, block S066MNT: < 18.2 MeV, CL = 95%. The limit
+/// is on the square root of the effective m², a sum over mass eigenstates.
 pub const MASS_LIMIT_TAU_NEUTRINO_EV: f64 = 18.2e6; // eV/c²
 
 /// PDG 2026, listing S000, block S000M: < 1×10⁻¹⁸ eV. The listing gives no

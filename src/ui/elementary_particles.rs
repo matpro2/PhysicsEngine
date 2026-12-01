@@ -194,7 +194,7 @@ mod tests {
                 "Charge conjugation",
                 "Baryon number",
                 "Lepton number",
-                "Weak isospin T₃ (left-handed chirality)",
+                "Weak isospin T₃ (left-handed)",
             ]
         );
     }
@@ -202,7 +202,7 @@ mod tests {
     #[test]
     fn t3_label_depends_on_the_particle() {
         let last = |name| details_of(name).rows.pop().expect("rows exist").label;
-        assert_eq!(last("Positron"), "Weak isospin T₃ (right-handed chirality)");
+        assert_eq!(last("Positron"), "Weak isospin T₃ (right-handed)");
         assert_eq!(last("Photon"), "Weak isospin T₃");
     }
 

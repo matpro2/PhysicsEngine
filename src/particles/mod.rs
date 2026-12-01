@@ -5,6 +5,7 @@ mod constants;
 mod filter;
 mod flavor;
 mod format;
+mod mass;
 mod particle;
 mod table;
 mod types;
