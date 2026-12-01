@@ -23,7 +23,7 @@ impl Section {
 
 pub fn show(ui: &mut Ui, selected: &mut Section) {
     let frame = Frame::new()
-        .fill(style::NAVIGATION_BACKGROUND)
+        .fill(style::PANEL_BACKGROUND)
         .inner_margin(style::PAGE_MARGIN);
     Panel::left("navigation")
         .exact_size(style::NAVIGATION_WIDTH)

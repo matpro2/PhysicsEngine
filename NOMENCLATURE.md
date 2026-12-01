@@ -28,6 +28,8 @@ Every displayed label and every field of the code is listed here.
 | Spin | Intrinsic angular momentum, in units of ħ. | Griffiths | To be confirmed |
 | Mass | Mass of the particle, in eV/c² and multiples. | PDG (listings given in `constants.rs`) | Verified |
 | ± (value) | Uncertainty published with the value. | PDG, same listings | Verified |
+| ≈ (value) | Rounded mass on a tile, see the rounding rule below. | Usual mathematical sign | To be confirmed |
+| < (value) | Upper limit on a mass. | PDG (S066, S000): "<" | Verified |
 | MS-bar, μ = 2 GeV | Modified minimal subtraction scheme, at the renormalization scale 2 GeV. | PDG (Q123SM): "renormalization scale of μ = 2 GeV" | Verified |
 | m̄c(m̄c), MS-bar | Running charm mass at the scale of its own mass. | PDG (Q004M): "'running' mass"; barred notation: usual | Verified (scheme), to be confirmed (notation) |
 | m̄b(m̄b), MS-bar | Running bottom mass at the scale of its own mass. | PDG (Q005M); barred notation: usual | Verified (scheme), to be confirmed (notation) |
@@ -50,13 +52,25 @@ Every displayed label and every field of the code is listed here.
 | unknown (Dirac or Majorana) | It is not known whether the neutrino differs from its antiparticle (Dirac) or not (Majorana). | PDG (S066MNT): "Dirac or Majorana neutrinos"; "unknown": not found in the listings read | Verified (Dirac, Majorana), to be confirmed (unknown) |
 | Elementary particles | Particles with no known internal structure; title of the section. | Griffiths (book title) | To be confirmed |
 | Particles, Antiparticles | Filters. Self-conjugate species belong to both. | PDG (S044): "particle/antiparticle states" | Verified |
-| All | Filter that keeps every card. | User interface word | No source |
+| All | Filter that keeps every tile. | User interface word | No source |
 | e, eV/c², MeV/c², GeV/c² | Elementary charge and mass units. | CODATA; PDG | Verified |
+
+## Values on tiles
+
+Three unlabeled lines, always in this order: mass, electric charge (Q) in multiples of e, spin. They come from the same data as the details panel.
+
+**Mass rounding rule**, the same for every particle:
+1. The unit is the one used in the details panel.
+2. The value is rounded to 4 significant digits.
+3. It never has more decimals than the published value, so a mass published with fewer digits is not extended (2.16 MeV/c², 92.9 MeV/c²).
+4. Measured masses are preceded by "≈", upper limits by "<". A theoretical zero is written "0".
+
+The full value, the uncertainty, the scheme, the confidence level and the CPT assumption are only in the details panel. On the electron neutrino, muon antineutrino and tau antineutrino tiles, the limit is the one measured on the other state.
 
 ## Names and symbols
 
 - Symbols: PDG listing headings for e, μ, τ, γ, g, Z, H (**verified**). u, d, c, s, t, b, νe, νμ, ντ: usual notation, listing headings not recorded (**to be confirmed**).
-- **Exception: W⁺.** The PDG listing heading (S043) is "W". The card uses "W⁺ boson" and "W⁺", because the displayed values (Q = +1, T₃ = +1) are those of the W⁺. The W⁻ is its antiparticle.
+- **Exception: W⁺.** The PDG listing heading (S043) is "W". The display uses "W⁺ boson" and "W⁺", because the displayed values (Q = +1, T₃ = +1) are those of the W⁺. The W⁻ is its antiparticle.
 - Antiparticle symbols: ū, d̄, s̄, c̄, b̄ (S044), e⁺ (S003), μ⁺ (S004), τ⁺ (S035), W⁻ (S043) and ν̄ (S066) are printed by the PDG (**verified**). t̄ and the flavor subscripts of ν̄μ and ν̄τ were not found in the listings read (**to be confirmed**).
 - Antiparticle names: Up antiquark, Down antiquark, Charm antiquark, Strange antiquark, Top antiquark, Bottom antiquark, Positron, Antimuon, Antitau, Electron antineutrino, Muon antineutrino, Tau antineutrino, W⁻ boson. None of these words was found in the PDG listings read; standard English literature (Griffiths) (**to be confirmed**).
 - Names: "Photon" and "Gluon" are PDG headings, "γ (photon)" (S000) and "g (gluon)" (G021) (**verified**). Up quark, Down quark, Charm quark, Strange quark, Top quark, Bottom quark, Electron, Muon, Tau, Electron neutrino, Muon neutrino, Tau neutrino, Z boson, W⁺ boson, Higgs boson: standard English literature (Griffiths) (**to be confirmed**).
@@ -85,14 +99,14 @@ Every displayed label and every field of the code is listed here.
 | `TheoreticalZero`, `experimental_limit_ev` | Theoretical zero mass, experimental limit | 0 (theoretical) |
 | `MassScheme`, `scheme` (`MsBar2Gev`, `MsBarCharm`, `MsBarBottom`, `DirectMeasurement`) | Mass scheme. `DirectMeasurement` is a measurement method, not a scheme in the strict sense. | Schemes above |
 
-Technical fields, with **no scientific source** because they do not describe physics: `name`, `symbol`, `symbol_subscript`, `unit` and `MassUnit`, `decimals`, `pdg_label`, `note`, `Particle` (one state of a species), `AntiparticleName`, `ParticleFilter`, `ParticleError`.
+Technical fields, with **no scientific source** because they do not describe physics: `name`, `symbol`, `symbol_subscript`, `unit` and `MassUnit`, `decimals`, `pdg_label`, `note`, `Particle` (one state of a species), `AntiparticleName`, `ParticleFilter`, `ParticleError`; in the display: `TileContent`, `DetailsContent`, `DetailRow`, `Selection`, `accent`, `rows`, `lines`, `corner_lines`.
 
 ## Reservations about values
 
 - **Higgs T₃ (—)**: no value is given. The physical H boson is not a T₃ eigenstate: it is formed from the neutral component of the doublet and its conjugate. Halzen & Martin, **to be confirmed**.
 - **Quark uncertainties**: those of the listings; their interpretation as 1 standard deviation is a deduction.
 - **Antiparticle masses**: taken equal to the particle masses (CPT symmetry). PDG tests: (m_e+ − m_e−)/m_average < 8×10⁻⁹, CL = 90% (S003DM); (m_τ+ − m_τ−)/m_average < 2.8×10⁻⁴, CL = 90% (S035MDF); m_W+ − m_W− = −0.029 ± 0.028 GeV (S043MD). No mass test was found for the muon; the quark listings were not checked.
-- **Neutrino limits**: the PDG does not state whether the muon-based and tau-based limits apply to ν, ν̄ or both; the cards follow the printed label "ν MASS". Footnotes restrict limits to Dirac neutrinos (S066MNM: "For Dirac neutrinos only."; S066MNT: "limit for a Dirac neutrino").
+- **Neutrino limits**: the PDG does not state whether the muon-based and tau-based limits apply to ν, ν̄ or both; the display follows the printed label "ν MASS". Footnotes restrict limits to Dirac neutrinos (S066MNM: "For Dirac neutrinos only."; S066MNT: "limit for a Dirac neutrino").
 - **Lepton number of neutrinos**: if neutrinos are Majorana particles, lepton number is not conserved and ±1 is a convention.
 - **Gluon**: self-conjugate as a species, not for an individual color state.
 - **Charge conjugation of chiral fermions**: charge conjugation alone does not change chirality; the operation relating a left-handed fermion to its right-handed antifermion is CP. The row uses the usual particle-antiparticle meaning.

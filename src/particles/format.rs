@@ -69,11 +69,29 @@ impl Mass {
             _ => "Mass",
         }
     }
+
+    /// Short form for tiles. The rounding rule is stated in NOMENCLATURE.md.
+    pub fn rounded_label(&self) -> String {
+        match *self {
+            Mass::Measured {
+                value_ev,
+                unit,
+                decimals,
+                ..
+            } => format!("≈{}", format_rounded_mass(value_ev, unit, decimals)),
+            Mass::UpperLimit {
+                limit_ev,
+                unit,
+                decimals,
+                ..
+            } => format!("<{}", format_rounded_mass(limit_ev, unit, decimals)),
+            Mass::TheoreticalZero { .. } => "0".to_string(),
+        }
+    }
 }
 
 impl Particle {
-    /// Three lines, empty when unused, so that all cards keep the same
-    /// layout.
+    /// Value, precision and remark. Unused lines are empty.
     pub fn mass_lines(&self) -> [String; 3] {
         match self.species().mass {
             Mass::Measured {
@@ -134,7 +152,12 @@ impl Particle {
     }
 
     pub fn electric_charge_label(&self) -> String {
-        format!("{} e", signed_fraction(self.electric_charge_thirds(), 3))
+        format!("{} e", self.electric_charge_fraction())
+    }
+
+    /// Q in multiples of e, without the unit.
+    pub fn electric_charge_fraction(&self) -> String {
+        signed_fraction(self.electric_charge_thirds(), 3)
     }
 
     pub fn spin_label(&self) -> String {
@@ -173,6 +196,21 @@ impl Particle {
             generation => generation.to_string(),
         }
     }
+}
+
+const ROUNDED_SIGNIFICANT_DIGITS: usize = 4;
+
+/// Keeps the unit, and never shows more decimals than were published.
+fn format_rounded_mass(value_ev: f64, unit: MassUnit, published_decimals: usize) -> String {
+    let digits_after_first = ROUNDED_SIGNIFICANT_DIGITS - 1;
+    // The exponent is read after rounding, so that 9.9999 counts as 10.00.
+    let scientific = format!("{:.digits_after_first$e}", value_ev / unit.in_ev());
+    let exponent = scientific
+        .split_once('e')
+        .and_then(|(_, exponent)| exponent.parse::<i32>().ok())
+        .unwrap_or(0);
+    let decimals = (digits_after_first as i32 - exponent).max(0) as usize;
+    format_mass(value_ev, unit, decimals.min(published_decimals))
 }
 
 fn format_mass(value_ev: f64, unit: MassUnit, decimals: usize) -> String {

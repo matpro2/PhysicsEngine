@@ -4,7 +4,7 @@ This file is read automatically at the start of each session. It describes the p
 
 ## The project
 
-Native desktop application that displays the 17 fundamental particles, their antiparticles and their raw parameters, as cards, in a 2D window.
+Native desktop application that displays the 17 fundamental particles, their antiparticles and their raw parameters, as an index of tiles with a details panel, in a 2D window.
 
 The goal, the data and the architecture are described in `DESIGN.md`. Read it before starting a task.
 
@@ -31,7 +31,7 @@ src/
 ├── lib.rs         # library: the data, with no dependency on eframe
 ├── particles/     # types, constants, species table, antiparticles, filter, text formatting, tests
 ├── main.rs        # entry point, opens the window
-└── ui/            # egui display: navigation, sections, card, text, style
+└── ui/            # egui display: navigation, sections, tile, index, details, selection, text, style
 ```
 
 `ui/` reads `particles/`, never the other way around. Colors, sizes and spacing are in `src/ui/style.rs`.

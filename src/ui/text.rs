@@ -6,63 +6,142 @@
 
 use super::style;
 use eframe::egui::text::{CCursor, LayoutJob, TextFormat};
-use eframe::egui::{Align, Align2, Color32, FontId, Painter, Pos2, Rect, Stroke};
+use eframe::egui::{Align, Color32, FontId, Galley, Painter, Pos2, Stroke, Vec2};
+use std::sync::Arc;
 
 /// Unicode "combining macron" character, placed after the letter it applies to.
 const OVERBAR: char = '\u{304}';
 
-/// Draws `text` and returns the occupied rectangle.
-pub fn draw(
+/// Text that is laid out and ready to be painted.
+pub struct TextBlock {
+    galley: Arc<Galley>,
+    bars: Vec<Bar>,
+    color: Color32,
+}
+
+/// A bar over one letter.
+struct Bar {
+    /// Position of the letter, in characters.
+    index: usize,
+    letter: char,
+    size: f32,
+}
+
+/// One line of text.
+pub fn line(painter: &Painter, text: &str, size: f32, color: Color32) -> TextBlock {
+    let mut builder = Builder::new(color);
+    builder.append(text, size);
+    builder.layout(painter)
+}
+
+/// A symbol followed by its subscript, if any.
+pub fn symbol(
     painter: &Painter,
-    position: Pos2,
-    anchor: Align2,
+    symbol: &str,
+    subscript: Option<&str>,
+    size: f32,
+    color: Color32,
+) -> TextBlock {
+    let mut builder = Builder::new(color);
+    builder.append(symbol, size);
+    if let Some(subscript) = subscript {
+        builder.append(subscript, size * style::SUBSCRIPT_RATIO);
+    }
+    builder.layout(painter)
+}
+
+/// Text on several lines. With `Align::Center`, it is painted around the
+/// position instead of to its right.
+pub fn wrapped(
+    painter: &Painter,
     text: &str,
     size: f32,
     color: Color32,
-) -> Rect {
-    let mut job = LayoutJob::default();
-    // Positions (in characters) of the letters that need a bar.
-    let mut barred = Vec::new();
-    let mut count = 0;
-    let mut previous = ' ';
+    max_width: f32,
+    align: Align,
+) -> TextBlock {
+    let mut builder = Builder::new(color);
+    builder.job.wrap.max_width = max_width;
+    builder.job.halign = align;
+    builder.append(text, size);
+    builder.layout(painter)
+}
 
-    for character in text.chars() {
-        if character == OVERBAR {
-            barred.push((count - 1, previous));
-            continue;
-        }
-        let (drawn, drawn_size) = match plain_character(character) {
-            Some(plain) => (plain, size * style::SUPERSCRIPT_RATIO),
-            None => (character, size),
-        };
-        let mut format = TextFormat::simple(FontId::proportional(drawn_size), color);
-        if drawn_size < size {
-            format.valign = Align::TOP;
-        }
-        job.append(&drawn.to_string(), 0.0, format);
-        count += 1;
-        previous = character;
+impl TextBlock {
+    pub fn size(&self) -> Vec2 {
+        self.galley.size()
     }
 
-    let galley = painter.layout_job(job);
-    let rect = anchor.anchor_size(position, galley.size());
+    pub fn paint(&self, painter: &Painter, position: Pos2) {
+        for bar in &self.bars {
+            let start = self.galley.pos_from_cursor(CCursor::new(bar.index));
+            let end = self.galley.pos_from_cursor(CCursor::new(bar.index + 1));
+            let y = position.y + start.top() + bar.size * overbar_offset_ratio(bar.letter);
+            let width = (bar.size * style::OVERBAR_WIDTH_RATIO).max(style::OVERBAR_MIN_WIDTH);
+            painter.line_segment(
+                [
+                    Pos2::new(position.x + start.left(), y),
+                    Pos2::new(position.x + end.left(), y),
+                ],
+                Stroke::new(width, self.color),
+            );
+        }
+        painter.galley(position, self.galley.clone(), self.color);
+    }
+}
 
-    for (index, letter) in barred {
-        let left = galley.pos_from_cursor(CCursor::new(index)).left();
-        let right = galley.pos_from_cursor(CCursor::new(index + 1)).left();
-        let y = rect.top() + size * overbar_offset_ratio(letter);
-        let width = (size * style::OVERBAR_WIDTH_RATIO).max(style::OVERBAR_MIN_WIDTH);
-        painter.line_segment(
-            [
-                Pos2::new(rect.left() + left, y),
-                Pos2::new(rect.left() + right, y),
-            ],
-            Stroke::new(width, color),
-        );
+/// Gathers the characters and the bars before the layout.
+struct Builder {
+    job: LayoutJob,
+    bars: Vec<Bar>,
+    color: Color32,
+    count: usize,
+}
+
+impl Builder {
+    fn new(color: Color32) -> Self {
+        Self {
+            job: LayoutJob::default(),
+            bars: Vec::new(),
+            color,
+            count: 0,
+        }
     }
 
-    painter.galley(rect.min, galley, color);
-    rect
+    fn append(&mut self, text: &str, size: f32) {
+        let mut previous = ' ';
+        for character in text.chars() {
+            if character == OVERBAR {
+                // A bar with no letter before it has nothing to cover.
+                if let Some(index) = self.count.checked_sub(1) {
+                    self.bars.push(Bar {
+                        index,
+                        letter: previous,
+                        size,
+                    });
+                }
+                continue;
+            }
+            // Superscripts sit at the top of the line, everything else at the bottom.
+            let (drawn, drawn_size, valign) = match plain_character(character) {
+                Some(plain) => (plain, size * style::SUPERSCRIPT_RATIO, Align::TOP),
+                None => (character, size, Align::BOTTOM),
+            };
+            let mut format = TextFormat::simple(FontId::proportional(drawn_size), self.color);
+            format.valign = valign;
+            self.job.append(&drawn.to_string(), 0.0, format);
+            self.count += 1;
+            previous = character;
+        }
+    }
+
+    fn layout(self, painter: &Painter) -> TextBlock {
+        TextBlock {
+            galley: painter.layout_job(self.job),
+            bars: self.bars,
+            color: self.color,
+        }
+    }
 }
 
 fn overbar_offset_ratio(letter: char) -> f32 {

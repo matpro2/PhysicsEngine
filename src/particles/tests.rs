@@ -1,6 +1,7 @@
 use super::format::signed_fraction;
 use super::{
-    Mass, MassScheme, Particle, ParticleSpecies, ParticleType, SPECIES, Statistics, create_particle,
+    Mass, MassScheme, MassUnit, Particle, ParticleSpecies, ParticleType, SPECIES, Statistics,
+    create_particle,
 };
 use std::collections::HashSet;
 
@@ -275,4 +276,43 @@ fn only_the_higgs_boson_has_no_t3_value() {
         assert_eq!(is_higgs, species.note.is_some(), "{}", species.name);
     }
     assert_eq!(particle("Higgs boson").weak_isospin_t3_label(), "—");
+}
+
+#[test]
+fn rounded_masses() {
+    let expected = [
+        ("Up quark", "≈2.16 MeV/c²"),
+        ("Down quark", "≈4.70 MeV/c²"),
+        ("Charm quark", "≈1.273 GeV/c²"),
+        ("Strange quark", "≈92.9 MeV/c²"),
+        ("Top quark", "≈172.6 GeV/c²"),
+        ("Bottom quark", "≈4.186 GeV/c²"),
+        ("Electron", "≈0.5110 MeV/c²"),
+        ("Electron neutrino", "<0.45 eV/c²"),
+        ("Muon", "≈105.7 MeV/c²"),
+        ("Muon neutrino", "<0.19 MeV/c²"),
+        ("Tau", "≈1777 MeV/c²"),
+        ("Tau neutrino", "<18.2 MeV/c²"),
+        ("Photon", "0"),
+        ("Gluon", "0"),
+        ("Z boson", "≈91.19 GeV/c²"),
+        ("W⁺ boson", "≈80.36 GeV/c²"),
+        ("Higgs boson", "≈125.1 GeV/c²"),
+    ];
+    assert_eq!(expected.len(), SPECIES.len());
+    for (name, label) in expected {
+        assert_eq!(find(name).mass.rounded_label(), label, "{name}");
+    }
+}
+
+#[test]
+fn rounding_that_gains_a_digit_keeps_four_significant_digits() {
+    let mass = Mass::Measured {
+        value_ev: 9.99996e6,
+        uncertainty_ev: 1.0,
+        unit: MassUnit::Mev,
+        decimals: 5,
+        scheme: None,
+    };
+    assert_eq!(mass.rounded_label(), "≈10.00 MeV/c²");
 }

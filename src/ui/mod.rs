@@ -1,12 +1,15 @@
 //! Display: reads the particle data and draws it.
 
-mod card;
+mod details;
 mod elementary_particles;
+mod index;
 mod navigation;
+mod selection;
 pub mod style;
 mod text;
+mod tile;
 
-use eframe::egui::{self, CentralPanel, Frame, Ui};
+use eframe::egui::{self, Ui};
 use elementary_particles::ElementaryParticles;
 use navigation::Section;
 
@@ -27,15 +30,9 @@ impl ParticleApp {
 impl eframe::App for ParticleApp {
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         navigation::show(ui, &mut self.section);
-
-        let page = Frame::new()
-            .fill(style::BACKGROUND)
-            .inner_margin(style::PAGE_MARGIN);
-        CentralPanel::default()
-            .frame(page)
-            .show(ui, |ui| match self.section {
-                Section::ElementaryParticles => self.elementary_particles.show(ui),
-            });
+        match self.section {
+            Section::ElementaryParticles => self.elementary_particles.show(ui),
+        }
     }
 }
 

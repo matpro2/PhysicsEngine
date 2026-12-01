@@ -23,7 +23,7 @@ fn filtered(filter: ParticleFilter) -> Vec<Particle> {
 }
 
 #[test]
-fn there_are_30_cards() {
+fn there_are_30_particles_and_antiparticles() {
     assert_eq!(SPECIES.len(), 17);
     assert_eq!(all_particles().len(), 30);
 }

@@ -8,8 +8,8 @@ Display the fundamental particles and their raw parameters, in a polished and re
 
 ## 2. Scope
 
-- 17 particle species (6 quarks, 6 leptons, photon, gluon, Z, W⁺, Higgs) and their 13 antiparticles: 30 cards.
-- One card per particle or antiparticle, in a grid. Interactions: section list, filters, resizing and scrolling.
+- 17 particle species (6 quarks, 6 leptons, photon, gluon, Z, W⁺, Higgs) and their 13 antiparticles: 30 tiles.
+- One tile per particle or antiparticle, in an index. Clicking a tile opens its details. Interactions: section list, filters, tile selection, resizing and scrolling.
 
 ## 3. Data
 
@@ -43,7 +43,9 @@ The display converts them into an exact fraction (e.g. +2/3).
 - Left panel: list of sections. To add a section, add a variant to `Section` in `src/ui/navigation.rs`.
 - Filters above the grid: All (default), Particles, Antiparticles. Self-conjugate species appear in all three.
 - Order: each antiparticle right after its particle.
-- Card: symbol, name, statistics and type (e.g. "Fermion · Quark"), generation, electric charge, spin, mass, charge conjugation, baryon and lepton numbers, weak isospin T₃. Terms and sources: `NOMENCLATURE.md`.
+- Index: square tiles of fixed size with the symbol, the name and, in the top left corner, three unlabeled lines: rounded mass, electric charge, spin (rounding rule in `NOMENCLATURE.md`); the number of columns follows the width. The layout is generic and does not reproduce the Standard Model table.
+- Details: right panel with symbol, name, statistics and type (e.g. "Fermion · Quark"), generation, electric charge, spin, mass, charge conjugation, baryon and lepton numbers, weak isospin T₃, and a note if any. Closed by clicking the same tile, with the × button, or when a filter hides the selected tile. Terms and sources: `NOMENCLATURE.md`.
+- Components: `tile.rs`, `index.rs`, `details.rs` and `selection.rs` know nothing about particles; `elementary_particles.rs` converts the data for them.
 - One accent color per type: quarks, leptons, gauge bosons, scalar boson.
 
 ## 6. Decision log
