@@ -1,0 +1,18 @@
+# Rust / Cargo
+/target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Environnement local
+.env
+.env.local
+
+# Éditeurs et système
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code : réglages personnels (pas le CLAUDE.md, qui doit être versionné)
+.claude/settings.local.json
