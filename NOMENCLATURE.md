@@ -46,6 +46,7 @@ Every displayed label and every field of the code is listed here.
 | Weak isospin T₃ | Third component of weak isospin. | Review 10, 10.1, Eq. 10.7: "T_i^3 […] is the third component of the weak isospin of fermion i", with +1/2, −1/2 and "zero for right-handed fields" | Verified |
 | (left-handed) | T₃ of the left-handed component of a fermion; the right-handed component has T₃ = 0. Absent for bosons. Replaces "(left-handed chirality)". | Values: review 10, 10.1, Eq. 10.7. Wording: "left-handed u_i" (10.1), "left-handed component of the fermion" (review 14, 14.1) | Verified |
 | (right-handed) | T₃ of an antifermion: the antiparticle of a left-handed fermion is right-handed. Replaces "(right-handed chirality)". | Review 13, introduction: "a left-handed electron […] is transformed under CP into a right-handed positron" | Verified |
+| SU(3) color representation | Representation of the particle under the SU(3) color group: 1, 3, 3̄ or 8. | Gluon (G021): "SU(3) color octet"; review 9, 9.1: "in the fundamental representation of the SU(3) color group". The whole expression was not found | Verified (terms), to be confirmed (whole expression) |
 | Charge conjugation | Operation that turns a particle into its antiparticle. The row states whether the two differ. | Review 13, introduction: "Under C, particles and antiparticles are interchanged, by conjugating all internal quantum numbers"; *Tests of Conservation Laws*, section 1: "Charge conjugation (C)" | Verified |
 | distinct antiparticle | The antiparticle differs from the particle. | Different wording and context, review 45 (Monte Carlo numbering), about hypothetical particles: "where there is a distinct new antiparticle" | No source |
 | self-conjugate | The particle is its own antiparticle. | Review *Tests of Conservation Laws*, section 1: "neutral (self-conjugate) particles"; review 13: "their own antiparticles" | Verified |
@@ -57,7 +58,7 @@ Every displayed label and every field of the code is listed here.
 
 ## Flavor and color
 
-These terms are in the data and in DESIGN.md, and are not displayed yet. "Review 15" is the PDG 2026 review *Quark Model*, "review 8" is *Naming Scheme for Hadrons*.
+These terms are in the data and in DESIGN.md. Only the color representation (1, 3, 3̄, 8) is displayed. "Review 15" is the PDG 2026 review *Quark Model*, "review 8" is *Naming Scheme for Hadrons*.
 
 | Term | Definition | Source and wording | Status |
 |---|---|---|---|
@@ -82,13 +83,24 @@ Not displayed yet. Rules and reservations: DESIGN.md, section 6.2.
 | Term | Definition | Source and wording | Status |
 |---|---|---|---|
 | Constituent | Quark or antiquark of a combination. | Review 15, 15.2: "constituent quarks and antiquarks" | Verified |
-| Quark content | Quarks and antiquarks of a combination. The PDG term "minimal quark content" is narrower and is not used here. | Review 8, 8.1: "minimal quark content"; 8.5, rule 5: "quark content label" | Verified |
-| Meson | One quark and one antiquark. | Review 15, 15.3: "Mesons have baryon number B = 0. In the quark model, they are qq̄ bound states". The PDG also calls a tetraquark a meson (review 8, 8.5) | Verified |
-| Baryon | Three quarks, or three antiquarks (negative baryon number). | Review 15, 15.5: "Baryons are fermions with baryon number B = 1"; "Baryons: qqq states". The PDG also calls a pentaquark a baryon, and writes "antibaryons" (review 8, 8.5) | Verified |
-| Tetraquark | Two quarks and two antiquarks. | Review 8, 8.5, rule 1, for the minimal quark content | Verified (term) |
-| Pentaquark | Four quarks and one antiquark, or the opposite. | Review 8, 8.5, rule 1, for the minimal quark content. No separate term was found for the antiparticle | Verified (term) |
-| Category from 6 constituents | None. | "hexaquark" and "dibaryon" were not found in reviews 8 and 15 | No source |
+| Quark content | Quarks and antiquarks of a combination, as generated. | Review 8, 8.5, rule 5: "quark content label" | Verified |
+| Minimal quark content | Quark content without the pairs uū, dd̄, ss̄ (rule and limit: DESIGN.md, 6.2). | Review 8, introduction: "minimal quark content—the smallest combination of quarks required to produce a color singlet […]" | Verified (term); the removal rule is deduced from it |
+| Light unflavored | Meson whose minimal content is written qq̄. | Review 8, 8.1: "light unflavored"; "Their minimal quark content is denoted qq̄" | Verified |
+| Meson | Minimal content of one quark and one antiquark. | Review 15, 15.3: "Mesons have baryon number B = 0. In the quark model, they are qq̄ bound states". The PDG also calls a tetraquark a meson (review 8, 8.5) | Verified |
+| Baryon | Minimal content of three quarks, or three antiquarks (negative baryon number). | Review 15, 15.5: "Baryons are fermions with baryon number B = 1"; "Baryons: qqq states". The PDG also calls a pentaquark a baryon, and writes "antibaryons" (review 8, 8.5) | Verified |
+| Tetraquark | Minimal content of two quarks and two antiquarks. | Review 8, 8.5, rule 1 | Verified |
+| Pentaquark | Minimal content of four quarks and one antiquark, or the opposite. | Review 8, 8.5, rule 1. No separate term was found for the antiparticle | Verified |
+| Category from 6 minimal constituents | None. | "hexaquark" and "dibaryon" were not found in reviews 8 and 15 | No source |
 | Gell-Mann-Nishijima formula | Q = I₃ + (baryon number + strangeness + charm + bottomness + topness) / 2. | Review 15, 15.2, Eq. 15.1: "generalized Gell-Mann-Nishijima formula" | Verified |
+| ℓ (L) | Orbital angular momentum of the qq̄ system. | Review 15, 15.3: "orbital angular momentum" | Verified |
+| s (S) | Spin of the qq̄ system: 0 (antiparallel quark spins) or 1 (parallel). | Review 15, 15.3 | Verified |
+| n | Principal quantum number, 1 without radial excitation. | Review 15, 15.3: "Radial excitations are denoted by the principal quantum number n" | Verified |
+| J | Spin of the meson. | Review 15, 15.3: "The meson spin J" | Verified |
+| Parity (P), C-parity (C), G-parity (G) | Signs +1 or −1; rules in DESIGN.md, 6.2. | Review 15, 15.3: "parity P", "C-parity", "G-parity" | Verified |
+| Isospin (I) | Isospin, in the data in halves. | Review 15, Table 15.1: "I – isospin" | Verified |
+| f, f′ | The two I = 0 members of a light nonet, for any J^PC. | Review 15, after Table 15.4: "generic names […] for the I = 0 members of the light quark nonets"; Eq. 15.5 and 15.6. The text extraction drops the prime of f′ | Verified |
+| Isovector | I = 1 member. | Review 15, 15.3: "For the isovector a" | Verified |
+| Nonet | The nine light mesons with the same n, ℓ, s, J. | Review 15: "light quark nonets" | Verified |
 
 ## Values on tiles
 
@@ -134,6 +146,10 @@ The full value, the uncertainty, the scheme, the confidence level and the CPT as
 | `HadronCategory` (`Meson`, `Baryon`, `Tetraquark`, `Pentaquark`), `category` | Meson, baryon, tetraquark, pentaquark. The word "category" itself has **no source** | Combinations of quarks |
 | `quark_content`, `constituent_count`, `max_constituents` (N) | Quark content, number of constituents and its maximum | Combinations of quarks |
 | `satisfies_gell_mann_nishijima` | Gell-Mann-Nishijima formula | Combinations of quarks |
+| `MinimalContent` (`LightUnflavored`, `Quarks`), `minimal_content` | Minimal quark content | Combinations of quarks |
+| `MesonComposition` (`Quarks`, `NeutralIsovector`, `F`, `FPrime`), `composition` | Flavor composition of a meson: f, f′, isovector. The word "composition" itself has **no source** | Combinations of quarks |
+| `MesonState`, `n`, `l`, `s`, `j`, `parity`, `c_parity`, `g_parity`, `isospin_halves` | n, ℓ, s, J, P, C, G, I | Combinations of quarks |
+| `ExcitationLimits`, `l_max`, `n_max` | Largest ℓ and n | Combinations of quarks |
 | `contains_color_singlet` | Color singlet | Flavor and color above |
 | `electric_charge`, `baryon_number` (of a combination) | Electric charge and baryon number, as whole numbers | Labels above |
 | `conjugate` | Antiparticle value: opposite flavor, conjugate representation | Antiparticles |
@@ -149,7 +165,7 @@ The full value, the uncertainty, the scheme, the confidence level and the CPT as
 | `TheoreticalZero`, `experimental_limit_ev` | Theoretical zero mass, experimental limit | 0 (theoretical) |
 | `MassScheme`, `scheme` (`MsBar2Gev`, `MsBarCharm`, `MsBarBottom`, `DirectMeasurement`) | Mass scheme. `DirectMeasurement` is a measurement method, not a scheme in the strict sense. | Schemes above |
 
-Technical fields, with **no scientific source** because they do not describe physics: `name`, `symbol`, `symbol_subscript`, `unit` and `MassUnit`, `decimals`, `pdg_label`, `note`, `Particle` (one state of a species), `AntiparticleName`, `ParticleFilter`, `ParticleError`, `FlavorCombination`, `GeneratedCombinations`, `GenerationError`, `generate`, `hadron_quarks`; in the display: `TileContent`, `DetailsContent`, `DetailRow`, `Selection`, `accent`, `rows`, `lines`, `corner_lines`.
+Technical fields, with **no scientific source** because they do not describe physics: `name`, `symbol`, `symbol_subscript`, `unit` and `MassUnit`, `decimals`, `pdg_label`, `note`, `Particle` (one state of a species), `AntiparticleName`, `ParticleFilter`, `ParticleError`, `FlavorCombination`, `GeneratedCombinations`, `GenerationError`, `ExcitationError`, `generate`, `meson_states`, `hadron_quarks`; in the display: `TileContent`, `DetailsContent`, `DetailRow`, `Selection`, `accent`, `rows`, `lines`, `corner_lines`.
 
 ## Reservations about values
 

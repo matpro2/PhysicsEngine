@@ -6,8 +6,12 @@ use crate::particles::{FlavorQuantumNumbers, Particle};
 /// The only generated combination with these quarks and these antiquarks, given
 /// by the letters of the quarks in the order u, d, s, c, b.
 fn combination(quarks: &str, antiquarks: &str) -> FlavorCombination {
+    combination_up_to(DEFAULT_MAX_CONSTITUENTS, quarks, antiquarks)
+}
+
+pub(super) fn combination_up_to(n: u8, quarks: &str, antiquarks: &str) -> FlavorCombination {
     let expected = [particles(quarks, false), particles(antiquarks, true)].concat();
-    let generated = generate(DEFAULT_MAX_CONSTITUENTS).expect("default N");
+    let generated = generate(n).expect("N is below the cap");
     let found: Vec<_> = generated
         .combinations()
         .iter()
@@ -17,7 +21,7 @@ fn combination(quarks: &str, antiquarks: &str) -> FlavorCombination {
     found[0].clone()
 }
 
-fn particles(letters: &str, is_anti: bool) -> Vec<Particle> {
+pub(super) fn particles(letters: &str, is_anti: bool) -> Vec<Particle> {
     letters
         .chars()
         .map(|letter| {
@@ -91,16 +95,4 @@ fn exotic_contents_quoted_by_the_pdg() {
     assert_eq!(tetraquark.category(), Some(HadronCategory::Tetraquark));
     assert_eq!(tetraquark.electric_charge(), 1);
     assert_eq!(tetraquark.flavor().charm, 2);
-}
-
-#[test]
-fn category_follows_the_generated_content() {
-    // Reservation of DESIGN.md, 6.2: these two have the same quantum numbers.
-    let meson = combination("u", "d");
-    let tetraquark = combination("uu", "ud");
-    assert_eq!(meson.category(), Some(HadronCategory::Meson));
-    assert_eq!(tetraquark.category(), Some(HadronCategory::Tetraquark));
-    assert_eq!(meson.electric_charge(), tetraquark.electric_charge());
-    assert_eq!(meson.baryon_number(), tetraquark.baryon_number());
-    assert_eq!(meson.flavor(), tetraquark.flavor());
 }

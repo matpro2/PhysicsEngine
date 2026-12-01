@@ -141,6 +141,10 @@ fn detail_rows(particle: &Particle) -> Vec<DetailRow> {
         row("Baryon number", particle.baryon_number_label()),
         row("Lepton number", particle.lepton_number_label()),
         row(t3_label.trim_end(), particle.weak_isospin_t3_label()),
+        row(
+            "SU(3) color representation",
+            particle.color().label().to_string(),
+        ),
     ]
 }
 
@@ -171,7 +175,7 @@ mod tests {
     fn every_particle_has_complete_details() {
         for particle in all_particles() {
             let content = details_content(&particle);
-            assert_eq!(content.rows.len(), 8, "{}", content.name);
+            assert_eq!(content.rows.len(), 9, "{}", content.name);
             assert!(!content.symbol.is_empty());
             assert!(!content.classification.is_empty());
             for row in &content.rows {
@@ -195,15 +199,31 @@ mod tests {
                 "Baryon number",
                 "Lepton number",
                 "Weak isospin T₃ (left-handed)",
+                "SU(3) color representation",
             ]
         );
     }
 
     #[test]
     fn t3_label_depends_on_the_particle() {
-        let last = |name| details_of(name).rows.pop().expect("rows exist").label;
-        assert_eq!(last("Positron"), "Weak isospin T₃ (right-handed)");
-        assert_eq!(last("Photon"), "Weak isospin T₃");
+        let t3_label = |name| details_of(name).rows.swap_remove(7).label;
+        assert_eq!(t3_label("Positron"), "Weak isospin T₃ (right-handed)");
+        assert_eq!(t3_label("Photon"), "Weak isospin T₃");
+    }
+
+    #[test]
+    fn color_representation_row() {
+        for (name, symbol) in [
+            ("Up quark", "3"),
+            ("Up antiquark", "3\u{304}"),
+            ("Gluon", "8"),
+            ("Electron", "1"),
+            ("Higgs boson", "1"),
+        ] {
+            let row = details_of(name).rows.pop().expect("rows exist");
+            assert_eq!(row.label, "SU(3) color representation");
+            assert_eq!(row.lines, [symbol], "{name}");
+        }
     }
 
     #[test]

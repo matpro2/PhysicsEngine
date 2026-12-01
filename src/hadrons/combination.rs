@@ -1,6 +1,7 @@
 //! One combination of quarks and antiquarks, with its quantum numbers.
 
 use super::category::HadronCategory;
+use super::minimal_content::MinimalContent;
 use crate::particles::{FlavorQuantumNumbers, Particle};
 
 /// Fields are private so that the quantum numbers always match the content.
@@ -33,11 +34,9 @@ impl FlavorCombination {
             .iter()
             .filter_map(Particle::flavor)
             .fold(FlavorQuantumNumbers::ZERO, FlavorQuantumNumbers::plus);
-        let antiquarks = quark_content.iter().filter(|quark| quark.is_anti()).count();
-        let quarks = quark_content.len() - antiquarks;
 
         Self {
-            category: HadronCategory::of(quarks, antiquarks),
+            category: HadronCategory::of(&MinimalContent::of(&quark_content)),
             electric_charge: charge_thirds / 3,
             baryon_number: baryon_thirds / 3,
             flavor,
@@ -54,7 +53,12 @@ impl FlavorCombination {
         self.quark_content.len()
     }
 
-    /// `None` from 6 constituents, for which no PDG term was found.
+    pub fn minimal_content(&self) -> MinimalContent {
+        MinimalContent::of(&self.quark_content)
+    }
+
+    /// From the minimal content. `None` when it has 6 constituents or more, for
+    /// which no PDG term was found.
     pub fn category(&self) -> Option<HadronCategory> {
         self.category
     }

@@ -27,7 +27,7 @@ Quantized quantities are exact, so they are stored as integers:
 | Strangeness, charm, bottomness, topness | integers, quarks only |
 | Color | representation: 1 (singlet), 3 (fundamental), 3̄ (its conjugate), 8 (octet) |
 
-The display converts them into an exact fraction (e.g. +2/3). Flavor quantum numbers and color are stored but not displayed yet.
+The display converts them into an exact fraction (e.g. +2/3). Flavor quantum numbers are stored but not displayed yet.
 
 - **Weak isospin T₃**: value of the left-handed component for fermions (the right-handed one has T₃ = 0). Higgs: no value, the physical H boson is not a T₃ eigenstate.
 - **Charge conjugation**: each species has a distinct antiparticle, is self-conjugate (photon, gluon, Z, Higgs) or is unknown (neutrinos: Dirac or Majorana).
@@ -47,13 +47,13 @@ The display converts them into an exact fraction (e.g. +2/3). Flavor quantum num
 - Filters above the grid: All (default), Particles, Antiparticles. Self-conjugate species appear in all three.
 - Order: each antiparticle right after its particle.
 - Index: square tiles of fixed size with the symbol, the name and, in the top left corner, three unlabeled lines: rounded mass, electric charge, spin (rounding rule in `NOMENCLATURE.md`); the number of columns follows the width. The layout is generic and does not reproduce the Standard Model table.
-- Details: right panel with symbol, name, statistics and type (e.g. "Fermion · Quark"), generation, electric charge, spin, mass, charge conjugation, baryon and lepton numbers, weak isospin T₃, and a note if any. Closed by clicking the same tile, with the × button, or when a filter hides the selected tile. Terms and sources: `NOMENCLATURE.md`.
+- Details: right panel with symbol, name, statistics and type (e.g. "Fermion · Quark"), generation, electric charge, spin, mass, charge conjugation, baryon and lepton numbers, weak isospin T₃, SU(3) color representation, and a note if any. Closed by clicking the same tile, with the × button, or when a filter hides the selected tile. Terms and sources: `NOMENCLATURE.md`.
 - Components: `tile.rs`, `index.rs`, `details.rs` and `selection.rs` know nothing about particles; `elementary_particles.rs` converts the data for them.
 - One accent color per type: quarks, leptons, gauge bosons, scalar particle.
 
 ## 6. Hadrons
 
-Status: the flavor combinations are generated (`src/hadrons/`). No state, name or mass yet, and nothing is displayed.
+Status: the flavor combinations and the meson states are generated (`src/hadrons/`). No name or mass yet, and nothing is displayed.
 
 Sources cited as "review N" are reviews of the Particle Data Group (PDG), 2026 edition: 8 *Naming Scheme for Hadrons*, 15 *Quark Model*, 60 *Quark Masses*, 61 *Top Quark*.
 
@@ -78,9 +78,11 @@ Notation: a symbol is used only when it is unambiguous. Baryon number, strangene
 | Light baryons qqq | Flavor 3 ⊗ 3 ⊗ 3 = 10 ⊕ 8 ⊕ 8 ⊕ 1; spin-flavor 6 ⊗ 6 ⊗ 6 = 56 ⊕ 70 ⊕ 70 ⊕ 20; states in SU(6) ⊗ O(3). Fermi statistics removes combinations (e.g. the flavor singlet Λ in the ground state). | Review 15, Eq. 15.27 to 15.29 |
 | Multiquarks | Allowed J^P from the coupling of all spins and orbital angular momenta, P = (−1)^(number of antiquarks + orbital sum) | Intrinsic parities: review 15, section 15.2. The formula itself is **to be confirmed** |
 
-**Category**, by generated content: meson (one quark, one antiquark), baryon (three quarks or three antiquarks), tetraquark (two and two), pentaquark (four quarks and one antiquark, or the opposite). The sign of the baryon number tells the antiparticle. From 6 constituents, no PDG term was found: no category.
+**Minimal content**: "the smallest combination of quarks required to produce a color singlet with the required isospin, parities, strangeness, and open or hidden-heavy flavor" (review 8). Computed by removing the pairs uū, dd̄ and ss̄; cc̄ and bb̄ are kept, since they are hidden-heavy flavor. If nothing remains, the content is "qq̄" (light unflavored meson, review 8, 8.1).
 
-**Reservation, to be handled at step 4 (6.8)**: the PDG chooses T or P from the *minimal* quark content, "the smallest combination of quarks required" for the quantum numbers (review 8, 8.1 and 8.5). The generated content is not always minimal: uu with ū and the antiquark of d is a tetraquark here, although its quantum numbers are those of u with the antiquark of d. The category is not a claim that a state is exotic.
+**Category**, by minimal content: meson (one quark, one antiquark), baryon (three quarks or three antiquarks), tetraquark (two and two), pentaquark (four quarks and one antiquark, or the opposite). The sign of the baryon number tells the antiparticle. From 6 remaining constituents, no PDG term was found: no category. The category is not a claim that a state is exotic.
+
+**Limit, to be handled at step 4c (6.8)**: isospin and parities belong to a state, not to a combination, so the computed content is that of the smallest candidate. Example: cc̄uū reduces to cc̄, but its I = 1 state is a tetraquark (Tcc̄1(3900), review 8, 8.2).
 
 Fermi statistics for multiquarks needs the full color-spin-flavor-orbital symmetry. Until it is implemented, a multiquark list is an upper bound and must be labeled as such.
 
@@ -93,7 +95,7 @@ Masses, widths and lifetimes, decay modes, observation status, usual names. No m
 - **Top quark**: excluded. "Since the top quark is so heavy that it decays too rapidly to form bound states, no name is assigned to structures like tt̄" (review 8). An excess at the tt̄ threshold is measured (CMS above 5σ, ATLAS 7.7σ), "consistent with the production of a pseudo-bound color-singlet state", but a clear observation of the peak "cannot yet be claimed" (review 61, section 61.2.5.5). It is documented here and not generated.
 - **Several hadrons for one combination**: spin states (π and ρ), orbital and radial excitations are separate candidates. uds gives both Λ (I = 0) and Σ⁰ (I = 1).
 - **Flavor mixing of neutral mesons**: uū, dd̄ and ss̄ are not physical states. I = 1 (π⁰, ρ⁰) is the combination of uū and dd̄ (review 15, Table 15.2). The two I = 0 states (η and η′, ω and φ, f and f′) are mixtures whose angle is a measured value (review 15, Table 15.5), so it is read and not computed. Generation gives one I = 1 and two I = 0 candidates per nonet.
-- **Other mixings**: K₁A with K₁B, and the flavor-singlet Λ with the flavor-octet Λ, when spin and parity agree (review 15).
+- **Other mixings**: K₁A with K₁B (¹P₁ and ³P₁) and the 2⁻ states of strange mesons (review 15, Table 15.2). The same ¹P₁ and ³P₁ mixing concerns mesons with charm or bottomness (D₁, Ds1, B₁, Bs1…), which have no C-parity to tell them apart; review 15 states it for open charm (Table 15.3: "The open flavor states in the 1⁺⁻ and 1⁺⁺ rows are mixtures of the 1⁺± states"). Generation gives two candidates; naming is handled at step 4d (6.8). ³D₁ and ³S₁ also mix (Tables 15.2 and 15.3). The flavor-singlet Λ mixes with the flavor-octet Λ, when spin and parity agree (review 15).
 - **Glueballs**: J^PC and masses come from lattice QCD, not from the quark model. Quoted by review 15 for 0⁺⁺, 2⁺⁺ and 0⁻⁺: 1653 ± 26, 2376 ± 32 and 2561 ± 40 MeV. They mix with neighboring isoscalar mesons. No glueball is established; f₀(1500) and f₀(1710) have been proposed as candidates (review 15), and the X(2370), with J^PC = 0⁻⁺, is "consistent with the predictions of the lightest pseudoscalar glueball" (BESIII, arXiv:2312.05324).
 - **Hybrids**: lattice QCD finds the lightest one to be an exotic 1⁻⁺ around 2 GeV (review 15), in a multiplet (0, 1, 2)⁻⁺, 1⁻⁻ (arXiv:1106.5515). Hybrid baryons: arXiv:1201.2349. Candidates to be compared with the data include the π₁(1600) and η₁(1855) (review 15).
 - **Internal structure**: the PDG names do "not designate the internal structure of a state" (review 8). A compact tetraquark and a molecule with the same quantum numbers are one candidate.
@@ -153,7 +155,11 @@ The cap is already applied to the combinations, which are counted before being g
 1. **Foundations** (done): flavor quantum numbers, color representations, this design.
 2. **Quark mass uncertainties** (done): values of the PDG summary table QUARKS, shown with "CL = 90%" for u, d, s, c and b.
 3. **Combination generator** (done): color neutrality and flavor contents up to N. Tested against the counts of 6.7. uū, dd̄ and ss̄ are separate contents; their mixing (6.4) belongs to step 4.
-4. **Excited states**: J^P(C), multiplicities, Fermi statistics of baryons, minimal quark content (reservation of 6.2), names of 6.6. Test: known multiplets (nonets, 56, 70, 20) and no forbidden J^PC for qq̄.
+4. **Excited states**, in four parts:
+   - **4a. Mesons** (done): minimal content and category, qq̄ states, mixing of the neutral light mesons. Tested: S, P and D waves, no forbidden J^PC, counts of 6.7.
+   - **4b. Baryons**: SU(6) ⊗ O(3), Fermi statistics. Test: multiplets 56, 70, 20; uuu has no J = 1/2 state in the ground state.
+   - **4c. Multiquarks**: J^P, multiplicities, minimal content by state (limit of 6.2).
+   - **4d. Names** of 6.6, including the ¹P₁ and ³P₁ mixtures of 6.4.
 5. **PDG import and matching**: conversion with `sqlite3.exe`, attribution, matching of observed hadrons with candidates. Test: every imported hadron is matched or listed as unmatched.
 6. **Gluons**: glueballs and hybrids from lattice QCD data. Test: every state has a source.
 7. **User interface and filters**: section, tiles, details. Test: a filter never changes the generated list.

@@ -1,4 +1,6 @@
-//! Category of a combination, from its numbers of quarks and antiquarks.
+//! Category of a combination, from its minimal quark content.
+
+use super::minimal_content::MinimalContent;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum HadronCategory {
@@ -13,11 +15,8 @@ pub enum HadronCategory {
 
 impl HadronCategory {
     /// `None` from 6 constituents, for which no PDG term was found.
-    ///
-    /// The generated content decides, whereas the PDG uses the minimal quark
-    /// content. See the reservation in DESIGN.md, section 6.2.
-    pub(super) fn of(quarks: usize, antiquarks: usize) -> Option<Self> {
-        match (quarks, antiquarks) {
+    pub(super) fn of(minimal_content: &MinimalContent) -> Option<Self> {
+        match minimal_content.counts() {
             (1, 1) => Some(HadronCategory::Meson),
             (3, 0) | (0, 3) => Some(HadronCategory::Baryon),
             (2, 2) => Some(HadronCategory::Tetraquark),

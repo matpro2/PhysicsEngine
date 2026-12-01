@@ -146,7 +146,7 @@ impl Builder {
 
 fn overbar_offset_ratio(letter: char) -> f32 {
     match letter {
-        'b' | 'd' | 't' => style::OVERBAR_OFFSET_TALL_RATIO,
+        'b' | 'd' | 't' | '3' => style::OVERBAR_OFFSET_TALL_RATIO,
         _ => style::OVERBAR_OFFSET_RATIO,
     }
 }

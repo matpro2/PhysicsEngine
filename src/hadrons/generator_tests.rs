@@ -1,5 +1,5 @@
 use super::{
-    DEFAULT_MAX_CONSTITUENTS, FlavorCombination, GenerationError, HadronCategory, MAX_COMBINATIONS,
+    DEFAULT_MAX_CONSTITUENTS, FlavorCombination, GenerationError, MAX_CANDIDATES,
     contains_color_singlet, generate, hadron_quarks,
 };
 use crate::particles::{ColorRepresentation, Particle};
@@ -41,23 +41,6 @@ fn cumulative_counts() {
     let default = generate(DEFAULT_MAX_CONSTITUENTS).expect("default N");
     assert_eq!(default.max_constituents(), 5);
     assert_eq!(default.combinations().len(), 1_020);
-}
-
-#[test]
-fn counts_by_category() {
-    let all = combinations(6);
-    let expected = [
-        (Some(HadronCategory::Meson), 2, 25),
-        (Some(HadronCategory::Baryon), 3, 70),
-        (Some(HadronCategory::Tetraquark), 4, 225),
-        (Some(HadronCategory::Pentaquark), 5, 700),
-        (None, 6, 1_645),
-    ];
-    for (category, constituents, count) in expected {
-        let found: Vec<_> = all.iter().filter(|c| c.category() == category).collect();
-        assert_eq!(found.len(), count, "{category:?}");
-        assert!(found.iter().all(|c| c.constituent_count() == constituents));
-    }
 }
 
 #[test]
@@ -160,7 +143,7 @@ fn unusable_values_of_n_are_reported() {
     // N = 11 is the last one below the cap.
     let largest = combinations(11).len();
     assert_eq!(largest, 117_711);
-    assert!(largest as u64 <= MAX_COMBINATIONS);
+    assert!(largest as u64 <= MAX_CANDIDATES);
     for max_constituents in [12, 255] {
         assert_eq!(
             generate(max_constituents),

@@ -3,6 +3,7 @@
 
 use super::color::contains_color_singlet;
 use super::combination::FlavorCombination;
+use super::limits::MAX_CANDIDATES;
 use crate::particles::{Particle, SPECIES, create_particle};
 use std::fmt;
 
@@ -11,10 +12,6 @@ pub const DEFAULT_MAX_CONSTITUENTS: u8 = 5;
 
 /// A quark and an antiquark.
 pub const MIN_CONSTITUENTS: u8 = 2;
-
-/// Safety cap of DESIGN.md, section 6.7. It is stated for candidates, and each
-/// combination gives at least one.
-pub const MAX_COMBINATIONS: u64 = 200_000;
 
 /// Order of the quarks in a content.
 const QUARK_ORDER: [&str; 5] = ["u", "d", "s", "c", "b"];
@@ -34,7 +31,7 @@ impl fmt::Display for GenerationError {
             ),
             GenerationError::TooManyCombinations { max_constituents } => write!(
                 formatter,
-                "N = {max_constituents}: more than {MAX_COMBINATIONS} combinations"
+                "N = {max_constituents}: more than {MAX_CANDIDATES} combinations"
             ),
         }
     }
@@ -115,7 +112,8 @@ fn color_neutral_counts(max_constituents: u8) -> Result<Vec<(u8, u8)>, Generatio
                 continue;
             }
             total += choice_count(quarks) * choice_count(antiquarks);
-            if total > MAX_COMBINATIONS {
+            // Each combination gives at least one candidate.
+            if total > MAX_CANDIDATES {
                 return Err(GenerationError::TooManyCombinations { max_constituents });
             }
             counts.push((quarks, antiquarks));
