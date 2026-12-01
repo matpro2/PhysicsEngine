@@ -95,12 +95,20 @@ Not displayed yet. Rules and reservations: DESIGN.md, section 6.2.
 | ℓ (L) | Orbital angular momentum of the qq̄ system. | Review 15, 15.3: "orbital angular momentum" | Verified |
 | s (S) | Spin of the qq̄ system: 0 (antiparallel quark spins) or 1 (parallel). | Review 15, 15.3 | Verified |
 | n | Principal quantum number, 1 without radial excitation. | Review 15, 15.3: "Radial excitations are denoted by the principal quantum number n" | Verified |
-| J | Spin of the meson. | Review 15, 15.3: "The meson spin J" | Verified |
+| J | Spin of the hadron. | Review 15, 15.3: "The meson spin J"; review 8, 8.4: "their spin J and parity P" | Verified |
 | Parity (P), C-parity (C), G-parity (G) | Signs +1 or −1; rules in DESIGN.md, 6.2. | Review 15, 15.3: "parity P", "C-parity", "G-parity" | Verified |
 | Isospin (I) | Isospin, in the data in halves. | Review 15, Table 15.1: "I – isospin" | Verified |
 | f, f′ | The two I = 0 members of a light nonet, for any J^PC. | Review 15, after Table 15.4: "generic names […] for the I = 0 members of the light quark nonets"; Eq. 15.5 and 15.6. The text extraction drops the prime of f′ | Verified |
 | Isovector | I = 1 member. | Review 15, 15.3: "For the isovector a" | Verified |
 | Nonet | The nine light mesons with the same n, ℓ, s, J. | Review 15: "light quark nonets" | Verified |
+| Band, N | Baryons with the same number N of quanta of excitation. Not the number of constituents, also written N in DESIGN.md. | Review 15, 15.5.1: "bands that have the same number N of quanta of excitation" | Verified |
+| Supermultiplet (D, L_N^P) | SU(6) ⊗ O(3) multiplet: D is the dimension of the SU(6) representation, L the "total quark orbital angular momentum", P the "total parity". | Review 15, 15.5.1 | Verified |
+| 56, 70, 20 | Multiplets of the flavor-spin SU(6). | Review 15, Eq. 15.28 and 15.29 | Verified |
+| S (baryons) | "net spin S of the quarks". | Review 15, after Eq. 15.29 | Verified |
+| 10, 8, 1 | Flavor SU(3) multiplets of three light quarks: decuplet, octet, singlet. | Review 15, Eq. 15.27; "octet", "decuplet", "singlet" in 15.5.1 | Verified |
+| 6, 3̄ | Flavor multiplets of the light pair of a baryon with one heavy quark. "Sextet" and "antitriplet" were not found. | Review 15, Eq. 15.33, for c. The use for b is deduced | Verified for c, to be confirmed for b |
+| 10 bar, 6 bar, 3 | Conjugates, for antibaryons. | Deduced from the rules of conjugation (review 48, 48.1) | To be confirmed |
+| Symmetric (S), mixed (M), antisymmetric (A) | Symmetry under interchange of any two quarks. | Review 15, 15.5.1: "symmetric, mixed-symmetry, or antisymmetric states under interchange of any two quarks" | Verified |
 
 ## Values on tiles
 
@@ -150,6 +158,11 @@ The full value, the uncertainty, the scheme, the confidence level and the CPT as
 | `MesonComposition` (`Quarks`, `NeutralIsovector`, `F`, `FPrime`), `composition` | Flavor composition of a meson: f, f′, isovector. The word "composition" itself has **no source** | Combinations of quarks |
 | `MesonState`, `n`, `l`, `s`, `j`, `parity`, `c_parity`, `g_parity`, `isospin_halves` | n, ℓ, s, J, P, C, G, I | Combinations of quarks |
 | `ExcitationLimits`, `l_max`, `n_max` | Largest ℓ and n | Combinations of quarks |
+| `PermutationSymmetry` (`Symmetric`, `Mixed`, `Antisymmetric`) | Symmetry under interchange of two quarks | Combinations of quarks |
+| `FlavorMultiplet` (`Decuplet`, `Octet`, `Singlet`, `Sextet`, `Triplet`, and `…Bar` for the conjugates) | 10, 8, 1, 6, 3 and conjugates. The names `Sextet` and `Triplet` have **no PDG source** for baryons; they are not displayed | Combinations of quarks |
+| `Su6Multiplet` (`M56`, `M70`, `M20`) | 56, 70, 20 | Combinations of quarks |
+| `BaryonState`, `band`, `spin_halves`, `j_halves`, `MAX_BAND` | N, S, J and the largest N | Combinations of quarks |
+| `multiplicity` | Number of states with the same labels. Project term, **no source** | DESIGN.md, 6.1 |
 | `contains_color_singlet` | Color singlet | Flavor and color above |
 | `electric_charge`, `baryon_number` (of a combination) | Electric charge and baryon number, as whole numbers | Labels above |
 | `conjugate` | Antiparticle value: opposite flavor, conjugate representation | Antiparticles |
@@ -165,7 +178,7 @@ The full value, the uncertainty, the scheme, the confidence level and the CPT as
 | `TheoreticalZero`, `experimental_limit_ev` | Theoretical zero mass, experimental limit | 0 (theoretical) |
 | `MassScheme`, `scheme` (`MsBar2Gev`, `MsBarCharm`, `MsBarBottom`, `DirectMeasurement`) | Mass scheme. `DirectMeasurement` is a measurement method, not a scheme in the strict sense. | Schemes above |
 
-Technical fields, with **no scientific source** because they do not describe physics: `name`, `symbol`, `symbol_subscript`, `unit` and `MassUnit`, `decimals`, `pdg_label`, `note`, `Particle` (one state of a species), `AntiparticleName`, `ParticleFilter`, `ParticleError`, `FlavorCombination`, `GeneratedCombinations`, `GenerationError`, `ExcitationError`, `generate`, `meson_states`, `hadron_quarks`; in the display: `TileContent`, `DetailsContent`, `DetailRow`, `Selection`, `accent`, `rows`, `lines`, `corner_lines`.
+Technical fields, with **no scientific source** because they do not describe physics: `name`, `symbol`, `symbol_subscript`, `unit` and `MassUnit`, `decimals`, `pdg_label`, `note`, `Particle` (one state of a species), `AntiparticleName`, `ParticleFilter`, `ParticleError`, `FlavorCombination`, `GeneratedCombinations`, `GenerationError`, `ExcitationError`, `generate`, `meson_states`, `baryon_states`, `hadron_quarks`; in the display: `TileContent`, `DetailsContent`, `DetailRow`, `Selection`, `accent`, `rows`, `lines`, `corner_lines`.
 
 ## Reservations about values
 

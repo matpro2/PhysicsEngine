@@ -55,7 +55,7 @@ pub(super) fn is_light_pair(first: &Particle, second: &Particle) -> bool {
 }
 
 /// u, d or s: no charm, bottomness or topness.
-fn is_light(quark: &Particle) -> bool {
+pub(super) fn is_light(quark: &Particle) -> bool {
     quark
         .flavor()
         .is_some_and(|flavor| flavor.charm == 0 && flavor.bottomness == 0 && flavor.topness == 0)

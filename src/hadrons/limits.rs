@@ -5,7 +5,10 @@ use std::fmt;
 /// Safety cap of DESIGN.md, section 6.7.
 pub const MAX_CANDIDATES: u64 = 200_000;
 
-/// Excitations to generate. Defaults: DESIGN.md, section 6.7.
+/// Largest band N of the baryons, and default value (DESIGN.md, section 6.2).
+pub const MAX_BAND: u8 = 2;
+
+/// Excitations of the mesons. Defaults: DESIGN.md, section 6.7.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ExcitationLimits {
     /// L_max, largest orbital angular momentum.
@@ -24,6 +27,10 @@ impl Default for ExcitationLimits {
 pub enum ExcitationError {
     /// n_max = 0 would give no state at all.
     NoRadialLevel,
+    /// The review 15 does not list the supermultiplets above `MAX_BAND`.
+    UnsupportedBand {
+        max_band: u8,
+    },
     TooManyCandidates {
         count: u64,
     },
@@ -33,6 +40,12 @@ impl fmt::Display for ExcitationError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             ExcitationError::NoRadialLevel => write!(formatter, "n_max must be at least 1"),
+            ExcitationError::UnsupportedBand { max_band } => {
+                write!(
+                    formatter,
+                    "N = {max_band}: baryon bands are listed up to {MAX_BAND}"
+                )
+            }
             ExcitationError::TooManyCandidates { count } => write!(
                 formatter,
                 "{count} candidates: more than the cap of {MAX_CANDIDATES}"
