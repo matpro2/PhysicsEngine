@@ -5,10 +5,97 @@ body {
   font-family: system-ui, sans-serif;
 }
 
-/* Center the title both horizontally and vertically in the window. */
+/* Stack the title, the button and the result in a centered column. */
 #app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 100vh;
+  padding: 3rem 1rem;
+  box-sizing: border-box;
+}
+
+h1 {
+  margin: 0;
+}
+
+button {
+  padding: 0.6rem 1.4rem;
+  font: inherit;
+  color: #e6e6e6;
+  background-color: #2a2a2a;
+  border: 1px solid #555555;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #3a3a3a;
+}
+
+/* Tile of the Standard Model table: square card, values in the top-left
+   corner, symbol in a circle at the center, name below. */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 12rem;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  padding-top: 1.5rem;
+  border: 4px solid var(--type-color);
+  border-radius: 14px;
+  background-color: #1e1e1e; /* neutral: no color charge */
+}
+
+.tile .info {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.6rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.tile .symbol {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  width: 5rem;
+  height: 5rem;
+  border: 2px solid var(--type-color);
+  border-radius: 50%;
+  font-size: 2.6rem;
+}
+
+.tile .name {
+  font-size: 1rem;
+}
+
+/* Border color by type, as on the Standard Model table. */
+.tile[data-type='Quark'] {
+  --type-color: #b07ee0; /* purple */
+}
+.tile[data-type='Lepton'] {
+  --type-color: #6fcf7c; /* green */
+}
+.tile[data-type='Gauge'] {
+  --type-color: #e8845c; /* orange */
+}
+.tile[data-type='Scalar'] {
+  --type-color: #e8c95c; /* yellow */
+}
+
+/* Background by color charge: muted tints, so the light text stays readable. */
+.tile[data-color='Red'] {
+  background-color: #5c2a2f;
+}
+.tile[data-color='Green'] {
+  background-color: #28492f;
+}
+.tile[data-color='Blue'] {
+  background-color: #2a3a63;
 }
