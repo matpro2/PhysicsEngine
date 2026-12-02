@@ -3,11 +3,13 @@
 ## Stack
 
 - TypeScript + CSS + Vite (no framework)
+- Vitest for tests
 
 ## Commands
 
 - `npm run dev`: start the development server
-- `npm run build`: type-check and build into `dist/`
+- `npm run build`: validate the data, type-check and build into `dist/`
+- `npm test`: run the tests
 
 ## Rules
 

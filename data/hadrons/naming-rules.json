@@ -1,0 +1,50 @@
+{
+  "quarkOrder": ["u", "d", "s", "c", "b"],
+  "lightQuarks": ["u", "d"],
+  "mesons": {
+    "u": {
+      "default": { "letter": "π", "subscript": "", "name": "Pion" }
+    },
+    "d": {
+      "default": { "letter": "π", "subscript": "", "name": "Pion" }
+    },
+    "s": {
+      "default": { "letter": "K", "subscript": "", "name": "Kaon" },
+      "s": { "letter": "η", "subscript": "", "name": "Eta meson" }
+    },
+    "c": {
+      "default": { "letter": "D", "subscript": "", "name": "D meson" },
+      "s": { "letter": "D", "subscript": "s", "name": "Strange D meson" },
+      "c": { "letter": "η", "subscript": "c", "name": "Eta c meson" }
+    },
+    "b": {
+      "default": { "letter": "B", "subscript": "", "name": "B meson" },
+      "s": { "letter": "B", "subscript": "s", "name": "Strange B meson" },
+      "c": { "letter": "B", "subscript": "c", "name": "Charmed B meson" },
+      "b": { "letter": "η", "subscript": "b", "name": "Eta b meson" }
+    }
+  },
+  "unbarredWhenHeavyIsAntiquark": { "s": true, "c": false, "b": true },
+  "baryons": {
+    "special": {
+      "uud": { "letter": "p", "name": "Proton", "hideCharge": true },
+      "udd": { "letter": "n", "name": "Neutron", "hideCharge": true },
+      "uuu": { "letter": "Δ", "name": "Delta", "hideCharge": false },
+      "ddd": { "letter": "Δ", "name": "Delta", "hideCharge": false }
+    },
+    "twoLight": {
+      "ud": { "letter": "Λ", "name": "Lambda" },
+      "uu": { "letter": "Σ", "name": "Sigma" },
+      "dd": { "letter": "Σ", "name": "Sigma" }
+    },
+    "oneLight": { "letter": "Ξ", "name": "Xi" },
+    "zeroLight": { "letter": "Ω", "name": "Omega" },
+    "subscriptQuarks": ["c", "b"]
+  },
+  "exotics": {
+    "4": "Tetraquark",
+    "5": "Pentaquark",
+    "6": "Hexaquark"
+  },
+  "antiPrefix": "Anti"
+}

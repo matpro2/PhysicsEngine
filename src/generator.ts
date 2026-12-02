@@ -15,6 +15,7 @@ export const ANTICOLOR_CHARGES = ['AntiRed', 'AntiGreen', 'AntiBlue'] as const
 export type ColorCharge = (typeof COLOR_CHARGES)[number] | (typeof ANTICOLOR_CHARGES)[number]
 
 export interface GeneratedParticle {
+  base: Readonly<Particle> // the particle as stored in the data files
   particle: Readonly<Particle> // already the antiparticle when isAntiparticle is true
   isAntiparticle: boolean
   color: ColorCharge | null // null when the particle has no color charge
@@ -71,7 +72,7 @@ function generateParticle(): GeneratedParticle {
   if (particle.hasColor) {
     color = pickRandom(isAntiparticle ? ANTICOLOR_CHARGES : COLOR_CHARGES)
   }
-  return { particle, isAntiparticle, color }
+  return { base, particle, isAntiparticle, color }
 }
 
 // Generates `count` particles, each drawn independently.
