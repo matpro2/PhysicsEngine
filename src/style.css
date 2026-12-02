@@ -132,3 +132,14 @@ button:hover {
 .tile[data-color='Blue'] {
   background-color: #2a3a63;
 }
+
+/* Anticolors: the complementary colors, cyan, magenta and yellow. */
+.tile[data-color='AntiRed'] {
+  background-color: #1f4f55; /* cyan */
+}
+.tile[data-color='AntiGreen'] {
+  background-color: #55264f; /* magenta */
+}
+.tile[data-color='AntiBlue'] {
+  background-color: #574d1f; /* yellow */
+}

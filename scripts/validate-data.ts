@@ -1,10 +1,11 @@
 // Checks what TypeScript cannot check in the JSON data: that the fields with a
-// fixed set of values contain an allowed value, and that every symbol is
-// unique. Run by `npm run build` (Node runs .ts files directly since v23.6).
+// fixed set of values contain an allowed value, that every symbol is unique,
+// and that every particle with an antiparticle has its antiparticle name. Run by `npm run build` (Node runs .ts files directly since v23.6).
 // Exits with code 1 if any error is found, so the build stops.
 
 import { readFileSync } from 'node:fs'
 import { CATEGORIES, PARTICLE_TYPES, SPINS } from '../src/data/allowed-values.ts'
+import { ANTIPARTICLE_NAMES } from '../src/data/antiparticles.ts'
 
 const FILES = ['quarks.json', 'leptons.json', 'bosons.json']
 
@@ -34,6 +35,11 @@ for (const file of FILES) {
     checkAllowed(file, name, 'category', particle.category, CATEGORIES)
     checkAllowed(file, name, 'type', particle.type, PARTICLE_TYPES)
     checkAllowed(file, name, 'spin', particle.spin, SPINS)
+
+    // The generator needs the antiparticle name and symbol of these particles.
+    if (particle.hasAntiparticle && !(particle.symbol in ANTIPARTICLE_NAMES)) {
+      errors.push(`${file}, ${name}: hasAntiparticle is true but "${particle.symbol}" is missing in src/data/antiparticles.ts`)
+    }
 
     const firstFile = seenSymbols.get(particle.symbol)
     if (firstFile !== undefined) {
