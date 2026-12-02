@@ -34,6 +34,39 @@ button:hover {
   background-color: #3a3a3a;
 }
 
+/* Button and number field side by side. */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #b0b0b0;
+}
+
+.controls input {
+  width: 5rem;
+  padding: 0.5rem;
+  font: inherit;
+  color: #e6e6e6;
+  background-color: #2a2a2a;
+  border: 1px solid #555555;
+  border-radius: 6px;
+}
+
+/* Grid of tiles: as many 12rem columns as the window width allows. */
+#result {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 12rem);
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+}
+
 /* Tile of the Standard Model table: square card, values in the top-left
    corner, symbol in a circle at the center, name below. */
 .tile {

@@ -1,5 +1,11 @@
 import './style.css'
-import { generateParticle, type GeneratedParticle } from './generator.ts'
+import {
+  clampCount,
+  generateParticles,
+  MAX_COUNT,
+  MIN_COUNT,
+  type GeneratedParticle,
+} from './generator.ts'
 import { formatCharge, formatMass, formatSpin } from './format.ts'
 
 // The #app element is declared in index.html, so it always exists here.
@@ -7,11 +13,18 @@ const app = document.querySelector<HTMLDivElement>('#app')!
 
 app.innerHTML = `
   <h1>PhysicsEngine</h1>
-  <button type="button" id="generate">Generate particle</button>
+  <div class="controls">
+    <button type="button" id="generate">Generate particle</button>
+    <label>
+      Number
+      <input type="number" id="count" value="${MIN_COUNT}" min="${MIN_COUNT}" max="${MAX_COUNT}" step="1" />
+    </label>
+  </div>
   <div id="result"></div>
 `
 
 const button = app.querySelector<HTMLButtonElement>('#generate')!
+const countInput = app.querySelector<HTMLInputElement>('#count')!
 const result = app.querySelector<HTMLDivElement>('#result')!
 
 // Builds one element with a CSS class and a text. textContent (not innerHTML)
@@ -23,9 +36,9 @@ function element(tag: string, className: string, text: string): HTMLElement {
   return node
 }
 
-// Shows the particle as a tile of the Standard Model table. The border color
-// comes from data-type, the background color from data-color (style.css).
-function showTile({ particle, color }: GeneratedParticle): void {
+// Builds one tile of the Standard Model table. The border color comes from
+// data-type, the background color from data-color (style.css).
+function createTile({ particle, color }: GeneratedParticle): HTMLElement {
   const tile = document.createElement('div')
   tile.className = 'tile'
   tile.dataset.type = particle.type
@@ -46,7 +59,12 @@ function showTile({ particle, color }: GeneratedParticle): void {
     element('div', 'symbol', particle.symbol),
     element('div', 'name', particle.name),
   )
-  result.replaceChildren(tile)
+  return tile
 }
 
-button.addEventListener('click', () => showTile(generateParticle()))
+button.addEventListener('click', () => {
+  // valueAsNumber is NaN for an empty field; clampCount handles that case.
+  const count = clampCount(countInput.valueAsNumber)
+  countInput.value = String(count) // show the value actually used
+  result.replaceChildren(...generateParticles(count).map(createTile))
+})
