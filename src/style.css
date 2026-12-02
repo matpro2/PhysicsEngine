@@ -1,0 +1,14 @@
+body {
+  margin: 0;
+  background-color: #121212;
+  color: #e6e6e6;
+  font-family: system-ui, sans-serif;
+}
+
+/* Center the title both horizontally and vertically in the window. */
+#app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
