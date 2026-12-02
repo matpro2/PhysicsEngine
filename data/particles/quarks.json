@@ -1,0 +1,80 @@
+[
+  {
+    "name": "Up quark",
+    "symbol": "u",
+    "category": "Fermion",
+    "type": "Quark",
+    "generation": 1,
+    "massEv": 2.16e6,
+    "chargeThirds": 2,
+    "spin": 0.5,
+    "weakIsospin": 0.5,
+    "hasColor": true,
+    "hasAntiparticle": true
+  },
+  {
+    "name": "Down quark",
+    "symbol": "d",
+    "category": "Fermion",
+    "type": "Quark",
+    "generation": 1,
+    "massEv": 4.70e6,
+    "chargeThirds": -1,
+    "spin": 0.5,
+    "weakIsospin": -0.5,
+    "hasColor": true,
+    "hasAntiparticle": true
+  },
+  {
+    "name": "Charm quark",
+    "symbol": "c",
+    "category": "Fermion",
+    "type": "Quark",
+    "generation": 2,
+    "massEv": 1.2729e9,
+    "chargeThirds": 2,
+    "spin": 0.5,
+    "weakIsospin": 0.5,
+    "hasColor": true,
+    "hasAntiparticle": true
+  },
+  {
+    "name": "Strange quark",
+    "symbol": "s",
+    "category": "Fermion",
+    "type": "Quark",
+    "generation": 2,
+    "massEv": 92.9e6,
+    "chargeThirds": -1,
+    "spin": 0.5,
+    "weakIsospin": -0.5,
+    "hasColor": true,
+    "hasAntiparticle": true
+  },
+  {
+    "name": "Top quark",
+    "symbol": "t",
+    "category": "Fermion",
+    "type": "Quark",
+    "generation": 3,
+    "massEv": 172.60e9,
+    "chargeThirds": 2,
+    "spin": 0.5,
+    "weakIsospin": 0.5,
+    "hasColor": true,
+    "hasAntiparticle": true
+  },
+  {
+    "name": "Bottom quark",
+    "symbol": "b",
+    "category": "Fermion",
+    "type": "Quark",
+    "generation": 3,
+    "massEv": 4.186e9,
+    "chargeThirds": -1,
+    "spin": 0.5,
+    "weakIsospin": -0.5,
+    "hasColor": true,
+    "hasAntiparticle": true
+  }
+]

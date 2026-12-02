@@ -1,0 +1,67 @@
+[
+  {
+    "name": "Photon",
+    "symbol": "γ",
+    "category": "Boson",
+    "type": "Gauge",
+    "generation": null,
+    "massEv": 0,
+    "chargeThirds": 0,
+    "spin": 1,
+    "weakIsospin": 0,
+    "hasColor": false,
+    "hasAntiparticle": false
+  },
+  {
+    "name": "Gluon",
+    "symbol": "g",
+    "category": "Boson",
+    "type": "Gauge",
+    "generation": null,
+    "massEv": 0,
+    "chargeThirds": 0,
+    "spin": 1,
+    "weakIsospin": 0,
+    "hasColor": true,
+    "hasAntiparticle": false
+  },
+  {
+    "name": "Z boson",
+    "symbol": "Z",
+    "category": "Boson",
+    "type": "Gauge",
+    "generation": null,
+    "massEv": 91.1879e9,
+    "chargeThirds": 0,
+    "spin": 1,
+    "weakIsospin": 0,
+    "hasColor": false,
+    "hasAntiparticle": false
+  },
+  {
+    "name": "W boson",
+    "symbol": "W",
+    "category": "Boson",
+    "type": "Gauge",
+    "generation": null,
+    "massEv": 80.3625e9,
+    "chargeThirds": 3,
+    "spin": 1,
+    "weakIsospin": 1,
+    "hasColor": false,
+    "hasAntiparticle": true
+  },
+  {
+    "name": "Higgs boson",
+    "symbol": "H",
+    "category": "Boson",
+    "type": "Scalar",
+    "generation": null,
+    "massEv": 125.13e9,
+    "chargeThirds": 0,
+    "spin": 0,
+    "weakIsospin": null,
+    "hasColor": false,
+    "hasAntiparticle": false
+  }
+]

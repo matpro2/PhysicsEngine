@@ -1,0 +1,80 @@
+[
+  {
+    "name": "Electron",
+    "symbol": "e",
+    "category": "Fermion",
+    "type": "Lepton",
+    "generation": 1,
+    "massEv": 0.51099895069e6,
+    "chargeThirds": -3,
+    "spin": 0.5,
+    "weakIsospin": -0.5,
+    "hasColor": false,
+    "hasAntiparticle": true
+  },
+  {
+    "name": "Electron neutrino",
+    "symbol": "νe",
+    "category": "Fermion",
+    "type": "Lepton",
+    "generation": 1,
+    "massEv": null,
+    "chargeThirds": 0,
+    "spin": 0.5,
+    "weakIsospin": 0.5,
+    "hasColor": false,
+    "hasAntiparticle": true
+  },
+  {
+    "name": "Muon",
+    "symbol": "μ",
+    "category": "Fermion",
+    "type": "Lepton",
+    "generation": 2,
+    "massEv": 105.6583755e6,
+    "chargeThirds": -3,
+    "spin": 0.5,
+    "weakIsospin": -0.5,
+    "hasColor": false,
+    "hasAntiparticle": true
+  },
+  {
+    "name": "Muon neutrino",
+    "symbol": "νμ",
+    "category": "Fermion",
+    "type": "Lepton",
+    "generation": 2,
+    "massEv": null,
+    "chargeThirds": 0,
+    "spin": 0.5,
+    "weakIsospin": 0.5,
+    "hasColor": false,
+    "hasAntiparticle": true
+  },
+  {
+    "name": "Tau",
+    "symbol": "τ",
+    "category": "Fermion",
+    "type": "Lepton",
+    "generation": 3,
+    "massEv": 1776.93e6,
+    "chargeThirds": -3,
+    "spin": 0.5,
+    "weakIsospin": -0.5,
+    "hasColor": false,
+    "hasAntiparticle": true
+  },
+  {
+    "name": "Tau neutrino",
+    "symbol": "ντ",
+    "category": "Fermion",
+    "type": "Lepton",
+    "generation": 3,
+    "massEv": null,
+    "chargeThirds": 0,
+    "spin": 0.5,
+    "weakIsospin": 0.5,
+    "hasColor": false,
+    "hasAntiparticle": true
+  }
+]
