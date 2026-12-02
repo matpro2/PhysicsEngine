@@ -53,7 +53,7 @@ The display converts them into an exact fraction (e.g. +2/3). Flavor quantum num
 
 ## 6. Hadrons
 
-Status: the flavor combinations, the meson states and the baryon states are generated (`src/hadrons/`). No name or mass yet, and nothing is displayed.
+Status: the flavor combinations and their states (mesons, baryons, multiquarks) are generated (`src/hadrons/`). No name or mass yet, and nothing is displayed.
 
 Sources cited as "review N" are reviews of the Particle Data Group (PDG), 2026 edition: 8 *Naming Scheme for Hadrons*, 15 *Quark Model*, 60 *Quark Masses*, 61 *Top Quark*.
 
@@ -80,15 +80,26 @@ Notation: a symbol is used only when it is unambiguous. Baryon number, strangene
 | Baryon bands | Supermultiplets (D, L_N^P): N = 0: (56, 0⁺); N = 1: (70, 1⁻); N = 2: (56, 0⁺), (70, 0⁺), (56, 2⁺), (70, 2⁺), (20, 1⁺). Above, the list is not in review 15: refused. D is given for u, d, s only; the spatial symmetries are also used with c and b | Review 15, section 15.5.1 |
 | Baryon parity | P = (−1)^(number of antiquarks + N), so antibaryons have the opposite P. (−1)^L holds for N = 0 and 1, but not for (20, 1⁺). | Review 15, sections 15.2 and 15.5.1 |
 | Flavor multiplets of baryons | Three light quarks: 10, 8, 1. One heavy quark: 6 or 3̄ for the light pair. Two or three heavy quarks: none. Conjugates for antibaryons. | Review 15, Eq. 15.27; Eq. 15.33 for c. The use for b is deduced (**to be confirmed**) |
-| Multiquarks | Allowed J^P from the coupling of all spins and orbital angular momenta, P = (−1)^(number of antiquarks + orbital sum) | Intrinsic parities: review 15, section 15.2. The formula itself is **to be confirmed** |
+| Multiquarks | Fermi statistics, exact: u and d are one class (isospin), s, c and b one class each, and likewise for antiquarks. Each class is antisymmetric in color × spin × isospin (× space). Color singlets keep every internal coupling. L = 0, or L = 1 with one quantum on any relative coordinate (one excited constituent, minus the motion of the center of mass). P = (−1)^(number of antiquarks + L) | Fermi statistics: review 15, Eq. 15.25; intrinsic parities: review 15, section 15.2. The counting and the parity formula are deduced (parity formula **to be confirmed**) |
+| C and G of multiquarks | G if there are as many quarks as antiquarks of each class; C = G (−1)^I, only if I₃ = 0 as well. Their numbers come from the trace of the exchange of quarks and antiquarks | Review 8, section 8.1 (G = C (−1)^I for qq̄); the extension is deduced (**to be confirmed**) |
 
 **Minimal content**: "the smallest combination of quarks required to produce a color singlet with the required isospin, parities, strangeness, and open or hidden-heavy flavor" (review 8). Computed by removing the pairs uū, dd̄ and ss̄; cc̄ and bb̄ are kept, since they are hidden-heavy flavor. If nothing remains, the content is "qq̄" (light unflavored meson, review 8, 8.1).
 
 **Category**, by minimal content: meson (one quark, one antiquark), baryon (three quarks or three antiquarks), tetraquark (two and two), pentaquark (four quarks and one antiquark, or the opposite). The sign of the baryon number tells the antiparticle. From 6 remaining constituents, no PDG term was found: no category. The category is not a claim that a state is exotic.
 
-**Limit, to be handled at step 4c (6.8)**: isospin and parities belong to a state, not to a combination, so the computed content is that of the smallest candidate. Example: cc̄uū reduces to cc̄, but its I = 1 state is a tetraquark (Tcc̄1(3900), review 8, 8.2).
+**By state**: isospin belongs to a state, not to a combination, so the content above is that of the smallest candidate. From 4 constituents, each state has its own minimal content: ss̄ is removed, the u and d pairs needed to reach I are kept. cc̄uū with I = 0 reduces to cc̄; with I = 1 it is a tetraquark (Tcc̄1(3900), review 8, 8.2). Parities are not used: the PDG gives unflavored mesons of exotic J^PC the same base symbols (review 8, 8.1).
 
-Fermi statistics for multiquarks needs the full color-spin-flavor-orbital symmetry. Until it is implemented, a multiquark list is an upper bound and must be labeled as such.
+**Isospin groups**: combinations with the same classes of quarks and the same I₃ mix through isospin when they have both u or d quarks and antiquarks (uuūū, udūd̄ and ddd̄d̄). Their states are common and listed once.
+
+**What depends on a model is not computed**:
+
+| From symmetries only (computed) | Depends on a model (not computed) |
+|---|---|
+| Color singlets, Fermi statistics, spin, L, P, C, G, J; isospin (approximate symmetry); number of couplings | Compact diquark-antidiquark systems, molecules, hadroquarkonia, triquarks (review 15, 15.4; review 78, *Heavy Non-qq̄ Mesons*; review 83, *Pentaquarks*) |
+| Which J^PC are allowed | Which states are bound or resonant, their order, their mixing; the light scalar nonet as the most bound tetraquarks (review 15, 15.4.1) |
+
+The multiplicity counts every color singlet, including two separate hadrons (1 ⊗ 1): an allowed state is not a resonance. Transitions between ss̄ and uū or dd̄ are not computed either: the states are a basis, not physical states.
+
 
 ### 6.3 Not computed, read from a database
 
@@ -139,19 +150,21 @@ Flavor combinations of u, d, s, c, b with color neutrality, antiparticles includ
 | Combinations | 25 | 70 | 225 | 700 | 1 645 | 3 780 | 8 200 | 16 130 |
 | Cumulative | 25 | 95 | 320 | 1 020 | 2 665 | 6 445 | 14 645 | 30 775 |
 
-States. Mesons and baryons: exact counts of the generator. Multiquarks: upper bounds before Fermi statistics.
+States: exact counts of the generator. Multiquark candidates are counted per isospin group, with the J^P(C) of the same L merged.
 
 | Type | L_max = 0 | L_max = 1 | L_max = 2 | Rule |
 |---|---|---|---|---|
 | Mesons, n_max = 2 | 100 | 300 | 500 | 25 × n_max × (2 + 4 L_max) |
 | Baryons, band N ≤ L_max | 150 (144) | 730 (566) | 2 450 (1 612) | Fermi statistics, antibaryons included. In parentheses: candidates, after merging equal labels |
-| Tetraquarks, n_max = 1 | about 700 | about 1 700 | | J^P merged, C-parity counted for self-conjugate contents |
-| Pentaquarks, n_max = 1 | 2 100 | 4 900 | | J^P merged |
-| N = 6, n_max = 1 | about 6 600 | | | J^P merged |
+| 4 constituents, n = 1 | 717 | 1 764 | | 200 groups; with the multiplicities: 1 900 (L = 0) and 13 100 (L = 1) |
+| 5 constituents, n = 1 | 2 340 | 5 564 | | 630 groups; with the multiplicities: 9 000 (L = 0) and 85 000 (L = 1) |
+| 6 constituents, n = 1 | 7 490 | 17 392 | | same method |
 
 The earlier baryon estimates (210, 1 190 and 3 570; 630, 3 570 and 10 710 with n_max = 2) were bounds without Fermi statistics. Their spatial states (ℓρ + ℓλ ≤ L_max, with radial excitations added separately) are not closed under permutations, so Fermi statistics could not be applied to them.
 
-**Default limits**: N = 5 constituents; L_max = 2 and n_max = 2 for mesons; bands N ≤ 2 for baryons; L ≤ 1 and n = 1 for tetraquarks and pentaquarks: about 8 700 candidates. Safety cap: 200 000 candidates, reported to the user rather than silently cut. The multiquark estimates will be replaced by the counts of the generator.
+The earlier multiquark estimates (about 700 and 1 700; 2 100 and 4 900; about 6 600 for 6 constituents) ignored Fermi statistics, isospin and the grouping.
+
+**Default limits**: N = 5 constituents; L_max = 2 and n_max = 2 for mesons; bands N ≤ 2 for baryons; L ≤ 1 and n = 1 from 4 constituents: 500 + 1 612 + 7 328 = 9 440 candidates. Safety cap: 200 000 candidates, reported to the user rather than silently cut.
 
 The cap is already applied to the combinations, which are counted before being generated: each one gives at least one candidate. N = 11 (117 711 combinations) is accepted, N = 12 (215 501) is refused with an error.
 
@@ -163,7 +176,7 @@ The cap is already applied to the combinations, which are counted before being g
 4. **Excited states**, in four parts:
    - **4a. Mesons** (done): minimal content and category, qq̄ states, mixing of the neutral light mesons. Tested: S, P and D waves, no forbidden J^PC, counts of 6.7.
    - **4b. Baryons** (done): Fermi statistics for the 5 flavors, bands N ≤ 2. Tested: multiplets 56, 70, 20; octet and decuplet; uuu has no J = 1/2 state in the ground state; antibaryons; counts of 6.7.
-   - **4c. Multiquarks**: J^P, multiplicities, minimal content by state (limit of 6.2).
+   - **4c. Multiquarks** (done): J^P(C), multiplicities, exact Fermi statistics, minimal content by state. Tested: same states as 4a and 4b when applied to qq̄ and qqq; contents computed by hand; numbers of states computed independently.
    - **4d. Names** of 6.6, including the ¹P₁ and ³P₁ mixtures of 6.4.
 5. **PDG import and matching**: conversion with `sqlite3.exe`, attribution, matching of observed hadrons with candidates. Test: every imported hadron is matched or listed as unmatched.
 6. **Gluons**: glueballs and hybrids from lattice QCD data. Test: every state has a source.

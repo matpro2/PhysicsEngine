@@ -36,7 +36,7 @@ impl FlavorCombination {
             .fold(FlavorQuantumNumbers::ZERO, FlavorQuantumNumbers::plus);
 
         Self {
-            category: HadronCategory::of(&MinimalContent::of(&quark_content)),
+            category: HadronCategory::of(MinimalContent::of(&quark_content).counts()),
             electric_charge: charge_thirds / 3,
             baryon_number: baryon_thirds / 3,
             flavor,

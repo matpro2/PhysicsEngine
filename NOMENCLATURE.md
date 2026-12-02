@@ -3,7 +3,7 @@
 Every displayed label and every field of the code is listed here.
 
 **Sources**
-- **PDG**: Particle Data Group, *Review of Particle Physics*, 2026 edition, Int. J. Mod. Phys. A 41, 2630011 (2026). Listings read on pdglive.lbl.gov, identifier in parentheses. "Review N" is the review of that number (PDF files of pdg.lbl.gov/2026/reviews): 1 Physical Constants, 8 Naming Scheme for Hadrons, 9 Quantum Chromodynamics, 10 Electroweak Model, 11 Higgs Boson, 13 CP Violation, 14 Neutrino Masses, 15 Quark Model, 45 Monte Carlo Numbering, 48 SU(n) Multiplets, 60 Quark Masses, 61 Top Quark, 92 Grand Unified Theories. *Tests of Conservation Laws* has no number.
+- **PDG**: Particle Data Group, *Review of Particle Physics*, 2026 edition, Int. J. Mod. Phys. A 41, 2630011 (2026). Listings read on pdglive.lbl.gov, identifier in parentheses. "Review N" is the review of that number (PDF files of pdg.lbl.gov/2026/reviews): 1 Physical Constants, 8 Naming Scheme for Hadrons, 9 Quantum Chromodynamics, 10 Electroweak Model, 11 Higgs Boson, 13 CP Violation, 14 Neutrino Masses, 15 Quark Model, 45 Monte Carlo Numbering, 48 SU(n) Multiplets, 60 Quark Masses, 61 Top Quark, 78 Heavy Non-qq̄ Mesons, 83 Pentaquarks, 92 Grand Unified Theories. *Tests of Conservation Laws* has no number.
 - **CODATA**: CODATA 2022, physics.nist.gov.
 - **Griffiths**: D. Griffiths, *Introduction to Elementary Particles*.
 - **Halzen & Martin**: F. Halzen, A. D. Martin, *Quarks and Leptons*.
@@ -84,13 +84,13 @@ Not displayed yet. Rules and reservations: DESIGN.md, section 6.2.
 |---|---|---|---|
 | Constituent | Quark or antiquark of a combination. | Review 15, 15.2: "constituent quarks and antiquarks" | Verified |
 | Quark content | Quarks and antiquarks of a combination, as generated. | Review 8, 8.5, rule 5: "quark content label" | Verified |
-| Minimal quark content | Quark content without the pairs uū, dd̄, ss̄ (rule and limit: DESIGN.md, 6.2). | Review 8, introduction: "minimal quark content—the smallest combination of quarks required to produce a color singlet […]" | Verified (term); the removal rule is deduced from it |
+| Minimal quark content | Quark content without the pairs uū, dd̄, ss̄ that the isospin does not require (rule: DESIGN.md, 6.2). | Review 8, introduction: "minimal quark content—the smallest combination of quarks required to produce a color singlet […]" | Verified (term); the removal rule is deduced from it |
 | Light unflavored | Meson whose minimal content is written qq̄. | Review 8, 8.1: "light unflavored"; "Their minimal quark content is denoted qq̄" | Verified |
 | Meson | Minimal content of one quark and one antiquark. | Review 15, 15.3: "Mesons have baryon number B = 0. In the quark model, they are qq̄ bound states". The PDG also calls a tetraquark a meson (review 8, 8.5) | Verified |
 | Baryon | Minimal content of three quarks, or three antiquarks (negative baryon number). | Review 15, 15.5: "Baryons are fermions with baryon number B = 1"; "Baryons: qqq states". The PDG also calls a pentaquark a baryon, and writes "antibaryons" (review 8, 8.5) | Verified |
 | Tetraquark | Minimal content of two quarks and two antiquarks. | Review 8, 8.5, rule 1 | Verified |
 | Pentaquark | Minimal content of four quarks and one antiquark, or the opposite. | Review 8, 8.5, rule 1. No separate term was found for the antiparticle | Verified |
-| Category from 6 minimal constituents | None. | "hexaquark" and "dibaryon" were not found in reviews 8 and 15 | No source |
+| Category from 6 minimal constituents | None. | "hexaquark" and "dibaryon" were not found in reviews 8 and 15. Review 78 writes "six-quark, 'baryonium'" for qqqq̄q̄q̄ only | No source |
 | Gell-Mann-Nishijima formula | Q = I₃ + (baryon number + strangeness + charm + bottomness + topness) / 2. | Review 15, 15.2, Eq. 15.1: "generalized Gell-Mann-Nishijima formula" | Verified |
 | ℓ (L) | Orbital angular momentum of the qq̄ system. | Review 15, 15.3: "orbital angular momentum" | Verified |
 | s (S) | Spin of the qq̄ system: 0 (antiparallel quark spins) or 1 (parallel). | Review 15, 15.3 | Verified |
@@ -109,6 +109,10 @@ Not displayed yet. Rules and reservations: DESIGN.md, section 6.2.
 | 6, 3̄ | Flavor multiplets of the light pair of a baryon with one heavy quark. "Sextet" and "antitriplet" were not found. | Review 15, Eq. 15.33, for c. The use for b is deduced | Verified for c, to be confirmed for b |
 | 10 bar, 6 bar, 3 | Conjugates, for antibaryons. | Deduced from the rules of conjugation (review 48, 48.1) | To be confirmed |
 | Symmetric (S), mixed (M), antisymmetric (A) | Symmetry under interchange of any two quarks. | Review 15, 15.5.1: "symmetric, mixed-symmetry, or antisymmetric states under interchange of any two quarks" | Verified |
+| Multiquark | Combination of 4 constituents or more. | Review 15, 15.4: "multiquark states"; review 78: "Multiquark color singlet states" | Verified |
+| Nonstrange | u or d. | Review 15, 15.8: "nonstrange and strange quark content" | Verified |
+| Compact, molecule, hadroquarkonia, triquark | Models of internal structure, cited in DESIGN.md and not computed. | Review 15, 15.4; review 78; review 83 ("diquarks and triquarks as building blocks of a compact pentaquark") | Verified |
+| Isospin group | Combinations of the same classes of quarks and the same I₃. Project term. | DESIGN.md, 6.2 | No source |
 
 ## Values on tiles
 
@@ -163,6 +167,11 @@ The full value, the uncertainty, the scheme, the confidence level and the CPT as
 | `Su6Multiplet` (`M56`, `M70`, `M20`) | 56, 70, 20 | Combinations of quarks |
 | `BaryonState`, `band`, `spin_halves`, `j_halves`, `MAX_BAND` | N, S, J and the largest N | Combinations of quarks |
 | `multiplicity` | Number of states with the same labels. Project term, **no source** | DESIGN.md, 6.1 |
+| `ClassCounts` (`nonstrange`, `strange`, `charm`, `bottom`) | Numbers of quarks of each class. The word "class" has **no source** | DESIGN.md, 6.2 |
+| `IsospinGroup`, `MultiquarkGroup` | Isospin group and its states | Combinations of quarks |
+| `MultiquarkState`, `MAX_MULTIQUARK_L` | State with 4 constituents or more; largest L | Combinations of quarks |
+| `StateMinimalContent` (`LightUnflavored`, `Quarks`) | Minimal quark content of a state | Combinations of quarks |
+| `QuarkSystem` (`ground`, `excited`), `Representation`, `Weight` | Antisymmetric states of quarks, their representations and weights. "Representation": review 48 | DESIGN.md, 6.2 |
 | `contains_color_singlet` | Color singlet | Flavor and color above |
 | `electric_charge`, `baryon_number` (of a combination) | Electric charge and baryon number, as whole numbers | Labels above |
 | `conjugate` | Antiparticle value: opposite flavor, conjugate representation | Antiparticles |
@@ -178,7 +187,7 @@ The full value, the uncertainty, the scheme, the confidence level and the CPT as
 | `TheoreticalZero`, `experimental_limit_ev` | Theoretical zero mass, experimental limit | 0 (theoretical) |
 | `MassScheme`, `scheme` (`MsBar2Gev`, `MsBarCharm`, `MsBarBottom`, `DirectMeasurement`) | Mass scheme. `DirectMeasurement` is a measurement method, not a scheme in the strict sense. | Schemes above |
 
-Technical fields, with **no scientific source** because they do not describe physics: `name`, `symbol`, `symbol_subscript`, `unit` and `MassUnit`, `decimals`, `pdg_label`, `note`, `Particle` (one state of a species), `AntiparticleName`, `ParticleFilter`, `ParticleError`, `FlavorCombination`, `GeneratedCombinations`, `GenerationError`, `ExcitationError`, `generate`, `meson_states`, `baryon_states`, `hadron_quarks`; in the display: `TileContent`, `DetailsContent`, `DetailRow`, `Selection`, `accent`, `rows`, `lines`, `corner_lines`.
+Technical fields, with **no scientific source** because they do not describe physics: `name`, `symbol`, `symbol_subscript`, `unit` and `MassUnit`, `decimals`, `pdg_label`, `note`, `Particle` (one state of a species), `AntiparticleName`, `ParticleFilter`, `ParticleError`, `FlavorCombination`, `GeneratedCombinations`, `GenerationError`, `ExcitationError`, `generate`, `meson_states`, `baryon_states`, `multiquark_states`, `hadron_quarks`; in the display: `TileContent`, `DetailsContent`, `DetailRow`, `Selection`, `accent`, `rows`, `lines`, `corner_lines`.
 
 ## Reservations about values
 

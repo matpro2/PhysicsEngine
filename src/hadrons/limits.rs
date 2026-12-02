@@ -8,6 +8,9 @@ pub const MAX_CANDIDATES: u64 = 200_000;
 /// Largest band N of the baryons, and default value (DESIGN.md, section 6.2).
 pub const MAX_BAND: u8 = 2;
 
+/// Largest L of the states with 4 constituents or more (DESIGN.md, section 6.7).
+pub const MAX_MULTIQUARK_L: u8 = 1;
+
 /// Excitations of the mesons. Defaults: DESIGN.md, section 6.7.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ExcitationLimits {
@@ -31,6 +34,9 @@ pub enum ExcitationError {
     UnsupportedBand {
         max_band: u8,
     },
+    UnsupportedMultiquarkL {
+        l_max: u8,
+    },
     TooManyCandidates {
         count: u64,
     },
@@ -46,6 +52,10 @@ impl fmt::Display for ExcitationError {
                     "N = {max_band}: baryon bands are listed up to {MAX_BAND}"
                 )
             }
+            ExcitationError::UnsupportedMultiquarkL { l_max } => write!(
+                formatter,
+                "L = {l_max}: multiquark states are computed up to L = {MAX_MULTIQUARK_L}"
+            ),
             ExcitationError::TooManyCandidates { count } => write!(
                 formatter,
                 "{count} candidates: more than the cap of {MAX_CANDIDATES}"

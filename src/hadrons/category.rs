@@ -1,7 +1,5 @@
 //! Category of a combination, from its minimal quark content.
 
-use super::minimal_content::MinimalContent;
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum HadronCategory {
     Meson,
@@ -14,9 +12,10 @@ pub enum HadronCategory {
 }
 
 impl HadronCategory {
-    /// `None` from 6 constituents, for which no PDG term was found.
-    pub(super) fn of(minimal_content: &MinimalContent) -> Option<Self> {
-        match minimal_content.counts() {
+    /// `None` from 6 constituents, for which no PDG term was found. Takes the
+    /// numbers of quarks and of antiquarks of the minimal content.
+    pub(super) fn of(quarks_and_antiquarks: (usize, usize)) -> Option<Self> {
+        match quarks_and_antiquarks {
             (1, 1) => Some(HadronCategory::Meson),
             (3, 0) | (0, 3) => Some(HadronCategory::Baryon),
             (2, 2) => Some(HadronCategory::Tetraquark),
